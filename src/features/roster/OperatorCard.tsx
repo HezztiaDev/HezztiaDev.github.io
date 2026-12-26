@@ -97,7 +97,6 @@ export function OperatorCard({
       <div className="flex items-center justify-between gap-1 px-2 py-1.5">
         <div className="min-w-0">
           <p className="truncate font-display text-sm font-bold leading-tight">{operator.name}</p>
-          <p className="truncate text-[10px] text-slate-400">{operator.branch}</p>
         </div>
         <div className="flex shrink-0 items-center gap-1">
           {canE2 && (
