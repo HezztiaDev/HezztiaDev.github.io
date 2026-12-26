@@ -103,25 +103,50 @@ export function rerollSingleSlot(
   slotIndex: number,
   pool: Operator[],
   rng: () => number = Math.random,
+  preset: SquadPreset = 'chaos',
 ): { slots: Array<Operator | null>; warning?: string } {
   if (slotIndex < 0 || slotIndex >= currentSlots.length) {
     return { slots: currentSlots };
   }
 
   const usedIds = new Set<string>();
+  const remainingProfCounts = new Map<Profession, number>();
   currentSlots.forEach((op, idx) => {
-    if (op && idx !== slotIndex) usedIds.add(op.id);
+    if (!op) return;
+    usedIds.add(op.id);
+    if (idx !== slotIndex) {
+      remainingProfCounts.set(op.profession, (remainingProfCounts.get(op.profession) ?? 0) + 1);
+    }
   });
 
-  const picked = drawUnique(pool, usedIds, rng);
+  let warning: string | undefined;
+  let picked: Operator | null = null;
+
+  if (preset === 'balanced') {
+    for (const req of BALANCED_MINIMUMS) {
+      if ((remainingProfCounts.get(req.profession) ?? 0) < req.count) {
+        const classPool = pool.filter((op) => op.profession === req.profession);
+        picked = drawUnique(classPool, usedIds, rng);
+        if (!picked) {
+          warning = `No other ${req.profession} operators available to preserve Balanced minimum.`;
+        }
+        break;
+      }
+    }
+  }
+
+  if (!picked) {
+    picked = drawUnique(pool, usedIds, rng);
+  }
+
   if (!picked) {
     return {
       slots: currentSlots,
-      warning: 'No other unique operators available in the filtered pool to swap this slot.',
+      warning: warning ?? 'No other unique operators available in the filtered pool to swap this slot.',
     };
   }
 
   const next = [...currentSlots];
   next[slotIndex] = picked;
-  return { slots: next };
+  return warning ? { slots: next, warning } : { slots: next };
 }

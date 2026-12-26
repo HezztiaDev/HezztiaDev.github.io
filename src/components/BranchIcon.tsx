@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { getBranchIconUrl } from '../core/assets/operatorAssets';
 import type { Profession } from '../core/operators/types';
 import { ProfessionIcon } from './ProfessionIcon';
@@ -12,6 +12,10 @@ interface BranchIconProps {
 /** Displays a subclass/branch icon from Aceship with automatic fallback to the parent ProfessionIcon. */
 export function BranchIcon({ branch, profession, className = 'h-4 w-4' }: BranchIconProps) {
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [branch]);
 
   if (failed) {
     return <ProfessionIcon profession={profession} className={className} />;

@@ -55,4 +55,23 @@ describe('squadGenerator', () => {
     expect(swapped.slots[1]?.id).not.toBe(initial[1]?.id);
     expect(new Set(swapped.slots.map((op) => op?.id)).size).toBe(4);
   });
+
+  it('preserves balanced minimum professions when rerolling a single slot', () => {
+    const vanguard = ALL_OPERATORS.find((op) => op.profession === 'Vanguard')!;
+    const medic = ALL_OPERATORS.find((op) => op.profession === 'Medic')!;
+    const defender = ALL_OPERATORS.find((op) => op.profession === 'Defender')!;
+    const sniper = ALL_OPERATORS.find((op) => op.profession === 'Sniper')!;
+
+    const swapped = rerollSingleSlot(
+      [vanguard, medic, defender, sniper],
+      1,
+      ALL_OPERATORS,
+      () => 0,
+      'balanced',
+    );
+
+    expect(swapped.slots[1]?.id).not.toBe(medic.id);
+    expect(swapped.slots[1]?.profession).toBe('Medic');
+    expect(swapped.warning).toBeUndefined();
+  });
 });

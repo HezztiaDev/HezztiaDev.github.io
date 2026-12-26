@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -31,6 +31,7 @@ import { OperatorPortrait } from '../../../components/OperatorPortrait';
 import { ProfessionIcon } from '../../../components/ProfessionIcon';
 import { StatusBadge } from '../../../components/StatusBadge';
 import { TacticalButton } from '../../../components/TacticalButton';
+import { RecruitOperatorModal } from './RecruitOperatorModal';
 
 const IS_THEMES = isThemesData as ISTheme[];
 const OPERATORS_BY_ID = new Map(ALL_OPERATORS.map((op) => [op.id, op]));
@@ -122,15 +123,6 @@ export function IntegratedStrategiesPage() {
 
   // Floating operator search modal for Recruited Operators
   const [isRecruitModalOpen, setIsRecruitModalOpen] = useState(false);
-  const [recruitSearchQuery, setRecruitSearchQuery] = useState('');
-  const [selectedToAdd, setSelectedToAdd] = useState<Set<string>>(new Set());
-
-  const modalFilteredOperators = useMemo(() => {
-    if (!isRecruitModalOpen) return [];
-    const q = recruitSearchQuery.trim().toLowerCase();
-    if (!q) return ALL_OPERATORS;
-    return ALL_OPERATORS.filter((op) => op.name.toLowerCase().includes(q));
-  }, [isRecruitModalOpen, recruitSearchQuery]);
 
   const activeSquad = useMemo(
     () =>
@@ -235,6 +227,9 @@ export function IntegratedStrategiesPage() {
     setVouchers(nextTheme.openingVoucherSets[0].professions);
     setTrioResult(null);
     setLockedIndices(new Set());
+    setMidRunPick(null);
+    setMidRunWarning(null);
+    setDecisionRoll(null);
   };
 
   const handleSelectSquad = (squadId: string) => {
@@ -423,7 +418,18 @@ export function IntegratedStrategiesPage() {
     const upgradableOperators = recruitedEntries
       .filter((entry) => !entry.upgraded && entry.operatorId !== overrides?.excludeId)
       .map((entry) => OPERATORS_BY_ID.get(entry.operatorId))
-      .filter((op): op is Operator => Boolean(op && op.rarity >= 4));
+      .filter((op): op is Operator => {
+        if (!op || op.rarity < 4) return false;
+        const isOwned =
+          overrides?.ownedOverride?.id === op.id
+            ? overrides.ownedOverride.owned
+            : ownedSet.has(op.id);
+        if (!allowNotObtained && !isOwned) return false;
+        const isE2 =
+          overrides?.e2Override?.id === op.id ? overrides.e2Override.e2 : e2Set.has(op.id);
+        if (!allowNonE2 && !isE2) return false;
+        return true;
+      });
 
     const res = pickMidRunOperator(
       filteredPool,
@@ -509,35 +515,26 @@ export function IntegratedStrategiesPage() {
     }));
   };
 
-  const handleToggleSelectToAdd = (operatorId: string) => {
-    setSelectedToAdd((prev) => {
-      const next = new Set(prev);
-      if (next.has(operatorId)) next.delete(operatorId);
-      else next.add(operatorId);
-      return next;
-    });
-  };
-
-  const closeRecruitModal = () => {
-    setSelectedToAdd(new Set());
-    setRecruitSearchQuery('');
+  const closeRecruitModal = useCallback(() => {
     setIsRecruitModalOpen(false);
-  };
+  }, []);
 
-  const handleAddSelectedToRecruited = () => {
-    const additions: RecruitedEntry[] = [];
-    for (const id of selectedToAdd) {
-      if (!recruitedIdSet.has(id)) {
-        additions.push({ operatorId: id, upgraded: false });
+  const handleAddSelectedToRecruited = useCallback(
+    (operatorIds: string[]) => {
+      const additions: RecruitedEntry[] = [];
+      for (const id of operatorIds) {
+        if (!recruitedIdSet.has(id)) {
+          additions.push({ operatorId: id, upgraded: false });
+        }
       }
-    }
-    if (additions.length > 0) {
-      updateModeSettings('integrated-strategies', {
-        recruited: [...recruitedEntries, ...additions],
-      });
-    }
-    closeRecruitModal();
-  };
+      if (additions.length > 0) {
+        updateModeSettings('integrated-strategies', {
+          recruited: [...recruitedEntries, ...additions],
+        });
+      }
+    },
+    [recruitedEntries, recruitedIdSet, updateModeSettings],
+  );
 
   return (
     <div
@@ -1346,123 +1343,12 @@ export function IntegratedStrategiesPage() {
       )}
 
       {/* Floating Operator Search Modal for Recruited Operators */}
-      {isRecruitModalOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Add operators to recruited list"
-          onKeyDown={(e) => {
-            if (e.key === 'Escape') closeRecruitModal();
-          }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
-        >
-          <div className="flex max-h-[85vh] w-full max-w-3xl flex-col border border-cyan-400/40 bg-[#12161E] shadow-2xl">
-            <header className="flex items-center justify-between border-b border-white/10 bg-[#1B1D22] px-4 py-3">
-              <div className="flex items-center gap-2">
-                <Search className="h-4 w-4 text-cyan-300" />
-                <h3 className="font-mono text-sm font-bold uppercase tracking-wider text-slate-100">
-                  Add Operators to Run
-                </h3>
-              </div>
-              <button
-                type="button"
-                aria-label="Close operator search"
-                onClick={closeRecruitModal}
-                className="inline-flex h-8 w-8 cursor-pointer items-center justify-center border border-white/15 text-slate-300 hover:border-cyan-400 hover:text-white"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </header>
-
-            <div className="border-b border-white/10 p-3">
-              <label className="relative block">
-                <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                <input
-                  type="text"
-                  aria-label="Search operator by name"
-                  placeholder="Search operator by name..."
-                  value={recruitSearchQuery}
-                  onChange={(e) => setRecruitSearchQuery(e.target.value)}
-                  className="min-h-[42px] w-full border border-white/15 bg-black/40 pr-3 pl-9 text-sm text-slate-100 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
-                />
-              </label>
-            </div>
-
-            <div className="flex-1 overflow-y-auto p-3">
-              {modalFilteredOperators.length === 0 ? (
-                <p className="py-8 text-center font-mono text-xs text-slate-400">
-                  No operators match "{recruitSearchQuery}".
-                </p>
-              ) : (
-                <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                  {modalFilteredOperators.map((op) => {
-                    const alreadyRecruited = recruitedIdSet.has(op.id);
-                    const isSelected = selectedToAdd.has(op.id);
-                    const rarityStyle = RARITY_COLORS[op.rarity];
-                    return (
-                      <button
-                        key={op.id}
-                        type="button"
-                        disabled={alreadyRecruited}
-                        onClick={() => handleToggleSelectToAdd(op.id)}
-                        aria-pressed={isSelected}
-                        className={`chamfer-sm flex cursor-pointer items-center gap-2.5 border p-2 text-left transition-all disabled:cursor-not-allowed disabled:opacity-45 ${
-                          isSelected
-                            ? 'border-cyan-400 bg-cyan-500/15 ring-1 ring-cyan-400/50'
-                            : `${rarityStyle.border} bg-black/40 hover:bg-white/5`
-                        }`}
-                      >
-                        <div className="h-12 w-12 shrink-0 overflow-hidden bg-black/50">
-                          <OperatorPortrait operatorId={op.id} operatorName={op.name} />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <p className="truncate font-mono text-xs font-bold text-slate-100">
-                            {op.name}
-                          </p>
-                          <p className="flex items-center gap-1 font-mono text-[10px] text-slate-400">
-                            <span>{op.rarity}★</span>
-                            <ProfessionIcon profession={op.profession} className="h-3 w-3" />
-                            <span>{op.profession}</span>
-                          </p>
-                          {alreadyRecruited ? (
-                            <span className="font-mono text-[10px] text-cyan-300">Recruited</span>
-                          ) : isSelected ? (
-                            <span className="font-mono text-[10px] font-bold text-cyan-300">
-                              Selected
-                            </span>
-                          ) : null}
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-
-            <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#1B1D22] px-4 py-3">
-              <span className="font-mono text-xs text-slate-300">
-                {selectedToAdd.size} selected
-              </span>
-              <div className="flex items-center gap-2">
-                <TacticalButton
-                  variant="secondary"
-                  onClick={closeRecruitModal}
-                >
-                  Cancel
-                </TacticalButton>
-                <TacticalButton
-                  variant="primary"
-                  disabled={selectedToAdd.size === 0}
-                  onClick={handleAddSelectedToRecruited}
-                >
-                  <Check className="h-4 w-4" />
-                  Add Selected
-                </TacticalButton>
-              </div>
-            </footer>
-          </div>
-        </div>
-      )}
+      <RecruitOperatorModal
+        isOpen={isRecruitModalOpen}
+        recruitedIdSet={recruitedIdSet}
+        onAddOperators={handleAddSelectedToRecruited}
+        onClose={closeRecruitModal}
+      />
     </div>
   );
 }

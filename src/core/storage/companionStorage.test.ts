@@ -75,4 +75,18 @@ describe('companionStorage', () => {
     expect(reset).toEqual(DEFAULT_STATE);
     expect(loadCompanionState()).toEqual(DEFAULT_STATE);
   });
+
+  it('deduplicates and filters invalid entries from roster ID lists', () => {
+    const sanitized = sanitizeState({
+      roster: {
+        ownedIds: ['char_002_amiya', 'char_002_amiya', '', 123],
+        disabledIds: ['char_103_angel', 'char_103_angel'],
+        e2Ids: ['char_002_amiya', 'char_002_amiya'],
+        favorites: [],
+      },
+    });
+    expect(sanitized.roster.ownedIds).toEqual(['char_002_amiya']);
+    expect(sanitized.roster.disabledIds).toEqual(['char_103_angel']);
+    expect(sanitized.roster.e2Ids).toEqual(['char_002_amiya']);
+  });
 });

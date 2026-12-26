@@ -43,7 +43,7 @@ export function CompanionProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<CompanionState>(() => loadCompanionState());
 
   useEffect(() => {
-    saveCompanionState(state);
+    saveCompanionState(state, true);
   }, [state]);
 
   const ownedSet = useMemo(() => new Set(state.roster.ownedIds), [state.roster.ownedIds]);

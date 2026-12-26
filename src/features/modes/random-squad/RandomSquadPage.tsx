@@ -9,7 +9,7 @@ import {
   UNIQUE_TAGS,
 } from '../../../core/operators/catalog';
 import { RARITY_COLORS } from '../../../core/assets/operatorAssets';
-import type { E2Filter } from '../../../core/operators/filters';
+import { DEFAULT_OPERATOR_FILTERS, filterOperators, type E2Filter } from '../../../core/operators/filters';
 import type { BannerPool, Operator, Position, Profession, Rarity } from '../../../core/operators/types';
 import {
   generateRandomSquad,
@@ -69,18 +69,23 @@ export function RandomSquadPage() {
             ? unownedOperators
             : ALL_OPERATORS;
 
-    return base.filter((op) => {
-      if (selectedProfessions.length > 0 && !selectedProfessions.includes(op.profession)) return false;
-      if (selectedBranches.length > 0 && !selectedBranches.includes(op.branch)) return false;
-      if (rarities.length > 0 && !rarities.includes(op.rarity)) return false;
-      if (bannerPools.length > 0 && !bannerPools.includes(op.bannerPool)) return false;
-      if (selectedFactions.length > 0 && !selectedFactions.includes(op.faction.name)) return false;
-      if (position !== 'ALL' && op.position !== position) return false;
-      if (selectedTags.length > 0 && !selectedTags.some((t) => op.tags.includes(t))) return false;
-      if (e2Filter === 'e2' && (op.rarity < 4 || !e2Set.has(op.id))) return false;
-      if (e2Filter === 'not-e2' && (op.rarity < 4 || e2Set.has(op.id))) return false;
-      return true;
-    });
+    return filterOperators(
+      base,
+      {
+        ...DEFAULT_OPERATOR_FILTERS,
+        professions: selectedProfessions,
+        branches: selectedBranches,
+        rarities,
+        bannerPools,
+        factions: selectedFactions,
+        position,
+        tags: selectedTags,
+        e2Status: e2Filter,
+      },
+      ownedSet,
+      new Set(),
+      e2Set,
+    );
   }, [
     poolSource,
     activeRosterOperators,
@@ -141,7 +146,7 @@ export function RandomSquadPage() {
   };
 
   const handleRerollSlot = (index: number) => {
-    const result = rerollSingleSlot(slots, index, filteredPool);
+    const result = rerollSingleSlot(slots, index, filteredPool, Math.random, preset);
     setSlots(result.slots);
     setWarnings(result.warning ? [result.warning] : []);
   };
@@ -149,7 +154,7 @@ export function RandomSquadPage() {
   const handleMarkUnownedAndReroll = (index: number, operatorId: string) => {
     setOwned(operatorId, false);
     const poolWithoutOp = filteredPool.filter((op) => op.id !== operatorId);
-    const result = rerollSingleSlot(slots, index, poolWithoutOp);
+    const result = rerollSingleSlot(slots, index, poolWithoutOp, Math.random, preset);
     setSlots(result.slots);
     setWarnings(result.warning ? [result.warning] : []);
   };
@@ -160,7 +165,7 @@ export function RandomSquadPage() {
 
     if (!nextE2 && e2Filter === 'e2' && !lockedIndices.has(index)) {
       const poolWithoutOp = filteredPool.filter((op) => op.id !== operatorId);
-      const result = rerollSingleSlot(slots, index, poolWithoutOp);
+      const result = rerollSingleSlot(slots, index, poolWithoutOp, Math.random, preset);
       if (result.warning) {
         const cleared = [...slots];
         cleared[index] = null;

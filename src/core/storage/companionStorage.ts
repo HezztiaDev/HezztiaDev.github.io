@@ -43,6 +43,17 @@ function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
 }
 
+function sanitizeStringIdList(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [];
+  const seen = new Set<string>();
+  for (const item of raw) {
+    if (typeof item === 'string' && item.length > 0) {
+      seen.add(item);
+    }
+  }
+  return Array.from(seen);
+}
+
 export function sanitizeState(raw: unknown): CompanionState {
   if (!raw || typeof raw !== 'object') {
     return structuredClone(DEFAULT_STATE);
@@ -72,18 +83,10 @@ export function sanitizeState(raw: unknown): CompanionState {
           : DEFAULT_STATE.appearance.blurPx,
     },
     roster: {
-      ownedIds: Array.isArray(rosterRaw.ownedIds)
-        ? rosterRaw.ownedIds.filter((id): id is string => typeof id === 'string')
-        : [],
-      disabledIds: Array.isArray(rosterRaw.disabledIds)
-        ? rosterRaw.disabledIds.filter((id): id is string => typeof id === 'string')
-        : [],
-      e2Ids: Array.isArray(rosterRaw.e2Ids)
-        ? rosterRaw.e2Ids.filter((id): id is string => typeof id === 'string')
-        : [],
-      favorites: Array.isArray(rosterRaw.favorites)
-        ? rosterRaw.favorites.filter((id): id is string => typeof id === 'string')
-        : [],
+      ownedIds: sanitizeStringIdList(rosterRaw.ownedIds),
+      disabledIds: sanitizeStringIdList(rosterRaw.disabledIds),
+      e2Ids: sanitizeStringIdList(rosterRaw.e2Ids),
+      favorites: sanitizeStringIdList(rosterRaw.favorites),
     },
     modeSettings: modeSettingsRaw,
   };
@@ -99,9 +102,10 @@ export function loadCompanionState(): CompanionState {
   }
 }
 
-export function saveCompanionState(state: CompanionState): void {
+export function saveCompanionState(state: CompanionState, skipSanitize = false): void {
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(sanitizeState(state)));
+    const payload = skipSanitize ? state : sanitizeState(state);
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
   } catch {
     // Ignore storage quota or private-browsing errors gracefully
   }

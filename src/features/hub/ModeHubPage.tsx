@@ -7,7 +7,8 @@ import { TacticalButton } from '../../components/TacticalButton';
 import { useCompanion } from '../../app/CompanionContext';
 
 export function ModeHubPage() {
-  const { state } = useCompanion();
+  const { ownedOperators, e2Set } = useCompanion();
+  const ownedE2Count = ownedOperators.filter((op) => op.rarity >= 4 && e2Set.has(op.id)).length;
 
   return (
     <div className="space-y-6">
@@ -29,7 +30,7 @@ export function ModeHubPage() {
               Owned Operators
             </p>
             <p className="mt-1 font-display text-3xl font-extrabold leading-none">
-              {state.roster.ownedIds.length}
+              {ownedOperators.length}
             </p>
           </div>
           <div className="border border-white/10 border-l-4 border-l-[#C2410C] bg-[#22252B] p-4 text-white">
@@ -37,7 +38,7 @@ export function ModeHubPage() {
               E2 Promoted (4★+)
             </p>
             <p className="mt-1 font-display text-3xl font-extrabold leading-none">
-              {state.roster.e2Ids.length}
+              {ownedE2Count}
             </p>
           </div>
         </div>
