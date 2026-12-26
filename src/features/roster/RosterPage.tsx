@@ -43,6 +43,7 @@ export function RosterPage() {
   } = useCompanion();
 
   const [filters, setFilters] = useState<OperatorFilterCriteria>(DEFAULT_OPERATOR_FILTERS);
+  const [showBranches, setShowBranches] = useState(false);
   const [showTags, setShowTags] = useState(false);
   const [showFactions, setShowFactions] = useState(false);
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
@@ -231,34 +232,59 @@ export function RosterPage() {
             })}
           </div>
 
-          {/* Row 3+: Subclasses (only visible when at least one class is selected) */}
-          {filters.professions.map((prof) => (
-            <div key={prof} className="flex flex-wrap items-center gap-1.5">
-              <span className="flex w-16 shrink-0 items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                <ProfessionIcon profession={prof} className="h-3.5 w-3.5" />
-                <span className="truncate">{prof.slice(0, 4)}</span>
-              </span>
-              {(BRANCHES_BY_PROFESSION[prof] ?? []).map((branch) => {
-                const active = filters.branches.includes(branch);
-                return (
-                  <button
-                    key={branch}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => toggleBranch(branch)}
-                    className={`flex min-h-[34px] cursor-pointer items-center gap-1.5 border px-2.5 font-mono text-xs transition-colors ${
-                      active
-                        ? 'border-cyan-400 bg-cyan-400/20 text-cyan-200'
-                        : 'border-white/10 bg-black/30 text-slate-300 hover:border-white/25'
-                    }`}
-                  >
-                    <BranchIcon branch={branch} profession={prof} className="h-4 w-4" />
-                    <span>{branch}</span>
-                  </button>
-                );
-              })}
+          {/* Row 3+: Subclasses (only visible when at least one class is selected; collapsed by default) */}
+          {filters.professions.length > 0 && (
+            <div className="space-y-2">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  aria-expanded={showBranches}
+                  onClick={() => setShowBranches((prev) => !prev)}
+                  className="flex min-h-[32px] cursor-pointer items-center gap-1.5 border border-white/15 bg-black/30 px-2.5 font-mono text-[11px] uppercase tracking-wider text-slate-300 hover:border-cyan-400/60 hover:text-white"
+                >
+                  {showBranches ? (
+                    <ChevronUp className="h-3.5 w-3.5" />
+                  ) : (
+                    <ChevronDown className="h-3.5 w-3.5" />
+                  )}
+                  <span>
+                    Subclasses{filters.branches.length > 0 ? ` (${filters.branches.length})` : ''}
+                  </span>
+                </button>
+              </div>
+              {showBranches && (
+                <div className="space-y-1.5 pl-2">
+                  {filters.professions.map((prof) => (
+                    <div key={prof} className="flex flex-wrap items-center gap-1.5">
+                      <span className="flex w-16 shrink-0 items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                        <ProfessionIcon profession={prof} className="h-3.5 w-3.5" />
+                        <span className="truncate">{prof.slice(0, 4)}</span>
+                      </span>
+                      {(BRANCHES_BY_PROFESSION[prof] ?? []).map((branch) => {
+                        const active = filters.branches.includes(branch);
+                        return (
+                          <button
+                            key={branch}
+                            type="button"
+                            aria-pressed={active}
+                            onClick={() => toggleBranch(branch)}
+                            className={`flex min-h-[34px] cursor-pointer items-center gap-1.5 border px-2.5 font-mono text-xs transition-colors ${
+                              active
+                                ? 'border-cyan-400 bg-cyan-400/20 text-cyan-200'
+                                : 'border-white/10 bg-black/30 text-slate-300 hover:border-white/25'
+                            }`}
+                          >
+                            <BranchIcon branch={branch} profession={prof} className="h-4 w-4" />
+                            <span>{branch}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
-          ))}
+          )}
 
           {/* Rarity Row */}
           <div className="flex flex-wrap items-center gap-1.5">

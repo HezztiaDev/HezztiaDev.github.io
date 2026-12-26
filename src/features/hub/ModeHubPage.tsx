@@ -32,7 +32,7 @@ export function ModeHubPage() {
               {state.roster.ownedIds.length}
             </p>
           </div>
-          <div className="border border-white/10 border-l-4 border-l-[#FF6B00] bg-[#22252B] p-4 text-white">
+          <div className="border border-white/10 border-l-4 border-l-[#C2410C] bg-[#22252B] p-4 text-white">
             <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-400">
               E2 Promoted (4★+)
             </p>

@@ -7,7 +7,7 @@ interface StatusBadgeProps {
 
 const TONE_CLASSES: Record<BadgeTone, string> = {
   cyan: 'bg-[#0098DC] text-white',
-  amber: 'bg-[#FF6B00] text-white',
+  amber: 'bg-[#C2410C] text-white',
   crimson: 'bg-red-600 text-white',
   slate: 'bg-[#2A2D35] text-slate-200',
 };

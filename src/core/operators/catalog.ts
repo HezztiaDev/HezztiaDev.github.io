@@ -25,7 +25,10 @@ export function getUniqueFactions(operators: Operator[] = ALL_OPERATORS): string
 export function getUniqueTags(operators: Operator[] = ALL_OPERATORS): string[] {
   const set = new Set<string>();
   for (const op of operators) {
-    for (const tag of op.tags) set.add(tag);
+    for (const tag of op.tags) {
+      const trimmed = tag.trim();
+      if (trimmed) set.add(trimmed);
+    }
   }
   return Array.from(set).sort((a, b) => a.localeCompare(b));
 }

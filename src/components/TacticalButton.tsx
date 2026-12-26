@@ -13,7 +13,7 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   secondary:
     'bg-[#2A2D35] text-slate-100 hover:bg-[#353944] active:bg-[#22252C] border-white/15',
   danger:
-    'bg-[#FF6B00] text-white hover:bg-[#FF8024] active:bg-[#E05D00] border-[#FF9E55]/40 font-semibold',
+    'bg-[#C2410C] text-white hover:bg-[#D95300] active:bg-[#9A3412] border-[#FB923C]/40 font-semibold',
 };
 
 export function TacticalButton({

@@ -81,7 +81,7 @@ export function OperatorCard({
         {isDisabled && (
           <span
             title="Excluded from RNG"
-            className="absolute bottom-1.5 left-1.5 flex h-6 w-6 items-center justify-center bg-[#FF6B00] text-white shadow"
+            className="absolute bottom-1.5 left-1.5 flex h-6 w-6 items-center justify-center bg-[#C2410C] text-white shadow"
           >
             <Ban className="h-3.5 w-3.5" />
           </span>

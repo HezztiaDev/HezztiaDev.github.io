@@ -12,7 +12,7 @@ interface ChamferCardProps {
 
 const ACCENT_BAR: Record<NonNullable<ChamferCardProps['accent']>, string> = {
   cyan: 'bg-[#0098DC]',
-  amber: 'bg-[#FF6B00]',
+  amber: 'bg-[#C2410C]',
   slate: 'bg-slate-400',
 };
 

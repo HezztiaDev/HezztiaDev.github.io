@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
-import { Check, Copy, Dices, Lock, RefreshCw, Unlock, X } from 'lucide-react';
+import { Check, ChevronDown, ChevronUp, Copy, Dices, Lock, RefreshCw, Unlock, X } from 'lucide-react';
 import { useCompanion } from '../../../app/CompanionContext';
 import {
   ALL_OPERATORS,
+  BRANCHES_BY_PROFESSION,
   PROFESSIONS,
   UNIQUE_FACTIONS,
   UNIQUE_TAGS,
@@ -15,6 +16,7 @@ import {
   rerollSingleSlot,
   type SquadPreset,
 } from '../../../core/rng/squadGenerator';
+import { BranchIcon } from '../../../components/BranchIcon';
 import { ChamferCard } from '../../../components/ChamferCard';
 import { OperatorPortrait } from '../../../components/OperatorPortrait';
 import { ProfessionIcon } from '../../../components/ProfessionIcon';
@@ -32,12 +34,18 @@ export function RandomSquadPage() {
   const [poolSource, setPoolSource] = useState<PoolSource>('full-catalog');
   const [squadSize, setSquadSize] = useState(12);
   const [preset, setPreset] = useState<SquadPreset>('balanced');
+  const [selectedProfessions, setSelectedProfessions] = useState<Profession[]>([]);
+  const [selectedBranches, setSelectedBranches] = useState<string[]>([]);
   const [rarities, setRarities] = useState<Rarity[]>([]);
   const [bannerPools, setBannerPools] = useState<BannerPool[]>([]);
-  const [faction, setFaction] = useState('');
+  const [selectedFactions, setSelectedFactions] = useState<string[]>([]);
   const [position, setPosition] = useState<Position | 'ALL'>('ALL');
-  const [tag, setTag] = useState('');
+  const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [e2Filter, setE2Filter] = useState<E2Filter>('all');
+
+  const [showBranches, setShowBranches] = useState(false);
+  const [showTags, setShowTags] = useState(false);
+  const [showFactions, setShowFactions] = useState(false);
 
   const [slots, setSlots] = useState<Array<Operator | null>>([]);
   const [lockedIndices, setLockedIndices] = useState<Set<number>>(new Set());
@@ -62,11 +70,13 @@ export function RandomSquadPage() {
             : ALL_OPERATORS;
 
     return base.filter((op) => {
+      if (selectedProfessions.length > 0 && !selectedProfessions.includes(op.profession)) return false;
+      if (selectedBranches.length > 0 && !selectedBranches.includes(op.branch)) return false;
       if (rarities.length > 0 && !rarities.includes(op.rarity)) return false;
       if (bannerPools.length > 0 && !bannerPools.includes(op.bannerPool)) return false;
-      if (faction && op.faction.name !== faction) return false;
+      if (selectedFactions.length > 0 && !selectedFactions.includes(op.faction.name)) return false;
       if (position !== 'ALL' && op.position !== position) return false;
-      if (tag && !op.tags.includes(tag)) return false;
+      if (selectedTags.length > 0 && !selectedTags.some((t) => op.tags.includes(t))) return false;
       if (e2Filter === 'e2' && (op.rarity < 4 || !e2Set.has(op.id))) return false;
       if (e2Filter === 'not-e2' && (op.rarity < 4 || e2Set.has(op.id))) return false;
       return true;
@@ -76,14 +86,29 @@ export function RandomSquadPage() {
     activeRosterOperators,
     ownedOperators,
     unownedOperators,
+    selectedProfessions,
+    selectedBranches,
     rarities,
     bannerPools,
-    faction,
+    selectedFactions,
     position,
-    tag,
+    selectedTags,
     e2Filter,
     e2Set,
   ]);
+
+  const toggleProfession = (prof: Profession) => {
+    setSelectedProfessions((prev) => {
+      const nextProfessions = prev.includes(prof)
+        ? prev.filter((p) => p !== prof)
+        : [...prev, prof];
+      const allowedBranches = new Set(
+        nextProfessions.flatMap((p) => BRANCHES_BY_PROFESSION[p] ?? []),
+      );
+      setSelectedBranches((bPrev) => bPrev.filter((b) => allowedBranches.has(b)));
+      return nextProfessions;
+    });
+  };
 
   const handleGenerate = (preserveLocks: boolean) => {
     const lockedSlots = preserveLocks
@@ -177,8 +202,8 @@ export function RandomSquadPage() {
         title="Random Squad Builder"
         rightSlot={<StatusBadge label={`${filteredPool.length} ELIGIBLE OPS`} tone="cyan" />}
       >
-        <div className="space-y-4">
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="space-y-3">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             <label className="space-y-1 text-xs">
               <span className="font-mono text-slate-400">Operator Pool</span>
               <select
@@ -233,107 +258,265 @@ export function RandomSquadPage() {
             </label>
 
             <label className="space-y-1 text-xs">
-              <span className="font-mono text-slate-400">Faction</span>
+              <span className="font-mono text-slate-400">Promotion Levels</span>
               <select
-                aria-label="Filter by faction"
-                value={faction}
-                onChange={(e) => setFaction(e.target.value)}
+                aria-label="Filter by E2 status"
+                value={e2Filter}
+                onChange={(e) => setE2Filter(e.target.value as E2Filter)}
                 className="min-h-[44px] w-full border border-white/15 bg-black/40 px-3 text-sm text-slate-100"
               >
-                <option value="">Any Faction</option>
-                {factions.map((f) => (
-                  <option key={f} value={f}>
-                    {f}
-                  </option>
-                ))}
+                <option value="all">All Promotion Levels</option>
+                <option value="e2">E2 Only (4★+)</option>
+                <option value="not-e2">Not E2 (4★+)</option>
+              </select>
+            </label>
+
+            <label className="space-y-1 text-xs">
+              <span className="font-mono text-slate-400">Position</span>
+              <select
+                aria-label="Filter by position"
+                value={position}
+                onChange={(e) => setPosition(e.target.value as Position | 'ALL')}
+                className="min-h-[44px] w-full border border-white/15 bg-black/40 px-3 text-sm text-slate-100"
+              >
+                <option value="ALL">Melee & Ranged</option>
+                <option value="MELEE">Melee Only</option>
+                <option value="RANGED">Ranged Only</option>
               </select>
             </label>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="flex flex-wrap gap-1">
-              {RARITIES.map((r) => {
-                const active = rarities.includes(r);
-                return (
-                  <button
-                    key={r}
-                    type="button"
-                    onClick={() =>
-                      setRarities((prev) =>
-                        prev.includes(r) ? prev.filter((x) => x !== r) : [...prev, r],
-                      )
-                    }
-                    className={`min-h-[36px] cursor-pointer border px-2.5 font-mono text-xs ${
-                      active
-                        ? 'border-amber-400 bg-amber-400/20 text-amber-200'
-                        : 'border-white/10 bg-black/30 text-slate-300'
-                    }`}
-                  >
-                    {r}★
-                  </button>
-                );
-              })}
+          {/* Class Row (Icons) */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="w-16 shrink-0 font-mono text-[10px] uppercase tracking-wider text-slate-400">
+              Class
+            </span>
+            {PROFESSIONS.map((prof) => {
+              const active = selectedProfessions.includes(prof);
+              return (
+                <button
+                  key={prof}
+                  type="button"
+                  aria-label={prof}
+                  title={prof}
+                  aria-pressed={active}
+                  onClick={() => toggleProfession(prof)}
+                  className={`flex min-h-[38px] min-w-[38px] cursor-pointer items-center justify-center border p-1.5 transition-colors ${
+                    active
+                      ? 'border-cyan-400 bg-cyan-400/20 text-cyan-200'
+                      : 'border-white/10 bg-black/30 text-slate-300 hover:border-white/25'
+                  }`}
+                >
+                  <ProfessionIcon profession={prof} className="h-6 w-6" />
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Subclasses Row (only visible when at least one class is selected; collapsed by default) */}
+          {selectedProfessions.length > 0 && (
+            <div className="space-y-2">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  aria-expanded={showBranches}
+                  onClick={() => setShowBranches((prev) => !prev)}
+                  className="flex min-h-[32px] cursor-pointer items-center gap-1.5 border border-white/15 bg-black/30 px-2.5 font-mono text-[11px] uppercase tracking-wider text-slate-300 hover:border-cyan-400/60 hover:text-white"
+                >
+                  {showBranches ? (
+                    <ChevronUp className="h-3.5 w-3.5" />
+                  ) : (
+                    <ChevronDown className="h-3.5 w-3.5" />
+                  )}
+                  <span>
+                    Subclasses{selectedBranches.length > 0 ? ` (${selectedBranches.length})` : ''}
+                  </span>
+                </button>
+              </div>
+              {showBranches && (
+                <div className="space-y-1.5 pl-2">
+                  {selectedProfessions.map((prof) => (
+                    <div key={prof} className="flex flex-wrap items-center gap-1.5">
+                      <span className="flex w-16 shrink-0 items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                        <ProfessionIcon profession={prof} className="h-3.5 w-3.5" />
+                        <span className="truncate">{prof.slice(0, 4)}</span>
+                      </span>
+                      {(BRANCHES_BY_PROFESSION[prof] ?? []).map((branch) => {
+                        const active = selectedBranches.includes(branch);
+                        return (
+                          <button
+                            key={branch}
+                            type="button"
+                            aria-pressed={active}
+                            onClick={() =>
+                              setSelectedBranches((prev) =>
+                                prev.includes(branch)
+                                  ? prev.filter((b) => b !== branch)
+                                  : [...prev, branch],
+                              )
+                            }
+                            className={`flex min-h-[34px] cursor-pointer items-center gap-1.5 border px-2.5 font-mono text-xs transition-colors ${
+                              active
+                                ? 'border-cyan-400 bg-cyan-400/20 text-cyan-200'
+                                : 'border-white/10 bg-black/30 text-slate-300 hover:border-white/25'
+                            }`}
+                          >
+                            <BranchIcon branch={branch} profession={prof} className="h-4 w-4" />
+                            <span>{branch}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
+          )}
 
-            <div className="flex flex-wrap gap-1">
-              {BANNER_POOLS.map((pool) => {
-                const active = bannerPools.includes(pool);
-                return (
-                  <button
-                    key={pool}
-                    type="button"
-                    onClick={() =>
-                      setBannerPools((prev) =>
-                        prev.includes(pool) ? prev.filter((x) => x !== pool) : [...prev, pool],
-                      )
-                    }
-                    className={`min-h-[36px] cursor-pointer border px-2.5 font-mono text-[11px] uppercase ${
-                      active
-                        ? 'border-cyan-400 bg-cyan-400/20 text-cyan-200'
-                        : 'border-white/10 bg-black/30 text-slate-400'
-                    }`}
-                  >
-                    {pool}
-                  </button>
-                );
-              })}
+          {/* Rarity Row */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="w-16 shrink-0 font-mono text-[10px] uppercase tracking-wider text-slate-400">
+              Rarity
+            </span>
+            {RARITIES.map((r) => {
+              const active = rarities.includes(r);
+              return (
+                <button
+                  key={r}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() =>
+                    setRarities((prev) =>
+                      prev.includes(r) ? prev.filter((x) => x !== r) : [...prev, r],
+                    )
+                  }
+                  className={`min-h-[34px] cursor-pointer border px-2.5 font-mono text-xs ${
+                    active
+                      ? 'border-amber-400 bg-amber-400/20 text-amber-200'
+                      : 'border-white/10 bg-black/30 text-slate-300 hover:border-white/25'
+                  }`}
+                >
+                  {r}★
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Banner Row */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="w-16 shrink-0 font-mono text-[10px] uppercase tracking-wider text-slate-400">
+              Banner
+            </span>
+            {BANNER_POOLS.map((pool) => {
+              const active = bannerPools.includes(pool);
+              return (
+                <button
+                  key={pool}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() =>
+                    setBannerPools((prev) =>
+                      prev.includes(pool) ? prev.filter((x) => x !== pool) : [...prev, pool],
+                    )
+                  }
+                  className={`min-h-[34px] cursor-pointer border px-2.5 font-mono text-[11px] uppercase ${
+                    active
+                      ? 'border-cyan-400 bg-cyan-400/20 text-cyan-200'
+                      : 'border-white/10 bg-black/30 text-slate-400 hover:border-white/25'
+                  }`}
+                >
+                  {pool}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Tags Row (Collapsible, starts hidden) */}
+          <div className="space-y-2">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                aria-expanded={showTags}
+                onClick={() => setShowTags((prev) => !prev)}
+                className="flex min-h-[32px] cursor-pointer items-center gap-1.5 border border-white/15 bg-black/30 px-2.5 font-mono text-[11px] uppercase tracking-wider text-slate-300 hover:border-cyan-400/60 hover:text-white"
+              >
+                {showTags ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+                <span>Tags{selectedTags.length > 0 ? ` (${selectedTags.length})` : ''}</span>
+              </button>
             </div>
+            {showTags && (
+              <div className="flex flex-wrap gap-1.5 pl-2">
+                {tags.map((t) => {
+                  const active = selectedTags.includes(t);
+                  return (
+                    <button
+                      key={t}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() =>
+                        setSelectedTags((prev) =>
+                          prev.includes(t) ? prev.filter((x) => x !== t) : [...prev, t],
+                        )
+                      }
+                      className={`min-h-[32px] cursor-pointer border px-2.5 font-mono text-xs transition-colors ${
+                        active
+                          ? 'border-cyan-400 bg-cyan-400/20 text-cyan-200'
+                          : 'border-white/10 bg-black/30 text-slate-300 hover:border-white/25'
+                      }`}
+                    >
+                      {t}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
 
-            <select
-              aria-label="Filter by position"
-              value={position}
-              onChange={(e) => setPosition(e.target.value as Position | 'ALL')}
-              className="min-h-[36px] border border-white/15 bg-black/40 px-2.5 text-xs text-slate-200"
-            >
-              <option value="ALL">Melee & Ranged</option>
-              <option value="MELEE">Melee Only</option>
-              <option value="RANGED">Ranged Only</option>
-            </select>
-
-            <select
-              aria-label="Filter by tag"
-              value={tag}
-              onChange={(e) => setTag(e.target.value)}
-              className="min-h-[36px] border border-white/15 bg-black/40 px-2.5 text-xs text-slate-200"
-            >
-              <option value="">Any Tag</option>
-              {tags.map((t) => (
-                <option key={t} value={t}>
-                  {t}
-                </option>
-              ))}
-            </select>
-
-            <select
-              aria-label="Filter by E2 status"
-              value={e2Filter}
-              onChange={(e) => setE2Filter(e.target.value as E2Filter)}
-              className="min-h-[36px] border border-white/15 bg-black/40 px-2.5 text-xs text-slate-200"
-            >
-              <option value="all">All Promotion Levels</option>
-              <option value="e2">E2 Only (4★+)</option>
-              <option value="not-e2">Not E2 (4★+)</option>
-            </select>
+          {/* Factions Row (Collapsible, starts hidden) */}
+          <div className="space-y-2">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                aria-expanded={showFactions}
+                onClick={() => setShowFactions((prev) => !prev)}
+                className="flex min-h-[32px] cursor-pointer items-center gap-1.5 border border-white/15 bg-black/30 px-2.5 font-mono text-[11px] uppercase tracking-wider text-slate-300 hover:border-cyan-400/60 hover:text-white"
+              >
+                {showFactions ? (
+                  <ChevronUp className="h-3.5 w-3.5" />
+                ) : (
+                  <ChevronDown className="h-3.5 w-3.5" />
+                )}
+                <span>
+                  Factions{selectedFactions.length > 0 ? ` (${selectedFactions.length})` : ''}
+                </span>
+              </button>
+            </div>
+            {showFactions && (
+              <div className="flex flex-wrap gap-1.5 pl-2">
+                {factions.map((f) => {
+                  const active = selectedFactions.includes(f);
+                  return (
+                    <button
+                      key={f}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() =>
+                        setSelectedFactions((prev) =>
+                          prev.includes(f) ? prev.filter((x) => x !== f) : [...prev, f],
+                        )
+                      }
+                      className={`min-h-[32px] cursor-pointer border px-2.5 font-mono text-xs transition-colors ${
+                        active
+                          ? 'border-cyan-400 bg-cyan-400/20 text-cyan-200'
+                          : 'border-white/10 bg-black/30 text-slate-300 hover:border-white/25'
+                      }`}
+                    >
+                      {f}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           <div className="flex flex-wrap gap-2 border-t border-white/10 pt-3">

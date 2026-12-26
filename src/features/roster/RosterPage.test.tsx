@@ -118,10 +118,17 @@ describe('RosterPage', () => {
     );
 
     // Subclasses are hidden until a class is selected
+    expect(screen.queryByRole('button', { name: /Subclasses/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Bearer' })).not.toBeInTheDocument();
 
     // Select Vanguard class (icon button with aria-label="Vanguard")
     await user.click(screen.getByRole('button', { name: 'Vanguard' }));
+    const subclassesToggle = screen.getByRole('button', { name: /Subclasses/i });
+    expect(subclassesToggle).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('button', { name: 'Bearer' })).not.toBeInTheDocument();
+
+    await user.click(subclassesToggle);
+    expect(subclassesToggle).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getByRole('button', { name: 'Bearer' })).toBeInTheDocument();
 
     // Tags and Factions start collapsed
