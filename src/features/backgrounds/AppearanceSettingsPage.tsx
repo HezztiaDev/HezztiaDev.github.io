@@ -76,7 +76,6 @@ export function AppearanceSettingsPage() {
                 </div>
                 <div className="bg-[#12161E] p-3">
                   <p className="font-mono text-xs font-semibold text-slate-100">{bg.title}</p>
-                  <p className="mt-1 text-xs text-slate-400">{bg.description}</p>
                 </div>
               </button>
             );

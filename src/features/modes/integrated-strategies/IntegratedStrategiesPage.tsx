@@ -501,14 +501,7 @@ export function IntegratedStrategiesPage() {
           >
             {activeTheme.name}
           </h2>
-          <span
-            className="inline-flex items-center border px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest"
-            style={{
-              borderColor: `${activeTheme.accentColor}66`,
-              backgroundColor: `${activeTheme.accentColor}1a`,
-              color: activeTheme.accentColor,
-            }}
-          >
+          <span className="inline-flex items-center border border-amber-400/60 bg-amber-400/15 px-2.5 py-0.5 font-mono text-xs font-bold uppercase tracking-widest text-amber-300 shadow-[0_0_10px_rgba(251,191,36,0.15)]">
             START HOPE: {startingHope}
           </span>
         </header>
