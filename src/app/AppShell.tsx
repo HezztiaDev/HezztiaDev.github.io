@@ -1,0 +1,190 @@
+import type { ReactNode } from 'react';
+import { NavLink } from 'react-router-dom';
+import { Compass, Layers, Settings, Users } from 'lucide-react';
+import { GAME_MODES } from '../core/modes/registry';
+import { BackgroundLayer } from '../components/BackgroundLayer';
+
+interface AppShellProps {
+  children: ReactNode;
+}
+
+export function AppShell({ children }: AppShellProps) {
+  const activeModes = GAME_MODES.filter((m) => m.status === 'active');
+
+  return (
+    <div className="relative flex min-h-[100dvh] flex-col text-slate-100">
+      <BackgroundLayer />
+
+      {/* Desktop Horizontal Topbar */}
+      <header className="sticky top-0 z-30 hidden border-b border-white/15 bg-[#141518]/95 backdrop-blur-md lg:block">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-6">
+          <div className="flex items-center gap-6">
+            <NavLink to="/" className="flex items-center gap-3">
+              <img
+                src={`${import.meta.env.BASE_URL}assets/logo_rhodes.png`}
+                alt="Rhodes Island"
+                className="h-9 w-9 shrink-0 object-contain"
+              />
+              <div className="flex flex-col leading-none">
+                <span className="font-display text-lg font-extrabold uppercase tracking-wider text-white">
+                  Arknights
+                </span>
+                <span className="font-display text-[10px] font-normal uppercase tracking-widest text-white">
+                  Chooser
+                </span>
+              </div>
+            </NavLink>
+
+            <nav className="flex items-center gap-1" aria-label="Main navigation">
+              <NavLink
+                to="/"
+                end
+                className={({ isActive }) =>
+                  `flex h-10 items-center gap-2 border-b-2 px-4 font-display text-sm font-bold uppercase tracking-wider transition-colors ${
+                    isActive
+                      ? 'border-[#0098DC] bg-[#262A32] text-white'
+                      : 'border-transparent text-slate-300 hover:bg-white/5 hover:text-white'
+                  }`
+                }
+              >
+                <Compass className="h-4 w-4" />
+                <span>Mode Hub</span>
+              </NavLink>
+
+              {activeModes.map((mode) => (
+                <NavLink
+                  key={mode.id}
+                  to={mode.route}
+                  className={({ isActive }) =>
+                    `flex h-10 items-center gap-2 border-b-2 px-4 font-display text-sm font-bold uppercase tracking-wider transition-colors ${
+                      isActive
+                        ? 'border-[#0098DC] bg-[#262A32] text-white'
+                        : 'border-transparent text-slate-300 hover:bg-white/5 hover:text-white'
+                    }`
+                  }
+                >
+                  <Layers className="h-4 w-4" />
+                  <span>{mode.name}</span>
+                </NavLink>
+              ))}
+
+              <NavLink
+                to="/roster"
+                className={({ isActive }) =>
+                  `flex h-10 items-center gap-2 border-b-2 px-4 font-display text-sm font-bold uppercase tracking-wider transition-colors ${
+                    isActive
+                      ? 'border-[#0098DC] bg-[#262A32] text-white'
+                      : 'border-transparent text-slate-300 hover:bg-white/5 hover:text-white'
+                  }`
+                }
+              >
+                <Users className="h-4 w-4" />
+                <span>Operator Roster</span>
+              </NavLink>
+            </nav>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <NavLink
+              to="/appearance"
+              aria-label="Appearance & Backup"
+              title="Appearance & Backup"
+              className={({ isActive }) =>
+                `flex h-9 w-9 items-center justify-center border transition-colors ${
+                  isActive
+                    ? 'border-[#0098DC] bg-[#0098DC] text-white'
+                    : 'border-white/15 bg-[#1E2025] text-slate-300 hover:border-white/40 hover:text-white'
+                }`
+              }
+            >
+              <Settings className="h-4 w-4" />
+            </NavLink>
+          </div>
+        </div>
+      </header>
+
+      {/* Mobile Top Header */}
+      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-white/15 bg-[#141518]/95 px-4 py-3 backdrop-blur-md lg:hidden">
+        <div className="flex items-center gap-2.5">
+          <img
+            src={`${import.meta.env.BASE_URL}assets/logo_rhodes.png`}
+            alt="Rhodes Island"
+            className="h-7 w-7 shrink-0 object-contain"
+          />
+          <div className="flex flex-col leading-none">
+            <span className="font-display text-base font-extrabold uppercase tracking-wider text-white">
+              Arknights
+            </span>
+            <span className="font-display text-[9px] font-normal uppercase tracking-widest text-white">
+              Chooser
+            </span>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content (Full-width centered container) */}
+      <main className="flex-1 px-4 py-5 pb-24 sm:px-6 lg:px-8 lg:py-7 lg:pb-12">
+        <div className="mx-auto max-w-7xl">{children}</div>
+      </main>
+
+      {/* Mobile Bottom Navigation */}
+      <nav
+        aria-label="Mobile navigation"
+        className="fixed right-0 bottom-0 left-0 z-30 border-t border-white/15 bg-[#141518]/95 backdrop-blur-md lg:hidden"
+        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+      >
+        <div className="grid grid-cols-5">
+          <NavLink
+            to="/"
+            end
+            className={({ isActive }) =>
+              `flex min-h-[56px] flex-col items-center justify-center gap-1 font-display text-[11px] font-bold uppercase ${
+                isActive ? 'bg-[#22252B] text-[#0098DC]' : 'text-slate-400'
+              }`
+            }
+          >
+            <Compass className="h-4 w-4" />
+            <span>Hub</span>
+          </NavLink>
+          {activeModes.slice(0, 2).map((mode) => (
+            <NavLink
+              key={mode.id}
+              to={mode.route}
+              className={({ isActive }) =>
+                `flex min-h-[56px] flex-col items-center justify-center gap-1 font-display text-[11px] font-bold uppercase ${
+                  isActive ? 'bg-[#22252B] text-[#0098DC]' : 'text-slate-400'
+                }`
+              }
+            >
+              <Layers className="h-4 w-4" />
+              <span className="truncate px-1">{mode.shortName}</span>
+            </NavLink>
+          ))}
+          <NavLink
+            to="/roster"
+            className={({ isActive }) =>
+              `flex min-h-[56px] flex-col items-center justify-center gap-1 font-display text-[11px] font-bold uppercase ${
+                isActive ? 'bg-[#22252B] text-[#0098DC]' : 'text-slate-400'
+              }`
+            }
+          >
+            <Users className="h-4 w-4" />
+            <span>Roster</span>
+          </NavLink>
+          <NavLink
+            to="/appearance"
+            aria-label="Appearance & Backup"
+            className={({ isActive }) =>
+              `flex min-h-[56px] flex-col items-center justify-center gap-1 text-[11px] ${
+                isActive ? 'bg-[#22252B] text-[#0098DC]' : 'text-slate-400'
+              }`
+            }
+          >
+            <Settings className="h-4 w-4" />
+            <span className="sr-only">Settings</span>
+          </NavLink>
+        </div>
+      </nav>
+    </div>
+  );
+}

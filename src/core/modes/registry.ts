@@ -1,0 +1,59 @@
+import { lazy } from 'react';
+import type { GameModeModule } from './types';
+
+export const GAME_MODES: GameModeModule[] = [
+  {
+    id: 'random-squad',
+    name: 'Random Squad Builder',
+    shortName: 'Squad RNG',
+    description: 'Generate randomized 12-operator squads with class balance, faction, or banner constraints.',
+    category: 'Tactical Operations',
+    status: 'active',
+    route: '/modes/random-squad',
+    Component: lazy(() =>
+      import('../../features/modes/random-squad/RandomSquadPage').then((m) => ({
+        default: m.RandomSquadPage,
+      })),
+    ),
+  },
+  {
+    id: 'integrated-strategies',
+    name: 'Integrated Strategies',
+    shortName: 'IS#2–IS#7',
+    description: 'Multi-theme Tactical Squad randomizer and Hope-aware opening recruitment assistant.',
+    category: 'Roguelike Expedition',
+    status: 'active',
+    route: '/modes/integrated-strategies',
+    Component: lazy(() =>
+      import('../../features/modes/integrated-strategies/IntegratedStrategiesPage').then((m) => ({
+        default: m.IntegratedStrategiesPage,
+      })),
+    ),
+  },
+  {
+    id: 'reclamation-algorithm',
+    name: 'Reclamation Algorithm',
+    shortName: 'Reclamation',
+    description: 'Expedition stamina planner, base construct checklist, and survival squad generator.',
+    category: 'Base & Survival',
+    status: 'coming-soon',
+    route: '/modes/reclamation-algorithm',
+  },
+  {
+    id: 'stronghold-protocol',
+    name: 'Stronghold Protocol',
+    shortName: 'Stronghold',
+    description: 'Wave draft strategy helper, trait synergy randomizer, and operator pool advisor.',
+    category: 'Auto-Defense',
+    status: 'coming-soon',
+    route: '/modes/stronghold-protocol',
+  },
+];
+
+export function getModeById(id: string): GameModeModule | undefined {
+  return GAME_MODES.find((mode) => mode.id === id);
+}
+
+export function getActiveModes(): GameModeModule[] {
+  return GAME_MODES.filter((mode) => mode.status === 'active');
+}

@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Inter", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #141518;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+@keyframes diceTumbleIn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) rotate(-320deg) scale(0.45);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-4px) rotate(10deg) scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes waveRipple {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.55);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.85);
+  }
+}
+
+.animate-dice-tumble {
+  animation: diceTumbleIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-wave-ripple {
+  animation: waveRipple 0.65s ease-out both;
+}

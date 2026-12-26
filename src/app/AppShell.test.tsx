@@ -1,0 +1,37 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
+import { CompanionProvider } from './CompanionContext';
+import { AppRoutes } from '../App';
+
+describe('AppShell & ModeHub', () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+  });
+
+  it('renders Mode Hub with active and planned modes and navigates to Appearance', async () => {
+    const user = userEvent.setup();
+    render(
+      <CompanionProvider>
+        <MemoryRouter initialEntries={['/']}>
+          <AppRoutes />
+        </MemoryRouter>
+      </CompanionProvider>,
+    );
+
+    expect(screen.getByText('PRTS Tactical Hub')).toBeInTheDocument();
+    expect(screen.queryByText('ONLINE')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Open Operator Roster/i })).toBeInTheDocument();
+    expect(screen.getByText('Reclamation Algorithm')).toBeInTheDocument();
+    expect(screen.getByText('Stronghold Protocol')).toBeInTheDocument();
+
+    const settingsLinks = screen.getAllByRole('link', { name: 'Appearance & Backup' });
+    await user.click(settingsLinks[0]);
+    expect(await screen.findByText('Background Wallpaper')).toBeInTheDocument();
+
+    const rosterLinks = screen.getAllByRole('link', { name: /Operator Roster|Roster/i });
+    await user.click(rosterLinks[0]);
+    expect(await screen.findByText('Operator Database & Personal Roster')).toBeInTheDocument();
+  });
+});

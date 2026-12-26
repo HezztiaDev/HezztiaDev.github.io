@@ -1,0 +1,42 @@
+[
+  {
+    "id": "solid-obsidian",
+    "title": "PRTS Tactical Dark",
+    "category": "Minimal",
+    "description": "Pure obsidian terminal canvas with subtle tactical grid.",
+    "assetPath": null,
+    "previewAccent": "#22d3ee"
+  },
+  {
+    "id": "rhodes-bridge",
+    "title": "Rhodes Island Bridge",
+    "category": "Rhodes Island",
+    "description": "Command deck telemetry overlay with cyan vector horizon.",
+    "assetPath": "assets/backgrounds/rhodes-bridge.svg",
+    "previewAccent": "#06b6d4"
+  },
+  {
+    "id": "chernobog-sector",
+    "title": "Chernobog Ruins",
+    "category": "Operations",
+    "description": "Amber caution grid and Originium storm atmospherics.",
+    "assetPath": "assets/backgrounds/chernobog-sector.svg",
+    "previewAccent": "#f59e0b"
+  },
+  {
+    "id": "sarkaz-furnace",
+    "title": "Furnaceside Horizon",
+    "category": "Integrated Strategies",
+    "description": "Crimson-ember tactical radar inspired by Kazdel.",
+    "assetPath": "assets/backgrounds/sarkaz-furnace.svg",
+    "previewAccent": "#ef4444"
+  },
+  {
+    "id": "caerula-arbor",
+    "title": "Caerula Deep",
+    "category": "Integrated Strategies",
+    "description": "Deep-sea bioluminescent sonar lines from Iberia.",
+    "assetPath": "assets/backgrounds/caerula-arbor.svg",
+    "previewAccent": "#38bdf8"
+  }
+]

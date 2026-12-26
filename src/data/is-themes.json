@@ -1,0 +1,1261 @@
+[
+  {
+    "id": "is2",
+    "name": "Phantom & Crimson Solitaire",
+    "shortName": "IS#2 Phantom",
+    "accentColor": "#ea580c",
+    "baseStartingHope": 6,
+    "hopeCosts": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 2,
+      "5": 3,
+      "6": 6
+    },
+    "squads": [
+      {
+        "id": "is2_rogue_1_band_1",
+        "name": "Leader Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Gain 4 Temporary Life Points at the beginning of each battle.",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is2_rogue_1_band_2",
+        "name": "Gathering Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "+2 Squad Size Limit, +2 Deployment Limit.",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is2_rogue_1_band_3",
+        "name": "Support Squad",
+        "iconPath": "assets/is/squad-support.svg",
+        "effectSummary": "Start with +20 Originium Ingots and +2 Hope.",
+        "hopeBonus": 2,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is2_rogue_1_band_4",
+        "name": "Spearhead Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Start with 1 Life Point; All Operators gain +15% ATK and +15% Max HP",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is2_rogue_1_band_5",
+        "name": "Tactical Assault Squad",
+        "iconPath": "assets/is/squad-vanguard.svg",
+        "effectSummary": "When recruiting a 4-star or above Vanguard or Guard Operator, that Operator is automatically Promoted.",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is2_rogue_1_band_6",
+        "name": "Tactical Fortification Squad",
+        "iconPath": "assets/is/squad-support.svg",
+        "effectSummary": "When recruiting a 4-star or above Defender or Supporter Operator, that Operator is automatically Promoted.",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is2_rogue_1_band_7",
+        "name": "Tactical Ranged Squad",
+        "iconPath": "assets/is/squad-sniper.svg",
+        "effectSummary": "When recruiting a 4-star or above Medic or Sniper Operator, that Operator is automatically Promoted.",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is2_rogue_1_band_8",
+        "name": "Tactical Destruction Squad",
+        "iconPath": "assets/is/squad-arts.svg",
+        "effectSummary": "When recruiting a 4-star or above Caster or Specialist Operator, that Operator is automatically Promoted.",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is2_rogue_1_band_9",
+        "name": "Research Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Start with +2 Life Points; Gain +30% Command EXP from battles",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is2_rogue_1_band_10",
+        "name": "First-Class Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "When Recruiting for the first time, gain a random Elite Recruitment Voucher",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      }
+    ],
+    "openingVoucherSets": [
+      {
+        "id": "first-move-advantage",
+        "name": "First Move Advantage (VAN / SNP / SPC)",
+        "professions": [
+          "Vanguard",
+          "Sniper",
+          "Specialist"
+        ]
+      },
+      {
+        "id": "steady-win",
+        "name": "Steady Win (DEF / CST / SNP)",
+        "professions": [
+          "Defender",
+          "Caster",
+          "Sniper"
+        ]
+      },
+      {
+        "id": "overcoming-weakness",
+        "name": "Overcoming Your Weakness (GRD / SUP / MED)",
+        "professions": [
+          "Guard",
+          "Supporter",
+          "Medic"
+        ]
+      },
+      {
+        "id": "flexible-deployment",
+        "name": "Flexible Deployment (VAN / SUP / SPC)",
+        "professions": [
+          "Vanguard",
+          "Supporter",
+          "Specialist"
+        ]
+      },
+      {
+        "id": "indestructible",
+        "name": "Indestructible (DEF / CST / MED)",
+        "professions": [
+          "Defender",
+          "Caster",
+          "Medic"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "is3",
+    "name": "Mizuki & Caerula Arbor",
+    "shortName": "IS#3 Mizuki",
+    "accentColor": "#0284c7",
+    "baseStartingHope": 6,
+    "hopeCosts": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 2,
+      "5": 3,
+      "6": 6
+    },
+    "squads": [
+      {
+        "id": "is3_rogue_2_band_1",
+        "name": "Leader Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "+2 Max Life Point, restore 1 additional Life Point after each battle",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is3_rogue_2_band_2",
+        "name": "Gathering Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "+2 Squad Size Limit, +2 Deployment Limit",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is3_rogue_2_band_3",
+        "name": "Support Squad",
+        "iconPath": "assets/is/squad-support.svg",
+        "effectSummary": "Start with +20 Originium Ingots and +2 Hope",
+        "hopeBonus": 2,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is3_rogue_2_band_4",
+        "name": "Spearhead Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Life Point is set to 1; All Operators gain +15% ATK and +15% HP",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is3_rogue_2_band_5",
+        "name": "Tactical Assault Squad",
+        "iconPath": "assets/is/squad-vanguard.svg",
+        "effectSummary": "[Guard] and [Vanguard] Operators cost 2 less Hope to recruit, 1 less Hope to promote, and have a greatly increased chance of being randomly promoted",
+        "hopeBonus": 0,
+        "discountedProfessions": [
+          "Vanguard",
+          "Guard"
+        ],
+        "discountAmount": 2
+      },
+      {
+        "id": "is3_rogue_2_band_6",
+        "name": "Tactical Fortification Squad",
+        "iconPath": "assets/is/squad-support.svg",
+        "effectSummary": "[Defender] and [Supporter] Operators cost 2 less Hope to recruit, 1 less Hope to promote, and have a greatly increased chance of being randomly promoted",
+        "hopeBonus": 0,
+        "discountedProfessions": [
+          "Defender",
+          "Supporter"
+        ],
+        "discountAmount": 2
+      },
+      {
+        "id": "is3_rogue_2_band_7",
+        "name": "Tactical Ranged Squad",
+        "iconPath": "assets/is/squad-sniper.svg",
+        "effectSummary": "[Medic] and [Sniper] Operators cost 2 less Hope to recruit, 1 less Hope to promote, and have a greatly increased chance of being randomly promoted",
+        "hopeBonus": 0,
+        "discountedProfessions": [
+          "Sniper",
+          "Medic"
+        ],
+        "discountAmount": 2
+      },
+      {
+        "id": "is3_rogue_2_band_8",
+        "name": "Tactical Destruction Squad",
+        "iconPath": "assets/is/squad-arts.svg",
+        "effectSummary": "[Caster] and [Specialist] Operators cost 2 less Hope to recruit, 1 less Hope to promote, and have a greatly increased chance of being randomly promoted",
+        "hopeBonus": 0,
+        "discountedProfessions": [
+          "Caster",
+          "Specialist"
+        ],
+        "discountAmount": 2
+      },
+      {
+        "id": "is3_rogue_2_band_9",
+        "name": "Research Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Start with +3 Objective Shield; +30% Command EXP gained from battles",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is3_rogue_2_band_10",
+        "name": "First-Class Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "When Recruiting for the first time, gain a random Advanced Recruitment Voucher",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is3_rogue_2_band_11",
+        "name": "Mind Over Matter Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Battles have a chance to yield an additional collectible",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is3_rogue_2_band_15",
+        "name": "Resourceful Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Gain 1 Die Roll upon entering a new floor",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is3_rogue_2_band_19",
+        "name": "People-Oriented Squad",
+        "iconPath": "assets/is/squad-vanguard.svg",
+        "effectSummary": "All Operators cost -1 Hope to recruit",
+        "hopeBonus": 0,
+        "discountedProfessions": [
+          "Vanguard",
+          "Guard",
+          "Defender",
+          "Sniper",
+          "Caster",
+          "Medic",
+          "Supporter",
+          "Specialist"
+        ],
+        "discountAmount": 1
+      }
+    ],
+    "openingVoucherSets": [
+      {
+        "id": "first-move-advantage",
+        "name": "First Move Advantage (VAN / SNP / SPC)",
+        "professions": [
+          "Vanguard",
+          "Sniper",
+          "Specialist"
+        ]
+      },
+      {
+        "id": "steady-win",
+        "name": "Steady Win (DEF / CST / SNP)",
+        "professions": [
+          "Defender",
+          "Caster",
+          "Sniper"
+        ]
+      },
+      {
+        "id": "overcoming-weakness",
+        "name": "Overcoming Your Weakness (GRD / SUP / MED)",
+        "professions": [
+          "Guard",
+          "Supporter",
+          "Medic"
+        ]
+      },
+      {
+        "id": "flexible-deployment",
+        "name": "Flexible Deployment (VAN / SUP / SPC)",
+        "professions": [
+          "Vanguard",
+          "Supporter",
+          "Specialist"
+        ]
+      },
+      {
+        "id": "indestructible",
+        "name": "Indestructible (DEF / CST / MED)",
+        "professions": [
+          "Defender",
+          "Caster",
+          "Medic"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "is4",
+    "name": "Expeditioner's Jǫklumarkar",
+    "shortName": "IS#4 Sami",
+    "accentColor": "#67e8f9",
+    "baseStartingHope": 6,
+    "hopeCosts": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 2,
+      "5": 3,
+      "6": 6
+    },
+    "squads": [
+      {
+        "id": "is4_rogue_3_band_1",
+        "name": "Leader Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "+2 Max Life Points, recover 1 additional Life Point after each battle",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is4_rogue_3_band_2",
+        "name": "Gathering Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "+2 Squad Size Limit, +2 Deployment Limit",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is4_rogue_3_band_3",
+        "name": "Support Squad",
+        "iconPath": "assets/is/squad-support.svg",
+        "effectSummary": "Start with +20 Originium Ingots and +2 Hope",
+        "hopeBonus": 2,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is4_rogue_3_band_4",
+        "name": "Spearhead Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Life Point is set to 1; All allied units gain +15% ATK and +15% HP",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is4_rogue_3_band_5",
+        "name": "Tactical Assault Squad",
+        "iconPath": "assets/is/squad-vanguard.svg",
+        "effectSummary": "[Guard] and [Vanguard] Operators cost 2 less Hope to recruit, 1 less Hope to promote, and have a greatly increased chance of being randomly promoted",
+        "hopeBonus": 0,
+        "discountedProfessions": [
+          "Vanguard",
+          "Guard"
+        ],
+        "discountAmount": 2
+      },
+      {
+        "id": "is4_rogue_3_band_6",
+        "name": "Tactical Fortification Squad",
+        "iconPath": "assets/is/squad-support.svg",
+        "effectSummary": "[Defender] and [Supporter] Operators cost 2 less Hope to recruit, 1 less Hope to promote, and have a greatly increased chance of being randomly promoted",
+        "hopeBonus": 0,
+        "discountedProfessions": [
+          "Defender",
+          "Supporter"
+        ],
+        "discountAmount": 2
+      },
+      {
+        "id": "is4_rogue_3_band_7",
+        "name": "Tactical Ranged Squad",
+        "iconPath": "assets/is/squad-sniper.svg",
+        "effectSummary": "[Medic] and [Sniper] Operators cost 2 less Hope to recruit, 1 less Hope to promote, and have a greatly increased chance of being randomly promoted",
+        "hopeBonus": 0,
+        "discountedProfessions": [
+          "Sniper",
+          "Medic"
+        ],
+        "discountAmount": 2
+      },
+      {
+        "id": "is4_rogue_3_band_8",
+        "name": "Tactical Destruction Squad",
+        "iconPath": "assets/is/squad-arts.svg",
+        "effectSummary": "[Caster] and [Specialist] Operators cost 2 less Hope to recruit, 1 less Hope to promote, and have a greatly increased chance of being randomly promoted",
+        "hopeBonus": 0,
+        "discountedProfessions": [
+          "Caster",
+          "Specialist"
+        ],
+        "discountAmount": 2
+      },
+      {
+        "id": "is4_rogue_3_band_9",
+        "name": "Special Training Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Start with +3 Objective Shield, promoting Operators will not require Hope",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is4_rogue_3_band_10",
+        "name": "First-Class Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Gain an additional Advanced Recruitment Voucher during initial recruitment, and 5-star Promoted Operators have a greatly increased chance of appearing",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is4_rogue_3_band_11",
+        "name": "Eternal Hunting Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "+2 Max Life Points, not earning a Perfect will additionally add 1 Collapse value, earning Perfect will subtract 2 Collapse value",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is4_rogue_3_band_12",
+        "name": "Life Prioritizing Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Start with 3 random Foldartals, Clairvoyance will also predict Foldartals",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is4_rogue_3_band_13",
+        "name": "Scientific Thinking Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Start with Anti-Interference Index at 0, but entering a new Floor will increase it by 2",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      }
+    ],
+    "openingVoucherSets": [
+      {
+        "id": "first-move-advantage",
+        "name": "First Move Advantage (VAN / SNP / SPC)",
+        "professions": [
+          "Vanguard",
+          "Sniper",
+          "Specialist"
+        ]
+      },
+      {
+        "id": "steady-win",
+        "name": "Steady Win (DEF / CST / SNP)",
+        "professions": [
+          "Defender",
+          "Caster",
+          "Sniper"
+        ]
+      },
+      {
+        "id": "overcoming-weakness",
+        "name": "Overcoming Your Weakness (GRD / SUP / MED)",
+        "professions": [
+          "Guard",
+          "Supporter",
+          "Medic"
+        ]
+      },
+      {
+        "id": "flexible-deployment",
+        "name": "Flexible Deployment (VAN / SUP / SPC)",
+        "professions": [
+          "Vanguard",
+          "Supporter",
+          "Specialist"
+        ]
+      },
+      {
+        "id": "indestructible",
+        "name": "Indestructible (DEF / CST / MED)",
+        "professions": [
+          "Defender",
+          "Caster",
+          "Medic"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "is5",
+    "name": "Sarkaz's Furnaceside Fables",
+    "shortName": "IS#5 Sarkaz",
+    "accentColor": "#dc2626",
+    "baseStartingHope": 6,
+    "hopeCosts": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 2,
+      "5": 3,
+      "6": 6
+    },
+    "squads": [
+      {
+        "id": "is5_rogue_4_band_1",
+        "name": "Leader Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Max Life Point +2, recover 1 additional Life Point after each battle",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is5_rogue_4_band_3",
+        "name": "Gathering Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Squad Size Limit +2, Deployment Limit +2, and recruits 5 Rhodes Island Reserve Operators at the start",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is5_rogue_4_band_4",
+        "name": "Support Squad",
+        "iconPath": "assets/is/squad-support.svg",
+        "effectSummary": "Starting Originium Ingots +20, Starting Hope +2",
+        "hopeBonus": 2,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is5_rogue_4_band_6",
+        "name": "Spearhead Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Life Point is set to 1; All allied units gain +15% ATK and +15% HP",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is5_rogue_4_band_8",
+        "name": "Tactical Assault Squad",
+        "iconPath": "assets/is/squad-vanguard.svg",
+        "effectSummary": "4-star or above [Guard] and [Vanguard] Operators cost 2 less Hope to recruit and 1 less Hope to promote. Operators from first recruitment will already be promoted and Recruitment Vouchers are more likely to appear in shops",
+        "hopeBonus": 0,
+        "discountedProfessions": [
+          "Vanguard",
+          "Guard"
+        ],
+        "discountAmount": 2
+      },
+      {
+        "id": "is5_rogue_4_band_9",
+        "name": "Tactical Fortification Squad",
+        "iconPath": "assets/is/squad-support.svg",
+        "effectSummary": "4-star or above [Defender] and [Supporter] Operators cost 2 less Hope to recruit and 1 less Hope to promote. Operators from first recruitment will already be promoted and Recruitment Vouchers are more likely to appear in shops",
+        "hopeBonus": 0,
+        "discountedProfessions": [
+          "Defender",
+          "Supporter"
+        ],
+        "discountAmount": 2
+      },
+      {
+        "id": "is5_rogue_4_band_10",
+        "name": "Tactical Ranged Squad",
+        "iconPath": "assets/is/squad-sniper.svg",
+        "effectSummary": "4-star or above [Medic] and [Sniper] Operators cost 2 less Hope to recruit and 1 less Hope to promote. Operators from first recruitment will already be promoted and Recruitment Vouchers are more likely to appear in shops",
+        "hopeBonus": 0,
+        "discountedProfessions": [
+          "Sniper",
+          "Medic"
+        ],
+        "discountAmount": 2
+      },
+      {
+        "id": "is5_rogue_4_band_11",
+        "name": "Tactical Destruction Squad",
+        "iconPath": "assets/is/squad-arts.svg",
+        "effectSummary": "4-star or above [Caster] and [Specialist] Operators cost 2 less Hope to recruit and 1 less Hope to promote. Operators from first recruitment will already be promoted and Recruitment Vouchers are more likely to appear in shops",
+        "hopeBonus": 0,
+        "discountedProfessions": [
+          "Caster",
+          "Specialist"
+        ],
+        "discountAmount": 2
+      },
+      {
+        "id": "is5_rogue_4_band_12",
+        "name": "First-Class Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "5-star Operators will already be promoted when recruited",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is5_rogue_4_band_13",
+        "name": "Improvisation Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Gain 1 random Collectible upon entering a new floor",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is5_rogue_4_band_14",
+        "name": "Soul Escort Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Gain 2 Inspirers upon entering a new floor",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is5_rogue_4_band_16",
+        "name": "Erudite Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Starting Toil Limit +5, Starting Hope +2",
+        "hopeBonus": 2,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is5_rogue_4_band_18",
+        "name": "Blueprint Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Node Refresh count +1, first refresh is free",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is5_rogue_4_band_20",
+        "name": "Ingots Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Upon entering a new floor, Originium Ingots +5; the first refresh will not consume Plans and will result in a Rogue Trader; defeated <Spines of Epoch> will drop an additional 2 Originium Ingots",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is5_rogue_4_band_21",
+        "name": "Collection Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Starting Hope +1; when interpreting Plans and Lingerers, the chance of obtaining a Collectible greatly increases, and will always obtain rarer Collectible",
+        "hopeBonus": 1,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is5_rogue_4_band_22",
+        "name": "Mimic Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Randomly receive a partial bonus from 2 other squads",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is5_rogue_4_band_30",
+        "name": "Top Gun Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "When Recruiting for the first time, gain a random Top Operator Recruitment Voucher; Top Operator Rec. Voucher becomes purchasable",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      }
+    ],
+    "openingVoucherSets": [
+      {
+        "id": "first-move-advantage",
+        "name": "First Move Advantage (VAN / SNP / SPC)",
+        "professions": [
+          "Vanguard",
+          "Sniper",
+          "Specialist"
+        ]
+      },
+      {
+        "id": "steady-win",
+        "name": "Steady Win (DEF / CST / SNP)",
+        "professions": [
+          "Defender",
+          "Caster",
+          "Sniper"
+        ]
+      },
+      {
+        "id": "overcoming-weakness",
+        "name": "Overcoming Your Weakness (GRD / SUP / MED)",
+        "professions": [
+          "Guard",
+          "Supporter",
+          "Medic"
+        ]
+      },
+      {
+        "id": "flexible-deployment",
+        "name": "Flexible Deployment (VAN / SUP / SPC)",
+        "professions": [
+          "Vanguard",
+          "Supporter",
+          "Specialist"
+        ]
+      },
+      {
+        "id": "indestructible",
+        "name": "Indestructible (DEF / CST / MED)",
+        "professions": [
+          "Defender",
+          "Caster",
+          "Medic"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "is6",
+    "name": "Sui's Garden of Grotesqueries",
+    "shortName": "IS#6 Sui",
+    "accentColor": "#f472b6",
+    "baseStartingHope": 6,
+    "hopeCosts": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 3,
+      "6": 6
+    },
+    "squads": [
+      {
+        "id": "is6_rogue_5_band_1",
+        "name": "Leader Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "+2 Max Life Points, recover 1 additional Life Point after each battle",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is6_rogue_5_band_3",
+        "name": "Special Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Squad Size Limit +2, Deployment Limit +2; start with 5 Rhodes Island Reserve Operators recruited",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is6_rogue_5_band_5",
+        "name": "Support Squad",
+        "iconPath": "assets/is/squad-support.svg",
+        "effectSummary": "Start with +20 Originium Ingots and +2 Hope",
+        "hopeBonus": 2,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is6_rogue_5_band_7",
+        "name": "Tactical Assault Squad",
+        "iconPath": "assets/is/squad-vanguard.svg",
+        "effectSummary": "4-star or above Guard and Vanguard Operators cost 1 less Hope to recruit and promote; Operators from first recruitment will already be promoted and Recruitment Vouchers are more likely to appear in shops",
+        "hopeBonus": 0,
+        "discountedProfessions": [
+          "Vanguard",
+          "Guard"
+        ],
+        "discountAmount": 1
+      },
+      {
+        "id": "is6_rogue_5_band_8",
+        "name": "Tactical Fortification Squad",
+        "iconPath": "assets/is/squad-support.svg",
+        "effectSummary": "4-star or above Defender and Supporter Operators cost 1 less Hope to recruit and promote; Operators from first recruitment will already be promoted and Recruitment Vouchers are more likely to appear in shops",
+        "hopeBonus": 0,
+        "discountedProfessions": [
+          "Defender",
+          "Supporter"
+        ],
+        "discountAmount": 1
+      },
+      {
+        "id": "is6_rogue_5_band_9",
+        "name": "Tactical Ranged Squad",
+        "iconPath": "assets/is/squad-sniper.svg",
+        "effectSummary": "4-star or above Medic and Sniper Operators cost 1 less Hope to recruit and promote; Operators from first recruitment will already be promoted and Recruitment Vouchers are more likely to appear in shops",
+        "hopeBonus": 0,
+        "discountedProfessions": [
+          "Sniper",
+          "Medic"
+        ],
+        "discountAmount": 1
+      },
+      {
+        "id": "is6_rogue_5_band_10",
+        "name": "Tactical Destruction Squad",
+        "iconPath": "assets/is/squad-arts.svg",
+        "effectSummary": "4-star or above Caster and Specialist Operators cost 1 less Hope to recruit and promote; Operators from first recruitment will already be promoted and Recruitment Vouchers are more likely to appear in shops",
+        "hopeBonus": 0,
+        "discountedProfessions": [
+          "Caster",
+          "Specialist"
+        ],
+        "discountAmount": 1
+      },
+      {
+        "id": "is6_rogue_5_band_11",
+        "name": "High Ground Breaching Squad",
+        "iconPath": "assets/is/squad-sniper.svg",
+        "effectSummary": "All Caster, Sniper, Medic, and Supporter Operators above 4-star cost 2 less Hope to recruit",
+        "hopeBonus": 0,
+        "discountedProfessions": [
+          "Sniper",
+          "Caster",
+          "Medic",
+          "Supporter"
+        ],
+        "discountAmount": 2
+      },
+      {
+        "id": "is6_rogue_5_band_12",
+        "name": "Ground Breaching Squad",
+        "iconPath": "assets/is/squad-vanguard.svg",
+        "effectSummary": "All Vanguard, Guard, Defender, and Specialist Operators above 4-star cost 2 less Hope to recruit",
+        "hopeBonus": 0,
+        "discountedProfessions": [
+          "Vanguard",
+          "Guard",
+          "Defender",
+          "Specialist"
+        ],
+        "discountAmount": 2
+      },
+      {
+        "id": "is6_rogue_5_band_13",
+        "name": "First-Class Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "5-star Operators will already be promoted when recruited",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is6_rogue_5_band_15",
+        "name": "Tourist Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Coin coffer size +1; coins tossed +1",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is6_rogue_5_band_17",
+        "name": "Sui Regulator Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Recruitment Voucher conserve limit +1, gain a random conserved Recruitment Voucher upon entering a new floor until limit reached",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is6_rogue_5_band_19",
+        "name": "Tianshi Bureau Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "+1 Candle when entering Sui's Remnant Consciousness on 2nd and 4th floors, can enter Sui's Remnant Consciousness through Safe House nodes",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is6_rogue_5_band_21",
+        "name": "Blooming Flowers Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Life Points spent in Plan nodes fixed at 1; When tossing coins, 1 or more Flower Coins will grant +1 Coupon; Start with Tongbao 'A People United'",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is6_rogue_5_band_22",
+        "name": "Perilous Game Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "When 1 or more Risk Coins are tossed, Treasure Chest is more likely to appear in Combat and Emergency Ops; Start with 'Interdependent Luck' and Tongbao 'Dream of Curio'",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is6_rogue_5_band_23",
+        "name": "Sui's Shadow Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Randomly receive a variant effect from another squad",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is6_rogue_5_band_24",
+        "name": "Proxy Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Extra choice when entering some non-combat nodes. Chance to give +1 to Hope, Max Life Points, Coupon limit, or Originium Ingot when entering non-combat or Doubts nodes",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is6_rogue_5_band_25",
+        "name": "Knowledge Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "When Recruiting for the first time, gain a random Top Operator Recruitment Voucher; Top Operator Rec. Voucher becomes purchasable. Start with 'The Ascent'",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is6_rogue_5_band_26",
+        "name": "Merchant Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Gain 3 Originium Ingots when exchanging Tongbao. Rogue Trader are guaranteed to appear with vertical paths, and Rogue Trader prices are reduced by 50%. Start with 'Tactile Token'",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      }
+    ],
+    "openingVoucherSets": [
+      {
+        "id": "first-move-advantage",
+        "name": "First Move Advantage (VAN / SNP / SPC)",
+        "professions": [
+          "Vanguard",
+          "Sniper",
+          "Specialist"
+        ]
+      },
+      {
+        "id": "steady-win",
+        "name": "Steady Win (DEF / CST / SNP)",
+        "professions": [
+          "Defender",
+          "Caster",
+          "Sniper"
+        ]
+      },
+      {
+        "id": "overcoming-weakness",
+        "name": "Overcoming Your Weakness (GRD / SUP / MED)",
+        "professions": [
+          "Guard",
+          "Supporter",
+          "Medic"
+        ]
+      },
+      {
+        "id": "flexible-deployment",
+        "name": "Flexible Deployment (VAN / SUP / SPC)",
+        "professions": [
+          "Vanguard",
+          "Supporter",
+          "Specialist"
+        ]
+      },
+      {
+        "id": "indestructible",
+        "name": "Indestructible (DEF / CST / MED)",
+        "professions": [
+          "Defender",
+          "Caster",
+          "Medic"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "is7",
+    "name": "The Black Flow of the Drowning Seekers",
+    "shortName": "IS#7 Bolívar",
+    "accentColor": "#a855f7",
+    "baseStartingHope": 6,
+    "hopeCosts": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 3,
+      "6": 6
+    },
+    "squads": [
+      {
+        "id": "is7_rogue_6_band_1",
+        "name": "Leader Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "+2 Max Life Points, recover 1 additional Life Point after each battle",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is7_rogue_6_band_3",
+        "name": "Special Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Squad Size Limit +2, Deployment Limit +2; start with 5 Rhodes Island Reserve Operators recruited",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is7_rogue_6_band_4",
+        "name": "Support Squad",
+        "iconPath": "assets/is/squad-support.svg",
+        "effectSummary": "Start with +20 Originium Ingots and +2 Hope",
+        "hopeBonus": 2,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is7_rogue_6_band_6",
+        "name": "Spearhead Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Start with 1 Life Point; All allied units gain +15% ATK, +15% DEF and +15% Max HP",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is7_rogue_6_band_8",
+        "name": "Tactical Assault Squad",
+        "iconPath": "assets/is/squad-vanguard.svg",
+        "effectSummary": "4-star or above Guard and Vanguard Operators cost 2 less Hope to recruit and 1 less Hope to promote. Operators from first recruitment will already be promoted and Recruitment Vouchers are more likely to appear in shops",
+        "hopeBonus": 0,
+        "discountedProfessions": [
+          "Vanguard",
+          "Guard"
+        ],
+        "discountAmount": 2
+      },
+      {
+        "id": "is7_rogue_6_band_9",
+        "name": "Tactical Fortification Squad",
+        "iconPath": "assets/is/squad-support.svg",
+        "effectSummary": "4-star or above Defender and Supporter Operators cost 2 less Hope to recruit and 1 less Hope to promote. Operators from first recruitment will already be promoted and Recruitment Vouchers are more likely to appear in shops",
+        "hopeBonus": 0,
+        "discountedProfessions": [
+          "Defender",
+          "Supporter"
+        ],
+        "discountAmount": 2
+      },
+      {
+        "id": "is7_rogue_6_band_10",
+        "name": "Tactical Ranged Squad",
+        "iconPath": "assets/is/squad-sniper.svg",
+        "effectSummary": "4-star or above Medic and Sniper Operators cost 2 less Hope to recruit and 1 less Hope to promote. Operators from first recruitment will already be promoted and Recruitment Vouchers are more likely to appear in shops",
+        "hopeBonus": 0,
+        "discountedProfessions": [
+          "Sniper",
+          "Medic"
+        ],
+        "discountAmount": 2
+      },
+      {
+        "id": "is7_rogue_6_band_11",
+        "name": "Tactical Destruction Squad",
+        "iconPath": "assets/is/squad-arts.svg",
+        "effectSummary": "4-star or above Caster and Specialist Operators cost 2 less Hope to recruit and 1 less Hope to promote. Operators from first recruitment will already be promoted and Recruitment Vouchers are more likely to appear in shops",
+        "hopeBonus": 0,
+        "discountedProfessions": [
+          "Caster",
+          "Specialist"
+        ],
+        "discountAmount": 2
+      },
+      {
+        "id": "is7_rogue_6_band_12",
+        "name": "High Ground Breaching Squad",
+        "iconPath": "assets/is/squad-sniper.svg",
+        "effectSummary": "All Caster, Sniper, Medic, and Supporter Operators above 4-star cost 2 less Hope to recruit",
+        "hopeBonus": 0,
+        "discountedProfessions": [
+          "Sniper",
+          "Caster",
+          "Medic",
+          "Supporter"
+        ],
+        "discountAmount": 2
+      },
+      {
+        "id": "is7_rogue_6_band_13",
+        "name": "Low Ground Breaching Squad",
+        "iconPath": "assets/is/squad-vanguard.svg",
+        "effectSummary": "All Vanguard, Guard, Defender, and Specialist Operators above 4-star cost 2 less Hope to recruit",
+        "hopeBonus": 0,
+        "discountedProfessions": [
+          "Vanguard",
+          "Guard",
+          "Defender",
+          "Specialist"
+        ],
+        "discountAmount": 2
+      },
+      {
+        "id": "is7_rogue_6_band_14",
+        "name": "Root Research Squad",
+        "iconPath": "assets/is/squad-arts.svg",
+        "effectSummary": "4-star or above Primal Caster, Primal Protector, Primal Guard, and Ritualist Operators cost 2 less Hope to recruit and promote; start with 'Convallis's Prayer'",
+        "hopeBonus": 0,
+        "discountedProfessions": [
+          "Guard",
+          "Caster"
+        ],
+        "discountAmount": 2
+      },
+      {
+        "id": "is7_rogue_6_band_15",
+        "name": "Civilization Advancement Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Eliminating Practopia Ideal Sources will grant 2 Energy and 1 random Collectible",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is7_rogue_6_band_17",
+        "name": "Pioneer Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Gain 1 random Artifact or Conceptual upon entering a new Floor",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is7_rogue_6_band_19",
+        "name": "Supertrader Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Receptacle Capacity +2, gain 8 ingots whenever you sell 3 Parts at a Trader node",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      },
+      {
+        "id": "is7_rogue_6_band_21",
+        "name": "Geological Investigation Squad",
+        "iconPath": "assets/is/squad-leader.svg",
+        "effectSummary": "Can explore different nodes; increases the likelihood of obtaining a collectible after battle",
+        "hopeBonus": 0,
+        "discountedProfessions": [],
+        "discountAmount": 0
+      }
+    ],
+    "openingVoucherSets": [
+      {
+        "id": "first-move-advantage",
+        "name": "First Move Advantage (VAN / SNP / SPC)",
+        "professions": [
+          "Vanguard",
+          "Sniper",
+          "Specialist"
+        ]
+      },
+      {
+        "id": "steady-win",
+        "name": "Steady Win (DEF / CST / SNP)",
+        "professions": [
+          "Defender",
+          "Caster",
+          "Sniper"
+        ]
+      },
+      {
+        "id": "overcoming-weakness",
+        "name": "Overcoming Your Weakness (GRD / SUP / MED)",
+        "professions": [
+          "Guard",
+          "Supporter",
+          "Medic"
+        ]
+      },
+      {
+        "id": "flexible-deployment",
+        "name": "Flexible Deployment (VAN / SUP / SPC)",
+        "professions": [
+          "Vanguard",
+          "Supporter",
+          "Specialist"
+        ]
+      },
+      {
+        "id": "indestructible",
+        "name": "Indestructible (DEF / CST / MED)",
+        "professions": [
+          "Defender",
+          "Caster",
+          "Medic"
+        ]
+      }
+    ]
+  }
+]
