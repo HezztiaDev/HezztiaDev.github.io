@@ -33,7 +33,7 @@ export const DEFAULT_STATE: CompanionState = {
   roster: {
     ownedIds: ALL_OPERATORS.map((op) => op.id),
     disabledIds: [],
-    e2Ids: [],
+    e2Ids: ALL_OPERATORS.filter((op) => op.rarity >= 4).map((op) => op.id),
     favorites: [],
   },
   modeSettings: {},

@@ -65,16 +65,24 @@ describe('RosterPage', () => {
     );
 
     await user.type(screen.getByLabelText('Search operators'), 'Exusiai');
+    // All 4-star+ operators start as E2 by default; toggling Exusiai removes her from e2Ids
+    await user.click(screen.getByRole('button', { name: 'Toggle Exusiai E2' }));
+    expect(JSON.parse(window.localStorage.getItem(STORAGE_KEY)!).roster.e2Ids).not.toContain(
+      'char_103_angel',
+    );
+
+    await user.clear(screen.getByLabelText('Search operators'));
+    await user.selectOptions(screen.getByLabelText('Filter by E2 status'), 'not-e2');
+    expect(screen.getByText('Exusiai')).toBeInTheDocument();
+
+    // Re-enabling Exusiai E2 and marking her unowned automatically clears her E2 status
     await user.click(screen.getByRole('button', { name: 'Toggle Exusiai E2' }));
     expect(JSON.parse(window.localStorage.getItem(STORAGE_KEY)!).roster.e2Ids).toContain(
       'char_103_angel',
     );
 
-    await user.clear(screen.getByLabelText('Search operators'));
     await user.selectOptions(screen.getByLabelText('Filter by E2 status'), 'e2');
-    expect(screen.getByText('Exusiai')).toBeInTheDocument();
-
-    // Marking Exusiai unowned automatically clears her E2 status
+    await user.type(screen.getByLabelText('Search operators'), 'Exusiai');
     await user.click(screen.getByRole('button', { name: 'Toggle Exusiai owned' }));
     expect(JSON.parse(window.localStorage.getItem(STORAGE_KEY)!).roster.e2Ids).not.toContain(
       'char_103_angel',

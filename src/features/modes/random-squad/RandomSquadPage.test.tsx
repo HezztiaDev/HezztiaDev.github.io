@@ -79,17 +79,31 @@ describe('RandomSquadPage', () => {
     const e2Btns = screen.getAllByRole('button', { name: / E2$/i });
     expect(e2Btns.length).toBeGreaterThan(0);
 
+    const initialE2Count = JSON.parse(window.localStorage.getItem(STORAGE_KEY)!).roster.e2Ids.length;
     await user.click(e2Btns[0]);
-    expect(JSON.parse(window.localStorage.getItem(STORAGE_KEY)!).roster.e2Ids).toHaveLength(1);
+    expect(JSON.parse(window.localStorage.getItem(STORAGE_KEY)!).roster.e2Ids).toHaveLength(
+      initialE2Count - 1,
+    );
+
+    await user.selectOptions(screen.getByLabelText('Filter by E2 status'), 'not-e2');
+    await user.click(screen.getByRole('button', { name: /Generate Squad/i }));
+    const notE2Buttons = screen.getAllByRole('button', { name: / E2$/i });
+    expect(notE2Buttons).toHaveLength(1);
+
+    await user.click(notE2Buttons[0]);
+    expect(JSON.parse(window.localStorage.getItem(STORAGE_KEY)!).roster.e2Ids).toHaveLength(
+      initialE2Count,
+    );
 
     await user.selectOptions(screen.getByLabelText('Filter by E2 status'), 'e2');
     await user.click(screen.getByRole('button', { name: /Generate Squad/i }));
     const e2OnlyButtons = screen.getAllByRole('button', { name: / E2$/i });
-    expect(e2OnlyButtons).toHaveLength(1);
+    expect(e2OnlyButtons.length).toBeGreaterThan(0);
 
-    // Disabling E2 while "E2 Only" is active triggers a re-roll (clears slot if no other E2 exists)
+    // Disabling E2 while "E2 Only" is active triggers a re-roll on that slot
     await user.click(e2OnlyButtons[0]);
-    expect(JSON.parse(window.localStorage.getItem(STORAGE_KEY)!).roster.e2Ids).toHaveLength(0);
-    expect(screen.queryAllByRole('button', { name: / E2$/i })).toHaveLength(0);
+    expect(JSON.parse(window.localStorage.getItem(STORAGE_KEY)!).roster.e2Ids).toHaveLength(
+      initialE2Count - 1,
+    );
   });
 });
