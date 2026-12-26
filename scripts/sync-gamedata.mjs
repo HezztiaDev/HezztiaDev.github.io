@@ -33,19 +33,30 @@ function formatSubProfession(subId) {
     .join(' ');
 }
 
-function classifyBannerPool(id, op, kernelIds, recruitIds) {
+const COLLAB_FACTIONS = new Set(['rainbow', 'laios', 'mujica']);
+const COLLAB_IDS = new Set([
+  'char_1029_yato2',
+  'char_1030_noirc2',
+  'char_1048_orchd2',
+  'char_1049_catap2',
+  'char_4077_palico',
+  'char_4019_ncdeer',
+  'char_4067_lolxh',
+]);
+
+function classifyBannerPool(id, op, factionId, kernelIds, limitedIds, recruitIds) {
   const itemObtain = String(op.itemObtainApproach ?? '').toLowerCase();
   if (op.isNotObtainable) return 'welfare';
+  if (COLLAB_IDS.has(id) || COLLAB_FACTIONS.has(factionId) || itemObtain.includes('collaboration')) {
+    return 'collab';
+  }
   if (op.rarity === 'TIER_1' || op.rarity === 'TIER_2' || op.rarity === 'TIER_3') {
     return 'starter';
   }
-  if (id.includes('char_1012_') || itemObtain.includes('collaboration')) {
-    return 'collab';
-  }
-  if (itemObtain.includes('limited') || op.potentialItemId?.includes('limited')) {
+  if (limitedIds.has(id)) {
     return 'limited';
   }
-  if (kernelIds.has(id)) {
+  if (op.classicPotentialItemId || kernelIds.has(id)) {
     return 'kernel';
   }
   if (
@@ -54,6 +65,7 @@ function classifyBannerPool(id, op, kernelIds, recruitIds) {
     itemObtain.includes('credit') ||
     itemObtain.includes('integrated strategies') ||
     itemObtain.includes('reclamation') ||
+    itemObtain.includes('anniversary') ||
     (!itemObtain.includes('headhunting') && !recruitIds.has(id))
   ) {
     return 'welfare';
@@ -78,17 +90,26 @@ function extractMaxStats(op) {
   };
 }
 
-function extractKernelAndRecruitIds(gachaTable) {
+function extractGachaPools(gachaTable) {
   const kernelIds = new Set();
+  const limitedIds = new Set();
   const recruitIds = new Set();
 
   for (const pool of gachaTable.gachaPoolClient ?? []) {
+    if (pool.limitParam?.limitedCharId) {
+      limitedIds.add(pool.limitParam.limitedCharId);
+    }
+
     const name = String(pool.gachaPoolName ?? '').toLowerCase();
     const rule = String(pool.gachaRuleType ?? '').toLowerCase();
     if (name.includes('kernel') || rule.includes('classic')) {
       for (const up of pool.dynMeta?.upCharInfo?.perCharList ?? []) {
         for (const id of up.charIdList ?? []) kernelIds.add(id);
       }
+      if (pool.dynMeta?.main6RarityCharId) kernelIds.add(pool.dynMeta.main6RarityCharId);
+      if (pool.dynMeta?.sub6RarityCharId) kernelIds.add(pool.dynMeta.sub6RarityCharId);
+      for (const id of pool.dynMeta?.rare5CharList ?? []) kernelIds.add(id);
+      for (const id of pool.dynMeta?.attainRare6CharList ?? []) kernelIds.add(id);
     }
   }
 
@@ -100,7 +121,7 @@ function extractKernelAndRecruitIds(gachaTable) {
   const matches = recruitDetail.match(/char_[0-9]+_[a-zA-Z0-9_]+/g) ?? [];
   for (const id of matches) recruitIds.add(id);
 
-  return { kernelIds, recruitIds };
+  return { kernelIds, limitedIds, recruitIds };
 }
 
 async function fetchJson(filename) {
@@ -112,7 +133,7 @@ async function fetchJson(filename) {
 }
 
 export function normalizeOperators(characterTable, teamTable, gachaTable) {
-  const { kernelIds, recruitIds } = extractKernelAndRecruitIds(gachaTable);
+  const { kernelIds, limitedIds, recruitIds } = extractGachaPools(gachaTable);
   const operators = [];
 
   for (const [id, op] of Object.entries(characterTable)) {
@@ -138,7 +159,7 @@ export function normalizeOperators(characterTable, teamTable, gachaTable) {
         id: factionId,
         name: factionName,
       },
-      bannerPool: classifyBannerPool(id, op, kernelIds, recruitIds),
+      bannerPool: classifyBannerPool(id, op, factionId, kernelIds, limitedIds, recruitIds),
       stats: extractMaxStats(op),
     });
   }
