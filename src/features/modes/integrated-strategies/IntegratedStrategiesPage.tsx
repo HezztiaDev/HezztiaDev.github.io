@@ -691,7 +691,7 @@ export function IntegratedStrategiesPage() {
                       <img
                         src={`${import.meta.env.BASE_URL}${squad.iconPath}`}
                         alt={squad.name}
-                        className="h-12 w-12 shrink-0"
+                        className="h-12 w-12 shrink-0 object-contain"
                       />
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
@@ -978,7 +978,7 @@ export function IntegratedStrategiesPage() {
             <img
               src={`${import.meta.env.BASE_URL}${activeSquad.iconPath}`}
               alt={activeSquad.name}
-              className="h-8 w-8 shrink-0"
+              className="h-8 w-8 shrink-0 object-contain"
             />
             <div>
               <p className="font-mono text-xs font-bold text-slate-100">{activeSquad.name}</p>

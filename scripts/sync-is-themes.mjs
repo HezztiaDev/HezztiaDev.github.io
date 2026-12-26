@@ -52,8 +52,11 @@ const VOUCHER_PRESETS = [
   },
 ];
 
-function pickIconPath(name, discountedProfessions) {
-  const lower = name.toLowerCase();
+function pickIconPath(metaId, item, discountedProfessions) {
+  if (item?.iconId) {
+    return `assets/is/${metaId}/${item.iconId}.png`;
+  }
+  const lower = String(item?.name ?? '').toLowerCase();
   if (lower.includes('assault') || discountedProfessions.includes('Vanguard')) {
     return 'assets/is/squad-vanguard.svg';
   }
@@ -123,7 +126,7 @@ async function main() {
       squads.push({
         id: `${meta.id}_${itemId}`,
         name: item.name,
-        iconPath: pickIconPath(item.name, discountedProfessions),
+        iconPath: pickIconPath(meta.id, item, discountedProfessions),
         effectSummary: item.usage,
         hopeBonus,
         discountedProfessions,
