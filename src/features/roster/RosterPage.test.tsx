@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { CompanionProvider } from '../../app/CompanionContext';
 import { RosterPage } from './RosterPage';
@@ -28,11 +28,18 @@ describe('RosterPage', () => {
     );
 
     await user.click(screen.getByRole('button', { name: 'Inspect Exusiai' }));
-    expect(screen.getByRole('dialog')).toBeInTheDocument();
-    expect(screen.getByText('MAX HP')).toBeInTheDocument();
+    const dialog = screen.getByRole('dialog');
+    expect(dialog).toBeInTheDocument();
+    expect(within(dialog).getByText('MAX HP')).toBeInTheDocument();
+    expect(within(dialog).getByText('Class')).toBeInTheDocument();
+    expect(within(dialog).getByText('Archetype')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /Enabled in RNG/i }));
     expect(screen.getByRole('button', { name: /Excluded from RNG/i })).toBeInTheDocument();
+
+    // Clicking outside the modal content (on the backdrop) closes the dialog
+    await user.click(dialog);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
   it('requires confirmation before applying bulk ownership changes', async () => {
