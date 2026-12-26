@@ -256,6 +256,16 @@ export function IntegratedStrategiesPage() {
     updateModeSettings('integrated-strategies', { disabledSquadIds: Array.from(next) });
   };
 
+  const hasDisabledSquadInTheme = activeTheme.squads.some((s) => disabledSquadIds.has(s.id));
+
+  const handleEnableAllSquads = () => {
+    const next = new Set(disabledSquadIds);
+    for (const s of activeTheme.squads) {
+      next.delete(s.id);
+    }
+    updateModeSettings('integrated-strategies', { disabledSquadIds: Array.from(next) });
+  };
+
   const handleRandomizeSquad = () => {
     const enabled = activeTheme.squads.filter((s) => !disabledSquadIds.has(s.id));
     if (enabled.length === 0) return;
@@ -628,6 +638,12 @@ export function IntegratedStrategiesPage() {
           title="Tactical Squad"
           rightSlot={
             <div className="flex flex-wrap items-center gap-2">
+              {hasDisabledSquadInTheme && (
+                <TacticalButton variant="secondary" onClick={handleEnableAllSquads}>
+                  <Check className="h-4 w-4" />
+                  Enable All
+                </TacticalButton>
+              )}
               <TacticalButton variant="secondary" onClick={handleRandomizeSquad}>
                 <Dices className="h-4 w-4" />
                 Randomize Squad
