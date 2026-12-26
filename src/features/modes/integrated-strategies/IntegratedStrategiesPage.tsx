@@ -655,12 +655,14 @@ export function IntegratedStrategiesPage() {
                     key={squad.id}
                     data-testid={isSelected ? 'active-is-squad' : `squad-option-${squad.id}`}
                     className={`chamfer-sm flex flex-col justify-between border p-3 transition-all ${
-                      isVisuallySelected
-                        ? 'bg-[#1B222E] ring-1'
-                        : 'border-white/10 bg-black/45 opacity-50 hover:bg-white/5 hover:opacity-85'
-                    } ${isBlinking ? 'animate-squad-blink' : ''} ${isDisabled ? 'opacity-25' : ''}`}
+                      isDisabled
+                        ? 'border-dashed border-red-500/45 bg-[#160B0E]/80 opacity-60'
+                        : isVisuallySelected
+                          ? 'bg-[#1B222E] ring-1'
+                          : 'border-white/10 bg-black/45 opacity-55 hover:bg-white/5 hover:opacity-85'
+                    } ${isBlinking ? 'animate-squad-blink' : ''}`}
                     style={
-                      isVisuallySelected
+                      !isDisabled && isVisuallySelected
                         ? {
                             borderColor: activeTheme.accentColor,
                             boxShadow: `0 0 22px ${activeTheme.accentColor}55`,
@@ -671,7 +673,7 @@ export function IntegratedStrategiesPage() {
                     <button
                       type="button"
                       onClick={() => handleSelectSquad(squad.id)}
-                      className="flex cursor-pointer items-start gap-3 text-left"
+                      className={`flex cursor-pointer items-start gap-3 text-left ${isDisabled ? 'grayscale' : ''}`}
                     >
                       <img
                         src={`${import.meta.env.BASE_URL}${squad.iconPath}`}
@@ -679,12 +681,29 @@ export function IntegratedStrategiesPage() {
                         className="h-12 w-12 shrink-0"
                       />
                       <div className="min-w-0">
-                        <p className="font-mono text-xs font-bold text-slate-100">{squad.name}</p>
+                        <div className="flex items-center gap-2">
+                          <p
+                            className={`font-mono text-xs font-bold ${
+                              isDisabled ? 'text-slate-400 line-through' : 'text-slate-100'
+                            }`}
+                          >
+                            {squad.name}
+                          </p>
+                          {isDisabled && (
+                            <span className="border border-red-500/40 bg-red-500/15 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-red-300">
+                              Excluded
+                            </span>
+                          )}
+                        </div>
                         <p className="mt-1 text-xs text-slate-400">{squad.effectSummary}</p>
                       </div>
                     </button>
                     <div className="mt-2 flex items-center justify-between border-t border-white/10 pt-2">
-                      <span className="font-mono text-[10px] text-cyan-300">
+                      <span
+                        className={`font-mono text-[10px] ${
+                          isDisabled ? 'text-slate-500' : 'text-cyan-300'
+                        }`}
+                      >
                         {squad.hopeBonus > 0
                           ? `+${squad.hopeBonus} Hope`
                           : squad.discountedProfessions.length > 0
@@ -694,7 +713,11 @@ export function IntegratedStrategiesPage() {
                       <button
                         type="button"
                         onClick={() => toggleSquadEnabled(squad.id)}
-                        className="cursor-pointer font-mono text-[10px] text-slate-400 hover:text-amber-300"
+                        className={`cursor-pointer border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase transition-colors ${
+                          isDisabled
+                            ? 'border-emerald-400/50 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25'
+                            : 'border-white/15 bg-black/30 text-slate-300 hover:border-red-400/60 hover:text-red-300'
+                        }`}
                       >
                         {isDisabled ? 'Enable' : 'Exclude'}
                       </button>
