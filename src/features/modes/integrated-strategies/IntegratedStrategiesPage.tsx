@@ -568,10 +568,20 @@ export function IntegratedStrategiesPage() {
         <ChamferCard
           title="Tactical Squad"
           rightSlot={
-            <TacticalButton variant="secondary" onClick={handleRandomizeSquad}>
-              <Dices className="h-4 w-4" />
-              Randomize Squad
-            </TacticalButton>
+            <div className="flex flex-wrap items-center gap-2">
+              <TacticalButton variant="secondary" onClick={handleRandomizeSquad}>
+                <Dices className="h-4 w-4" />
+                Randomize Squad
+              </TacticalButton>
+              <TacticalButton
+                variant="primary"
+                disabled={!activeSquad}
+                onClick={() => setRunPhase('opening')}
+              >
+                Next: Opening Vouchers
+                <ArrowRight className="h-4 w-4" />
+              </TacticalButton>
+            </div>
           }
         >
           <div className="space-y-4">
@@ -584,13 +594,15 @@ export function IntegratedStrategiesPage() {
                     key={squad.id}
                     data-testid={isSelected ? 'active-is-squad' : `squad-option-${squad.id}`}
                     className={`chamfer-sm flex flex-col justify-between border p-3 transition-all ${
-                      isSelected ? 'bg-black/55' : 'border-white/10 bg-black/30 hover:bg-white/5'
-                    } ${isDisabled ? 'opacity-45' : ''}`}
+                      isSelected
+                        ? 'bg-[#1B222E] ring-1'
+                        : 'border-white/10 bg-black/45 opacity-50 hover:bg-white/5 hover:opacity-85'
+                    } ${isDisabled ? 'opacity-25' : ''}`}
                     style={
                       isSelected
                         ? {
                             borderColor: activeTheme.accentColor,
-                            boxShadow: `0 0 14px ${activeTheme.accentColor}2b`,
+                            boxShadow: `0 0 22px ${activeTheme.accentColor}55`,
                           }
                         : undefined
                     }
@@ -635,14 +647,6 @@ export function IntegratedStrategiesPage() {
               <span className="font-mono text-xs text-slate-400">
                 {activeSquad ? `Selected: ${activeSquad.name}` : 'Select a Tactical Squad or roll one randomly.'}
               </span>
-              <TacticalButton
-                variant="primary"
-                disabled={!activeSquad}
-                onClick={() => setRunPhase('opening')}
-              >
-                Next: Opening Vouchers
-                <ArrowRight className="h-4 w-4" />
-              </TacticalButton>
             </div>
           </div>
         </ChamferCard>
