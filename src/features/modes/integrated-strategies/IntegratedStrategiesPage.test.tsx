@@ -92,11 +92,6 @@ describe('IntegratedStrategiesPage', () => {
     await user.click(screen.getByRole('button', { name: /^Confirm Choice$/i }));
     expect(screen.getByText('1 RECRUITED')).toBeInTheDocument();
 
-    // Toggle Upgraded status in the recruited list
-    const upgradeBtn = screen.getByRole('button', { name: /Not Upgraded/i });
-    await user.click(upgradeBtn);
-    expect(screen.getByRole('button', { name: /^Upgraded$/i })).toBeInTheDocument();
-
     // Open floating operator search modal, search, select multiple operators, and add them
     await user.click(screen.getByRole('button', { name: /Search operators to add/i }));
     const searchInput = screen.getByLabelText('Search operator by name');
@@ -107,6 +102,11 @@ describe('IntegratedStrategiesPage', () => {
     await user.click(screen.getByRole('button', { name: /Exusiai 6★ Sniper/i }));
     await user.click(screen.getByRole('button', { name: /Add Selected/i }));
     expect(screen.getByText('3 RECRUITED')).toBeInTheDocument();
+
+    // Toggle Upgraded status in the recruited list (Amiya & Exusiai are 4★+, so at least one button exists even if the random pick was 3★)
+    const upgradeButtons = screen.getAllByRole('button', { name: /Not Upgraded/i });
+    await user.click(upgradeButtons[0]);
+    expect(screen.getByRole('button', { name: /^Upgraded$/i })).toBeInTheDocument();
 
     // New Run clears the recruited list and returns to Step 1 (Tactical Squad)
     await user.click(screen.getByRole('button', { name: /New Run/i }));
