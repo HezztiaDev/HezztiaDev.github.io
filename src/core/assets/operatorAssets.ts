@@ -4,6 +4,8 @@ const ARKNIGHTS_ASSETS2_EN_BASE =
   'https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/en/assets/dyn/arts/charavatars';
 const ACESHIP_AVATAR_BASE =
   'https://raw.githubusercontent.com/Aceship/Arknight-Images/main/avatars';
+const ACESHIP_SUBCLASS_BASE =
+  'https://raw.githubusercontent.com/Aceship/Arknight-Images/main/ui/subclass';
 
 export function getOperatorAvatarUrl(operatorId: string): string {
   return `${ARKNIGHTS_ASSETS2_EN_BASE}/${encodeURIComponent(operatorId)}.png`;
@@ -11,6 +13,10 @@ export function getOperatorAvatarUrl(operatorId: string): string {
 
 export function getOperatorAceshipAvatarUrl(operatorId: string): string {
   return `${ACESHIP_AVATAR_BASE}/${encodeURIComponent(operatorId)}.png`;
+}
+
+export function getBranchIconUrl(branch: string): string {
+  return `${ACESHIP_SUBCLASS_BASE}/sub_${encodeURIComponent(branch.toLowerCase())}_icon.png`;
 }
 
 export function getOperatorFallbackUrl(): string {

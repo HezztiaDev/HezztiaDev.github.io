@@ -43,13 +43,12 @@ export function ModeHubPage() {
         </div>
       </ChamferCard>
 
-      {/* Operation Terminals */}
+      {/* Modules */}
       <div>
         <div className="mb-3 flex items-center justify-between">
           <h2 className="font-display text-lg font-extrabold uppercase tracking-wider text-white">
-            Terminal // Operations
+            MODULES
           </h2>
-          <span className="font-mono text-xs text-slate-400">{GAME_MODES.length} Modules</span>
         </div>
 
         <div className="grid gap-4 md:grid-cols-2">
@@ -59,7 +58,6 @@ export function ModeHubPage() {
               <ChamferCard
                 key={mode.id}
                 title={mode.name}
-                subtitle={mode.category}
                 accent={isActive ? 'cyan' : 'amber'}
                 rightSlot={
                   <StatusBadge

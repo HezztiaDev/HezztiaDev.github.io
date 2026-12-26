@@ -48,7 +48,7 @@ export function AppShell({ children }: AppShellProps) {
                 }
               >
                 <Compass className="h-4 w-4" />
-                <span>Mode Hub</span>
+                <span>Hub</span>
               </NavLink>
 
               {activeModes.map((mode) => (

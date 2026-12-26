@@ -44,7 +44,7 @@ describe('RosterPage', () => {
     );
 
     const beforeCount = JSON.parse(window.localStorage.getItem(STORAGE_KEY)!).roster.ownedIds.length;
-    await user.click(screen.getByRole('button', { name: /Mark Filtered Unowned/i }));
+    await user.click(screen.getByRole('button', { name: 'UNOWNED' }));
 
     expect(screen.getByRole('dialog')).toBeInTheDocument();
     expect(screen.getByText(/Confirm Bulk Roster Update/i)).toBeInTheDocument();
@@ -89,7 +89,7 @@ describe('RosterPage', () => {
     );
   });
 
-  it('requires confirmation for Mark All as E2 and Mark All as Non-E2', async () => {
+  it('requires confirmation for Mark as E2 and NOT E2', async () => {
     const user = userEvent.setup();
     render(
       <CompanionProvider>
@@ -97,15 +97,48 @@ describe('RosterPage', () => {
       </CompanionProvider>,
     );
 
-    await user.click(screen.getByRole('button', { name: /Mark All as E2/i }));
+    await user.click(screen.getByRole('button', { name: 'NOT E2' }));
+    await user.click(screen.getByRole('button', { name: 'Confirm' }));
+    expect(JSON.parse(window.localStorage.getItem(STORAGE_KEY)!).roster.e2Ids).toHaveLength(0);
+
+    await user.click(screen.getByRole('button', { name: 'E2' }));
     expect(screen.getByRole('dialog')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Confirm' }));
     expect(JSON.parse(window.localStorage.getItem(STORAGE_KEY)!).roster.e2Ids.length).toBeGreaterThan(
       300,
     );
+  });
 
-    await user.click(screen.getByRole('button', { name: /Mark All as Non-E2/i }));
-    await user.click(screen.getByRole('button', { name: 'Confirm' }));
-    expect(JSON.parse(window.localStorage.getItem(STORAGE_KEY)!).roster.e2Ids).toHaveLength(0);
+  it('shows subclass filters only when a class is selected and keeps tags/factions collapsed by default', async () => {
+    const user = userEvent.setup();
+    render(
+      <CompanionProvider>
+        <RosterPage />
+      </CompanionProvider>,
+    );
+
+    // Subclasses are hidden until a class is selected
+    expect(screen.queryByRole('button', { name: 'Bearer' })).not.toBeInTheDocument();
+
+    // Select Vanguard class (icon button with aria-label="Vanguard")
+    await user.click(screen.getByRole('button', { name: 'Vanguard' }));
+    expect(screen.getByRole('button', { name: 'Bearer' })).toBeInTheDocument();
+
+    // Tags and Factions start collapsed
+    const tagsToggle = screen.getByRole('button', { name: /Tags/i });
+    const factionsToggle = screen.getByRole('button', { name: /Factions/i });
+    expect(tagsToggle).toHaveAttribute('aria-expanded', 'false');
+    expect(factionsToggle).toHaveAttribute('aria-expanded', 'false');
+
+    await user.click(tagsToggle);
+    expect(tagsToggle).toHaveAttribute('aria-expanded', 'true');
+    await user.click(screen.getByRole('button', { name: 'DP-Recovery' }));
+    await user.click(screen.getByRole('button', { name: 'Support' }));
+    expect(screen.getByRole('button', { name: 'Tags (2)' })).toBeInTheDocument();
+
+    await user.click(factionsToggle);
+    expect(factionsToggle).toHaveAttribute('aria-expanded', 'true');
+    await user.click(screen.getByRole('button', { name: 'Rhodes Island' }));
+    expect(screen.getByRole('button', { name: 'Factions (1)' })).toBeInTheDocument();
   });
 });

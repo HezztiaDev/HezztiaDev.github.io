@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
-import { CheckSquare, RotateCcw, Search, Square } from 'lucide-react';
+import { ChevronDown, ChevronUp, RotateCcw, Search } from 'lucide-react';
 import { useCompanion } from '../../app/CompanionContext';
 import {
   ALL_OPERATORS,
+  BRANCHES_BY_PROFESSION,
   PROFESSIONS,
   UNIQUE_FACTIONS,
   UNIQUE_TAGS,
@@ -15,7 +16,9 @@ import {
   type OwnershipFilter,
 } from '../../core/operators/filters';
 import type { BannerPool, Operator, Profession, Rarity } from '../../core/operators/types';
+import { BranchIcon } from '../../components/BranchIcon';
 import { ChamferCard } from '../../components/ChamferCard';
+import { ProfessionIcon } from '../../components/ProfessionIcon';
 import { StatusBadge } from '../../components/StatusBadge';
 import { TacticalButton } from '../../components/TacticalButton';
 import { OperatorCard } from './OperatorCard';
@@ -40,6 +43,8 @@ export function RosterPage() {
   } = useCompanion();
 
   const [filters, setFilters] = useState<OperatorFilterCriteria>(DEFAULT_OPERATOR_FILTERS);
+  const [showTags, setShowTags] = useState(false);
+  const [showFactions, setShowFactions] = useState(false);
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
   const [selectedOperator, setSelectedOperator] = useState<Operator | null>(null);
   const [pendingBulkAction, setPendingBulkAction] = useState<{
@@ -84,11 +89,45 @@ export function RosterPage() {
   );
 
   const toggleProfession = (prof: Profession) => {
+    setFilters((prev) => {
+      const nextProfessions = prev.professions.includes(prof)
+        ? prev.professions.filter((p) => p !== prof)
+        : [...prev.professions, prof];
+      const allowedBranches = new Set(
+        nextProfessions.flatMap((p) => BRANCHES_BY_PROFESSION[p] ?? []),
+      );
+      return {
+        ...prev,
+        professions: nextProfessions,
+        branches: prev.branches.filter((b) => allowedBranches.has(b)),
+      };
+    });
+  };
+
+  const toggleBranch = (branch: string) => {
     setFilters((prev) => ({
       ...prev,
-      professions: prev.professions.includes(prof)
-        ? prev.professions.filter((p) => p !== prof)
-        : [...prev.professions, prof],
+      branches: prev.branches.includes(branch)
+        ? prev.branches.filter((b) => b !== branch)
+        : [...prev.branches, branch],
+    }));
+  };
+
+  const toggleTag = (tag: string) => {
+    setFilters((prev) => ({
+      ...prev,
+      tags: prev.tags.includes(tag)
+        ? prev.tags.filter((t) => t !== tag)
+        : [...prev.tags, tag],
+    }));
+  };
+
+  const toggleFaction = (faction: string) => {
+    setFilters((prev) => ({
+      ...prev,
+      factions: prev.factions.includes(faction)
+        ? prev.factions.filter((f) => f !== faction)
+        : [...prev.factions, faction],
     }));
   };
 
@@ -121,8 +160,8 @@ export function RosterPage() {
           </div>
         }
       >
-        <div className="space-y-4">
-          {/* Search & Ownership */}
+        <div className="space-y-3">
+          {/* Row 1: Search, Promotion Levels & Ownership */}
           <div className="grid gap-3 md:grid-cols-4">
             <div className="relative md:col-span-2">
               <Search className="pointer-events-none absolute top-3 left-3 h-4 w-4 text-slate-400" />
@@ -135,6 +174,19 @@ export function RosterPage() {
                 className="min-h-[44px] w-full border border-white/15 bg-black/40 pr-3 pl-9 text-sm text-slate-100 focus:border-cyan-400 focus:outline-none"
               />
             </div>
+
+            <select
+              aria-label="Filter by E2 status"
+              value={filters.e2Status}
+              onChange={(e) =>
+                setFilters((prev) => ({ ...prev, e2Status: e.target.value as E2Filter }))
+              }
+              className="min-h-[44px] border border-white/15 bg-black/40 px-3 text-sm text-slate-100 focus:border-cyan-400 focus:outline-none"
+            >
+              <option value="all">All Promotion Levels</option>
+              <option value="e2">E2 Only (4★+)</option>
+              <option value="not-e2">Not E2 (4★+)</option>
+            </select>
 
             <select
               aria-label="Filter by ownership"
@@ -150,179 +202,262 @@ export function RosterPage() {
               <option value="rng-enabled">Enabled in RNG</option>
               <option value="rng-disabled">Excluded from RNG</option>
             </select>
-
-            <select
-              aria-label="Filter by faction"
-              value={filters.faction}
-              onChange={(e) => setFilters((prev) => ({ ...prev, faction: e.target.value }))}
-              className="min-h-[44px] border border-white/15 bg-black/40 px-3 text-sm text-slate-100 focus:border-cyan-400 focus:outline-none"
-            >
-              <option value="">All Factions</option>
-              {factions.map((f) => (
-                <option key={f} value={f}>
-                  {f}
-                </option>
-              ))}
-            </select>
           </div>
 
-          {/* Class Chips */}
-          <div className="flex flex-wrap gap-1.5">
+          {/* Row 2: Class (Icons) */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="w-16 shrink-0 font-mono text-[10px] uppercase tracking-wider text-slate-400">
+              Class
+            </span>
             {PROFESSIONS.map((prof) => {
               const active = filters.professions.includes(prof);
               return (
                 <button
                   key={prof}
                   type="button"
+                  aria-label={prof}
+                  title={prof}
+                  aria-pressed={active}
                   onClick={() => toggleProfession(prof)}
-                  className={`min-h-[36px] cursor-pointer border px-2.5 font-mono text-xs transition-colors ${
+                  className={`flex min-h-[38px] min-w-[38px] cursor-pointer items-center justify-center border p-1.5 transition-colors ${
                     active
                       ? 'border-cyan-400 bg-cyan-400/20 text-cyan-200'
                       : 'border-white/10 bg-black/30 text-slate-300 hover:border-white/25'
                   }`}
                 >
-                  {prof}
+                  <ProfessionIcon profession={prof} className="h-6 w-6" />
                 </button>
               );
             })}
           </div>
 
-          {/* Rarity + Banner + Tag + Position */}
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="flex flex-wrap gap-1">
-              {RARITIES.map((r) => {
-                const active = filters.rarities.includes(r);
+          {/* Row 3+: Subclasses (only visible when at least one class is selected) */}
+          {filters.professions.map((prof) => (
+            <div key={prof} className="flex flex-wrap items-center gap-1.5">
+              <span className="flex w-16 shrink-0 items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                <ProfessionIcon profession={prof} className="h-3.5 w-3.5" />
+                <span className="truncate">{prof.slice(0, 4)}</span>
+              </span>
+              {(BRANCHES_BY_PROFESSION[prof] ?? []).map((branch) => {
+                const active = filters.branches.includes(branch);
                 return (
                   <button
-                    key={r}
+                    key={branch}
                     type="button"
-                    onClick={() => toggleRarity(r)}
-                    className={`min-h-[36px] cursor-pointer border px-2.5 font-mono text-xs ${
-                      active
-                        ? 'border-amber-400 bg-amber-400/20 text-amber-200'
-                        : 'border-white/10 bg-black/30 text-slate-300'
-                    }`}
-                  >
-                    {r}★
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="flex flex-wrap gap-1">
-              {BANNER_POOLS.map((pool) => {
-                const active = filters.bannerPools.includes(pool);
-                return (
-                  <button
-                    key={pool}
-                    type="button"
-                    onClick={() => toggleBanner(pool)}
-                    className={`min-h-[36px] cursor-pointer border px-2.5 font-mono text-[11px] uppercase ${
+                    aria-pressed={active}
+                    onClick={() => toggleBranch(branch)}
+                    className={`flex min-h-[34px] cursor-pointer items-center gap-1.5 border px-2.5 font-mono text-xs transition-colors ${
                       active
                         ? 'border-cyan-400 bg-cyan-400/20 text-cyan-200'
-                        : 'border-white/10 bg-black/30 text-slate-400'
+                        : 'border-white/10 bg-black/30 text-slate-300 hover:border-white/25'
                     }`}
                   >
-                    {pool}
+                    <BranchIcon branch={branch} profession={prof} className="h-4 w-4" />
+                    <span>{branch}</span>
                   </button>
                 );
               })}
             </div>
+          ))}
 
-            <select
-              aria-label="Filter by tag"
-              value={filters.tag}
-              onChange={(e) => setFilters((prev) => ({ ...prev, tag: e.target.value }))}
-              className="min-h-[36px] border border-white/15 bg-black/40 px-2.5 text-xs text-slate-200"
-            >
-              <option value="">All Tags</option>
-              {tags.map((t) => (
-                <option key={t} value={t}>
-                  {t}
-                </option>
-              ))}
-            </select>
-
-            <select
-              aria-label="Filter by E2 status"
-              value={filters.e2Status}
-              onChange={(e) =>
-                setFilters((prev) => ({ ...prev, e2Status: e.target.value as E2Filter }))
-              }
-              className="min-h-[36px] border border-white/15 bg-black/40 px-2.5 text-xs text-slate-200"
-            >
-              <option value="all">All Promotion Levels</option>
-              <option value="e2">E2 Only (4★+)</option>
-              <option value="not-e2">Not E2 (4★+)</option>
-            </select>
+          {/* Rarity Row */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="w-16 shrink-0 font-mono text-[10px] uppercase tracking-wider text-slate-400">
+              Rarity
+            </span>
+            {RARITIES.map((r) => {
+              const active = filters.rarities.includes(r);
+              return (
+                <button
+                  key={r}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => toggleRarity(r)}
+                  className={`min-h-[34px] cursor-pointer border px-2.5 font-mono text-xs ${
+                    active
+                      ? 'border-amber-400 bg-amber-400/20 text-amber-200'
+                      : 'border-white/10 bg-black/30 text-slate-300 hover:border-white/25'
+                  }`}
+                >
+                  {r}★
+                </button>
+              );
+            })}
           </div>
 
-          {/* Bulk Ownership & E2 Actions & Filter Reset */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3">
+          {/* Banner Row */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="w-16 shrink-0 font-mono text-[10px] uppercase tracking-wider text-slate-400">
+              Banner
+            </span>
+            {BANNER_POOLS.map((pool) => {
+              const active = filters.bannerPools.includes(pool);
+              return (
+                <button
+                  key={pool}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => toggleBanner(pool)}
+                  className={`min-h-[34px] cursor-pointer border px-2.5 font-mono text-[11px] uppercase ${
+                    active
+                      ? 'border-cyan-400 bg-cyan-400/20 text-cyan-200'
+                      : 'border-white/10 bg-black/30 text-slate-400 hover:border-white/25'
+                  }`}
+                >
+                  {pool}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Tags Row (Collapsible, starts hidden) */}
+          <div className="space-y-2">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                aria-expanded={showTags}
+                onClick={() => setShowTags((prev) => !prev)}
+                className="flex min-h-[32px] cursor-pointer items-center gap-1.5 border border-white/15 bg-black/30 px-2.5 font-mono text-[11px] uppercase tracking-wider text-slate-300 hover:border-cyan-400/60 hover:text-white"
+              >
+                {showTags ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+                <span>Tags{filters.tags.length > 0 ? ` (${filters.tags.length})` : ''}</span>
+              </button>
+            </div>
+            {showTags && (
+              <div className="flex flex-wrap gap-1.5 pl-2">
+                {tags.map((t) => {
+                  const active = filters.tags.includes(t);
+                  return (
+                    <button
+                      key={t}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => toggleTag(t)}
+                      className={`min-h-[32px] cursor-pointer border px-2.5 font-mono text-xs transition-colors ${
+                        active
+                          ? 'border-cyan-400 bg-cyan-400/20 text-cyan-200'
+                          : 'border-white/10 bg-black/30 text-slate-300 hover:border-white/25'
+                      }`}
+                    >
+                      {t}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          {/* Factions Row (Collapsible, starts hidden) */}
+          <div className="space-y-2">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                aria-expanded={showFactions}
+                onClick={() => setShowFactions((prev) => !prev)}
+                className="flex min-h-[32px] cursor-pointer items-center gap-1.5 border border-white/15 bg-black/30 px-2.5 font-mono text-[11px] uppercase tracking-wider text-slate-300 hover:border-cyan-400/60 hover:text-white"
+              >
+                {showFactions ? (
+                  <ChevronUp className="h-3.5 w-3.5" />
+                ) : (
+                  <ChevronDown className="h-3.5 w-3.5" />
+                )}
+                <span>
+                  Factions{filters.factions.length > 0 ? ` (${filters.factions.length})` : ''}
+                </span>
+              </button>
+            </div>
+            {showFactions && (
+              <div className="flex flex-wrap gap-1.5 pl-2">
+                {factions.map((f) => {
+                  const active = filters.factions.includes(f);
+                  return (
+                    <button
+                      key={f}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => toggleFaction(f)}
+                      className={`min-h-[32px] cursor-pointer border px-2.5 font-mono text-xs transition-colors ${
+                        active
+                          ? 'border-cyan-400 bg-cyan-400/20 text-cyan-200'
+                          : 'border-white/10 bg-black/30 text-slate-300 hover:border-white/25'
+                      }`}
+                    >
+                      {f}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          {/* Mark X as [OWNED] [UNOWNED] [E2] [NOT E2] + Reset */}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                Bulk Actions:
+              <span className="font-mono text-xs uppercase tracking-wider text-slate-300">
+                Mark {filteredOperators.length} as
               </span>
-              <TacticalButton
-                variant="secondary"
-                disabled={filteredOperators.length === 0}
-                onClick={() =>
-                  setPendingBulkAction({
-                    kind: 'owned',
-                    label: `Mark all ${filteredOperators.length} filtered operators as Owned?`,
-                    ids: filteredOperators.map((op) => op.id),
-                    value: true,
-                  })
-                }
-              >
-                <CheckSquare className="h-4 w-4" />
-                Mark Filtered Owned ({filteredOperators.length})
-              </TacticalButton>
-              <TacticalButton
-                variant="secondary"
-                disabled={filteredOperators.length === 0}
-                onClick={() =>
-                  setPendingBulkAction({
-                    kind: 'owned',
-                    label: `Mark all ${filteredOperators.length} filtered operators as Unowned?`,
-                    ids: filteredOperators.map((op) => op.id),
-                    value: false,
-                  })
-                }
-              >
-                <Square className="h-4 w-4" />
-                Mark Filtered Unowned ({filteredOperators.length})
-              </TacticalButton>
-              <TacticalButton
-                variant="secondary"
-                disabled={e2EligibleIds.length === 0}
-                onClick={() =>
-                  setPendingBulkAction({
-                    kind: 'e2',
-                    label: `Mark all ${e2EligibleIds.length} filtered 4★+ operators as E2?`,
-                    ids: e2EligibleIds,
-                    value: true,
-                  })
-                }
-              >
-                <CheckSquare className="h-4 w-4" />
-                Mark All as E2 ({e2EligibleIds.length})
-              </TacticalButton>
-              <TacticalButton
-                variant="secondary"
-                disabled={e2EligibleIds.length === 0}
-                onClick={() =>
-                  setPendingBulkAction({
-                    kind: 'e2',
-                    label: `Mark all ${e2EligibleIds.length} filtered 4★+ operators as Non-E2?`,
-                    ids: e2EligibleIds,
-                    value: false,
-                  })
-                }
-              >
-                <Square className="h-4 w-4" />
-                Mark All as Non-E2 ({e2EligibleIds.length})
-              </TacticalButton>
+              <div className="inline-flex flex-wrap border border-white/15 bg-black/30">
+                <button
+                  type="button"
+                  disabled={filteredOperators.length === 0}
+                  onClick={() =>
+                    setPendingBulkAction({
+                      kind: 'owned',
+                      label: `Mark all ${filteredOperators.length} filtered operators as Owned?`,
+                      ids: filteredOperators.map((op) => op.id),
+                      value: true,
+                    })
+                  }
+                  className="min-h-[36px] cursor-pointer border-r border-white/15 px-3 font-mono text-xs font-bold uppercase text-cyan-300 transition-colors hover:bg-cyan-400/15 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  OWNED
+                </button>
+                <button
+                  type="button"
+                  disabled={filteredOperators.length === 0}
+                  onClick={() =>
+                    setPendingBulkAction({
+                      kind: 'owned',
+                      label: `Mark all ${filteredOperators.length} filtered operators as Unowned?`,
+                      ids: filteredOperators.map((op) => op.id),
+                      value: false,
+                    })
+                  }
+                  className="min-h-[36px] cursor-pointer border-r border-white/15 px-3 font-mono text-xs font-bold uppercase text-slate-300 transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  UNOWNED
+                </button>
+                <button
+                  type="button"
+                  disabled={e2EligibleIds.length === 0}
+                  onClick={() =>
+                    setPendingBulkAction({
+                      kind: 'e2',
+                      label: `Mark all ${e2EligibleIds.length} filtered 4★+ operators as E2?`,
+                      ids: e2EligibleIds,
+                      value: true,
+                    })
+                  }
+                  className="min-h-[36px] cursor-pointer border-r border-white/15 px-3 font-mono text-xs font-bold uppercase text-purple-300 transition-colors hover:bg-purple-400/15 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  E2
+                </button>
+                <button
+                  type="button"
+                  disabled={e2EligibleIds.length === 0}
+                  onClick={() =>
+                    setPendingBulkAction({
+                      kind: 'e2',
+                      label: `Mark all ${e2EligibleIds.length} filtered 4★+ operators as Non-E2?`,
+                      ids: e2EligibleIds,
+                      value: false,
+                    })
+                  }
+                  className="min-h-[36px] cursor-pointer px-3 font-mono text-xs font-bold uppercase text-slate-300 transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  NOT E2
+                </button>
+              </div>
             </div>
 
             <TacticalButton

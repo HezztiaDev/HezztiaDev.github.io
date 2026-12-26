@@ -6,11 +6,12 @@ export type E2Filter = 'all' | 'e2' | 'not-e2';
 export interface OperatorFilterCriteria {
   search: string;
   professions: Profession[];
+  branches: string[];
   rarities: Rarity[];
   bannerPools: BannerPool[];
-  faction: string;
+  factions: string[];
   position: Position | 'ALL';
-  tag: string;
+  tags: string[];
   ownership: OwnershipFilter;
   e2Status: E2Filter;
 }
@@ -18,11 +19,12 @@ export interface OperatorFilterCriteria {
 export const DEFAULT_OPERATOR_FILTERS: OperatorFilterCriteria = {
   search: '',
   professions: [],
+  branches: [],
   rarities: [],
   bannerPools: [],
-  faction: '',
+  factions: [],
   position: 'ALL',
-  tag: '',
+  tags: [],
   ownership: 'all',
   e2Status: 'all',
 };
@@ -43,19 +45,22 @@ export function filterOperators(
     if (criteria.professions.length > 0 && !criteria.professions.includes(op.profession)) {
       return false;
     }
+    if (criteria.branches.length > 0 && !criteria.branches.includes(op.branch)) {
+      return false;
+    }
     if (criteria.rarities.length > 0 && !criteria.rarities.includes(op.rarity)) {
       return false;
     }
     if (criteria.bannerPools.length > 0 && !criteria.bannerPools.includes(op.bannerPool)) {
       return false;
     }
-    if (criteria.faction && op.faction.name !== criteria.faction) {
+    if (criteria.factions.length > 0 && !criteria.factions.includes(op.faction.name)) {
       return false;
     }
     if (criteria.position !== 'ALL' && op.position !== criteria.position) {
       return false;
     }
-    if (criteria.tag && !op.tags.includes(criteria.tag)) {
+    if (criteria.tags.length > 0 && !criteria.tags.some((t) => op.tags.includes(t))) {
       return false;
     }
 

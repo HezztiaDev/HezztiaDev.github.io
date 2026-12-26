@@ -47,5 +47,35 @@ describe('operator catalog & filters', () => {
       e2Set,
     );
     expect(e2Only.map((op) => op.id)).toEqual(['char_002_amiya']);
+
+    const byBranch = filterOperators(
+      ALL_OPERATORS,
+      { ...DEFAULT_OPERATOR_FILTERS, professions: ['Sniper'], branches: ['Fastshot'] },
+      owned,
+      disabled,
+    );
+    expect(byBranch.length).toBeGreaterThan(0);
+    expect(byBranch.every((op) => op.profession === 'Sniper' && op.branch === 'Fastshot')).toBe(
+      true,
+    );
+
+    const byMultiTagsAndFactions = filterOperators(
+      ALL_OPERATORS,
+      {
+        ...DEFAULT_OPERATOR_FILTERS,
+        tags: ['Robot', 'Nuker'],
+        factions: ['Rhodes Island'],
+      },
+      owned,
+      disabled,
+    );
+    expect(byMultiTagsAndFactions.length).toBeGreaterThan(0);
+    expect(
+      byMultiTagsAndFactions.every(
+        (op) =>
+          op.faction.name === 'Rhodes Island' &&
+          (op.tags.includes('Robot') || op.tags.includes('Nuker')),
+      ),
+    ).toBe(true);
   });
 });
