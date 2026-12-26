@@ -33,6 +33,7 @@ describe('RosterPage', () => {
     expect(within(dialog).getByText('MAX HP')).toBeInTheDocument();
     expect(within(dialog).getByText('Class')).toBeInTheDocument();
     expect(within(dialog).getByText('Archetype')).toBeInTheDocument();
+    expect(within(dialog).getByText('Marksman')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /Enabled in RNG/i }));
     expect(screen.getByRole('button', { name: /Excluded from RNG/i })).toBeInTheDocument();
@@ -126,17 +127,17 @@ describe('RosterPage', () => {
 
     // Subclasses are hidden until a class is selected
     expect(screen.queryByRole('button', { name: /Subclasses/i })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Bearer' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Standard Bearer' })).not.toBeInTheDocument();
 
     // Select Vanguard class (icon button with aria-label="Vanguard")
     await user.click(screen.getByRole('button', { name: 'Vanguard' }));
     const subclassesToggle = screen.getByRole('button', { name: /Subclasses/i });
     expect(subclassesToggle).toHaveAttribute('aria-expanded', 'false');
-    expect(screen.queryByRole('button', { name: 'Bearer' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Standard Bearer' })).not.toBeInTheDocument();
 
     await user.click(subclassesToggle);
     expect(subclassesToggle).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByRole('button', { name: 'Bearer' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Standard Bearer' })).toBeInTheDocument();
 
     // Tags and Factions start collapsed
     const tagsToggle = screen.getByRole('button', { name: /Tags/i });

@@ -17,6 +17,7 @@ import {
 } from '../../core/operators/filters';
 import type { BannerPool, Operator, Profession, Rarity } from '../../core/operators/types';
 import { BranchIcon } from '../../components/BranchIcon';
+import { getBranchDisplayName } from '../../core/assets/operatorAssets';
 import { ChamferCard } from '../../components/ChamferCard';
 import { ProfessionIcon } from '../../components/ProfessionIcon';
 import { StatusBadge } from '../../components/StatusBadge';
@@ -275,7 +276,7 @@ export function RosterPage() {
                             }`}
                           >
                             <BranchIcon branch={branch} profession={prof} className="h-4 w-4" />
-                            <span>{branch}</span>
+                            <span>{getBranchDisplayName(branch)}</span>
                           </button>
                         );
                       })}

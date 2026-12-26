@@ -1,6 +1,6 @@
 import { Ban, Check, Info } from 'lucide-react';
 import type { Operator } from '../../core/operators/types';
-import { RARITY_COLORS } from '../../core/assets/operatorAssets';
+import { getBranchDisplayName, RARITY_COLORS } from '../../core/assets/operatorAssets';
 import { BranchIcon } from '../../components/BranchIcon';
 import { OperatorPortrait } from '../../components/OperatorPortrait';
 import { ProfessionIcon } from '../../components/ProfessionIcon';
@@ -56,7 +56,7 @@ export function OperatorCard({
         />
 
         <span
-          title={`${operator.rarity}★ ${operator.profession} · ${operator.branch}`}
+          title={`${operator.rarity}★ ${operator.profession} · ${getBranchDisplayName(operator.branch)}`}
           className={`absolute top-1.5 left-1.5 inline-flex items-center gap-1.5 border bg-black/75 px-2 py-1 font-mono text-xs font-bold shadow ${rarityStyle.border} ${rarityStyle.text}`}
         >
           <span>{operator.rarity}★</span>

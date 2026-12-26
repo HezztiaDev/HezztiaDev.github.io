@@ -1,6 +1,6 @@
-import { Ban, Check, Sparkles, X } from 'lucide-react';
+import { Ban, Check, ChevronsUp, X } from 'lucide-react';
 import type { Operator } from '../../core/operators/types';
-import { RARITY_COLORS } from '../../core/assets/operatorAssets';
+import { getBranchDisplayName, RARITY_COLORS } from '../../core/assets/operatorAssets';
 import { BranchIcon } from '../../components/BranchIcon';
 import { OperatorPortrait } from '../../components/OperatorPortrait';
 import { ProfessionIcon } from '../../components/ProfessionIcon';
@@ -110,8 +110,8 @@ export function OperatorDetailModal({
                     <p className="font-mono text-[9px] uppercase tracking-wider text-slate-500">
                       Archetype
                     </p>
-                    <p className="truncate font-mono text-xs font-bold text-cyan-300">
-                      {operator.branch}
+                    <p className="truncate font-mono text-xs font-bold text-slate-100">
+                      {getBranchDisplayName(operator.branch)}
                     </p>
                   </div>
                 </div>
@@ -195,7 +195,7 @@ export function OperatorDetailModal({
                   : 'border-white/15 bg-[#1A1E27] text-slate-300 hover:border-white/35 hover:text-white'
               }`}
             >
-              <Sparkles className="h-3.5 w-3.5 shrink-0" />
+              <ChevronsUp className="h-4 w-4 shrink-0" />
               <span>{isE2 ? 'Promoted: E2' : 'Not E2'}</span>
             </button>
           )}

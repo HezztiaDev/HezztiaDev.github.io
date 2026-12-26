@@ -8,7 +8,7 @@ import {
   UNIQUE_FACTIONS,
   UNIQUE_TAGS,
 } from '../../../core/operators/catalog';
-import { RARITY_COLORS } from '../../../core/assets/operatorAssets';
+import { getBranchDisplayName, RARITY_COLORS } from '../../../core/assets/operatorAssets';
 import { DEFAULT_OPERATOR_FILTERS, filterOperators, type E2Filter } from '../../../core/operators/filters';
 import type { BannerPool, Operator, Position, Profession, Rarity } from '../../../core/operators/types';
 import {
@@ -367,7 +367,7 @@ export function RandomSquadPage() {
                             }`}
                           >
                             <BranchIcon branch={branch} profession={prof} className="h-4 w-4" />
-                            <span>{branch}</span>
+                            <span>{getBranchDisplayName(branch)}</span>
                           </button>
                         );
                       })}
@@ -607,7 +607,7 @@ export function RandomSquadPage() {
                   <div className="relative aspect-square bg-black/40">
                     <OperatorPortrait operatorId={op.id} operatorName={op.name} />
                     <span
-                      title={`${op.rarity}★ ${op.profession} · ${op.branch}`}
+                      title={`${op.rarity}★ ${op.profession} · ${getBranchDisplayName(op.branch)}`}
                       className={`absolute top-1.5 left-1.5 inline-flex items-center gap-1.5 border bg-black/75 px-2 py-1 font-mono text-xs font-bold shadow ${rarityStyle.border} ${rarityStyle.text}`}
                     >
                       <span>{op.rarity}★</span>

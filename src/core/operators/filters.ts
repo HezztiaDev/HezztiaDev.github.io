@@ -1,3 +1,4 @@
+import { getBranchDisplayName } from '../assets/operatorAssets';
 import type { BannerPool, Operator, Position, Profession, Rarity } from './types';
 
 export type OwnershipFilter = 'all' | 'owned' | 'not-owned' | 'rng-enabled' | 'rng-disabled';
@@ -39,7 +40,12 @@ export function filterOperators(
   const query = criteria.search.trim().toLowerCase();
 
   return operators.filter((op) => {
-    if (query && !op.name.toLowerCase().includes(query) && !op.branch.toLowerCase().includes(query)) {
+    if (
+      query &&
+      !op.name.toLowerCase().includes(query) &&
+      !op.branch.toLowerCase().includes(query) &&
+      !getBranchDisplayName(op.branch).toLowerCase().includes(query)
+    ) {
       return false;
     }
     if (criteria.professions.length > 0 && !criteria.professions.includes(op.profession)) {
