@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -209,7 +209,23 @@ export function IntegratedStrategiesPage() {
     midRunHope,
   ]);
 
+  const [rollingSquadId, setRollingSquadId] = useState<string | null>(null);
+  const [flashingSquadId, setFlashingSquadId] = useState<string | null>(null);
+  const rollTimersRef = useRef<number[]>([]);
+
+  const clearRollTimers = () => {
+    for (const id of rollTimersRef.current) {
+      window.clearTimeout(id);
+    }
+    rollTimersRef.current = [];
+  };
+
+  useEffect(() => clearRollTimers, []);
+
   const handleSelectTheme = (nextId: ISThemeId) => {
+    clearRollTimers();
+    setRollingSquadId(null);
+    setFlashingSquadId(null);
     updateModeSettings('integrated-strategies', {
       themeId: nextId,
       selectedSquadId: null,
@@ -222,6 +238,9 @@ export function IntegratedStrategiesPage() {
   };
 
   const handleSelectSquad = (squadId: string) => {
+    clearRollTimers();
+    setRollingSquadId(null);
+    setFlashingSquadId(null);
     updateModeSettings('integrated-strategies', { selectedSquadId: squadId });
   };
 
@@ -245,7 +264,47 @@ export function IntegratedStrategiesPage() {
         ? enabled.filter((s) => s.id !== selectedSquadId)
         : enabled;
     const picked = candidates[Math.floor(Math.random() * candidates.length)];
+
+    clearRollTimers();
+    setFlashingSquadId(null);
     updateModeSettings('integrated-strategies', { selectedSquadId: picked.id });
+
+    if (enabled.length <= 1) {
+      setFlashingSquadId(picked.id);
+      const t = window.setTimeout(() => setFlashingSquadId(null), 600);
+      rollTimersRef.current = [t];
+      return;
+    }
+
+    // Ease-out roulette steps (~1.38s roll + 0.6s blink = ~1.98s total)
+    const stepDelays = [60, 75, 95, 115, 140, 170, 210, 260];
+    let prevId = selectedSquadId;
+    let elapsed = 0;
+
+    for (let i = 0; i < stepDelays.length; i += 1) {
+      const isLastRollStep = i === stepDelays.length - 1;
+      const pool = enabled.filter(
+        (s) => s.id !== prevId && (!isLastRollStep || s.id !== picked.id),
+      );
+      const fallbackPool = pool.length > 0 ? pool : enabled;
+      const stepPick = fallbackPool[Math.floor(Math.random() * fallbackPool.length)];
+      prevId = stepPick.id;
+
+      const t = window.setTimeout(() => {
+        setRollingSquadId(stepPick.id);
+      }, elapsed);
+      rollTimersRef.current.push(t);
+      elapsed += stepDelays[i];
+    }
+
+    const landTimer = window.setTimeout(() => {
+      setRollingSquadId(null);
+      setFlashingSquadId(picked.id);
+    }, elapsed);
+    const clearFlashTimer = window.setTimeout(() => {
+      setFlashingSquadId(null);
+    }, elapsed + 600);
+    rollTimersRef.current.push(landTimer, clearFlashTimer);
   };
 
   const matchingPresetId = useMemo(() => {
@@ -588,18 +647,20 @@ export function IntegratedStrategiesPage() {
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {activeTheme.squads.map((squad) => {
                 const isSelected = squad.id === activeSquad?.id;
+                const isVisuallySelected = squad.id === (rollingSquadId ?? activeSquad?.id);
+                const isBlinking = squad.id === flashingSquadId;
                 const isDisabled = disabledSquadIds.has(squad.id);
                 return (
                   <div
                     key={squad.id}
                     data-testid={isSelected ? 'active-is-squad' : `squad-option-${squad.id}`}
                     className={`chamfer-sm flex flex-col justify-between border p-3 transition-all ${
-                      isSelected
+                      isVisuallySelected
                         ? 'bg-[#1B222E] ring-1'
                         : 'border-white/10 bg-black/45 opacity-50 hover:bg-white/5 hover:opacity-85'
-                    } ${isDisabled ? 'opacity-25' : ''}`}
+                    } ${isBlinking ? 'animate-squad-blink' : ''} ${isDisabled ? 'opacity-25' : ''}`}
                     style={
-                      isSelected
+                      isVisuallySelected
                         ? {
                             borderColor: activeTheme.accentColor,
                             boxShadow: `0 0 22px ${activeTheme.accentColor}55`,

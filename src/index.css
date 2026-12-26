@@ -56,3 +56,25 @@
 .animate-wave-ripple {
   animation: waveRipple 0.65s ease-out both;
 }
+
+@keyframes squadLockBlink {
+  0%,
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+  20%,
+  60% {
+    opacity: 0.45;
+    filter: brightness(1.35);
+  }
+  40%,
+  80% {
+    opacity: 1;
+    filter: brightness(1.25);
+  }
+}
+
+.animate-squad-blink {
+  animation: squadLockBlink 0.6s ease-in-out 1;
+}
