@@ -602,10 +602,12 @@ export function RandomSquadPage() {
                   <div className="relative aspect-square bg-black/40">
                     <OperatorPortrait operatorId={op.id} operatorName={op.name} />
                     <span
-                      className={`absolute top-1.5 left-1.5 inline-flex items-center gap-1 px-1.5 py-0.5 font-mono text-[10px] font-bold ${rarityStyle.bg} ${rarityStyle.text}`}
+                      title={`${op.rarity}★ ${op.profession} · ${op.branch}`}
+                      className={`absolute top-1.5 left-1.5 inline-flex items-center gap-1.5 border bg-black/75 px-2 py-1 font-mono text-xs font-bold shadow ${rarityStyle.border} ${rarityStyle.text}`}
                     >
                       <span>{op.rarity}★</span>
-                      <ProfessionIcon profession={op.profession} className="h-3 w-3" />
+                      <ProfessionIcon profession={op.profession} className="h-4 w-4" />
+                      <BranchIcon branch={op.branch} profession={op.profession} className="h-4 w-4" />
                     </span>
 
                     <div className="absolute top-1.5 right-1.5 flex items-center gap-1">
@@ -653,7 +655,6 @@ export function RandomSquadPage() {
                     <p className="truncate font-mono text-xs font-semibold text-slate-100">
                       {op.name}
                     </p>
-                    <p className="truncate text-[10px] text-slate-400">{op.branch}</p>
                     <div className="mt-2 flex gap-1">
                       <button
                         type="button"
