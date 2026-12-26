@@ -5,8 +5,9 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '.', '');
-  // Base path defaults to '/' locally and can be overridden via VITE_BASE_PATH for GitHub Pages (e.g., '/arknights-web-app/')
-  const base = env.VITE_BASE_PATH || '/';
+  // Base path defaults to '/' in dev/test, './' in manual production builds (relocatable on GitHub Pages with HashRouter),
+  // and can be overridden via VITE_BASE_PATH (e.g., '/arknights-web-app/' in GitHub Actions).
+  const base = env.VITE_BASE_PATH || (mode === 'production' ? './' : '/');
 
   return {
     base,
