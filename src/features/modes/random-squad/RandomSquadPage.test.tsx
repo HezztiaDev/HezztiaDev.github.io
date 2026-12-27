@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { CompanionProvider } from '../../../app/CompanionContext';
 import { STORAGE_KEY } from '../../../core/storage/companionStorage';
@@ -105,5 +105,26 @@ describe('RandomSquadPage', () => {
     expect(JSON.parse(window.localStorage.getItem(STORAGE_KEY)!).roster.e2Ids).toHaveLength(
       initialE2Count - 1,
     );
+  });
+
+  it('opens operator detail modal when clicking an operator portrait', async () => {
+    const user = userEvent.setup();
+    render(
+      <CompanionProvider>
+        <RandomSquadPage />
+      </CompanionProvider>,
+    );
+
+    await user.click(screen.getByRole('button', { name: /Generate Squad/i }));
+    const inspectButtons = screen.getAllByRole('button', { name: /^Inspect /i });
+    expect(inspectButtons).toHaveLength(12);
+
+    await user.click(inspectButtons[0]);
+    const dialog = screen.getByRole('dialog');
+    expect(dialog).toBeInTheDocument();
+    expect(within(dialog).getByText('MAX HP')).toBeInTheDocument();
+
+    await user.click(dialog);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });

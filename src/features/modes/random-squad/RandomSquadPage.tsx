@@ -22,6 +22,7 @@ import { OperatorPortrait } from '../../../components/OperatorPortrait';
 import { ProfessionIcon } from '../../../components/ProfessionIcon';
 import { StatusBadge } from '../../../components/StatusBadge';
 import { TacticalButton } from '../../../components/TacticalButton';
+import { OperatorDetailModal } from '../../roster/OperatorDetailModal';
 
 type PoolSource = 'active-roster' | 'full-roster' | 'unowned-only' | 'full-catalog';
 
@@ -29,7 +30,18 @@ const RARITIES: Rarity[] = [6, 5, 4, 3, 2, 1];
 const BANNER_POOLS: BannerPool[] = ['standard', 'kernel', 'limited', 'welfare', 'starter', 'collab'];
 
 export function RandomSquadPage() {
-  const { activeRosterOperators, ownedOperators, ownedSet, e2Set, setOwned, setE2 } = useCompanion();
+  const {
+    activeRosterOperators,
+    ownedOperators,
+    ownedSet,
+    disabledSet,
+    e2Set,
+    setOwned,
+    setE2,
+    toggleOwned,
+    toggleE2,
+    toggleDisabled,
+  } = useCompanion();
 
   const [poolSource, setPoolSource] = useState<PoolSource>('full-catalog');
   const [squadSize, setSquadSize] = useState(12);
@@ -51,6 +63,7 @@ export function RandomSquadPage() {
   const [lockedIndices, setLockedIndices] = useState<Set<number>>(new Set());
   const [warnings, setWarnings] = useState<string[]>([]);
   const [copyFeedback, setCopyFeedback] = useState<string | null>(null);
+  const [inspectedOperator, setInspectedOperator] = useState<Operator | null>(null);
 
   const factions = UNIQUE_FACTIONS;
   const tags = UNIQUE_TAGS;
@@ -605,7 +618,14 @@ export function RandomSquadPage() {
                   }`}
                 >
                   <div className="relative aspect-square bg-black/40">
-                    <OperatorPortrait operatorId={op.id} operatorName={op.name} />
+                    <button
+                      type="button"
+                      aria-label={`Inspect ${op.name}`}
+                      onClick={() => setInspectedOperator(op)}
+                      className="block h-full w-full cursor-pointer text-left"
+                    >
+                      <OperatorPortrait operatorId={op.id} operatorName={op.name} />
+                    </button>
                     <span
                       title={`${op.rarity}★ ${op.profession} · ${getBranchDisplayName(op.branch)}`}
                       className={`absolute top-1.5 left-1.5 inline-flex items-center gap-1.5 border bg-black/75 px-2 py-1 font-mono text-xs font-bold shadow ${rarityStyle.border} ${rarityStyle.text}`}
@@ -691,6 +711,17 @@ export function RandomSquadPage() {
           </div>
         </>
       )}
+
+      <OperatorDetailModal
+        operator={inspectedOperator}
+        isOwned={inspectedOperator ? ownedSet.has(inspectedOperator.id) : false}
+        isE2={inspectedOperator ? e2Set.has(inspectedOperator.id) : false}
+        isDisabled={inspectedOperator ? disabledSet.has(inspectedOperator.id) : false}
+        onToggleOwned={toggleOwned}
+        onToggleE2={toggleE2}
+        onToggleDisabled={toggleDisabled}
+        onClose={() => setInspectedOperator(null)}
+      />
     </div>
   );
 }
