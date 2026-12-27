@@ -36,21 +36,6 @@ export function AppShell({ children }: AppShellProps) {
             </NavLink>
 
             <nav className="flex items-center gap-1" aria-label="Main navigation">
-              <NavLink
-                to="/"
-                end
-                className={({ isActive }) =>
-                  `flex h-10 items-center gap-2 border-b-2 px-4 font-display text-sm font-bold uppercase tracking-wider transition-colors ${
-                    isActive
-                      ? 'border-[#0098DC] bg-[#262A32] text-white'
-                      : 'border-transparent text-slate-300 hover:bg-white/5 hover:text-white'
-                  }`
-                }
-              >
-                <Compass className="h-4 w-4" />
-                <span>Hub</span>
-              </NavLink>
-
               {activeModes.map((mode) => (
                 <NavLink
                   key={mode.id}
@@ -67,24 +52,39 @@ export function AppShell({ children }: AppShellProps) {
                   <span>{mode.name}</span>
                 </NavLink>
               ))}
-
-              <NavLink
-                to="/roster"
-                className={({ isActive }) =>
-                  `flex h-10 items-center gap-2 border-b-2 px-4 font-display text-sm font-bold uppercase tracking-wider transition-colors ${
-                    isActive
-                      ? 'border-[#0098DC] bg-[#262A32] text-white'
-                      : 'border-transparent text-slate-300 hover:bg-white/5 hover:text-white'
-                  }`
-                }
-              >
-                <Users className="h-4 w-4" />
-                <span>Operator Roster</span>
-              </NavLink>
             </nav>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
+            <NavLink
+              to="/"
+              end
+              aria-label="Hub"
+              title="Hub"
+              className={({ isActive }) =>
+                `flex h-9 w-9 items-center justify-center border transition-colors ${
+                  isActive
+                    ? 'border-[#0098DC] bg-[#0098DC] text-white'
+                    : 'border-white/15 bg-[#1E2025] text-slate-300 hover:border-white/40 hover:text-white'
+                }`
+              }
+            >
+              <Compass className="h-4 w-4" />
+            </NavLink>
+            <NavLink
+              to="/roster"
+              aria-label="Operator Roster"
+              title="Operator Roster"
+              className={({ isActive }) =>
+                `flex h-9 w-9 items-center justify-center border transition-colors ${
+                  isActive
+                    ? 'border-[#0098DC] bg-[#0098DC] text-white'
+                    : 'border-white/15 bg-[#1E2025] text-slate-300 hover:border-white/40 hover:text-white'
+                }`
+              }
+            >
+              <Users className="h-4 w-4" />
+            </NavLink>
             <NavLink
               to="/appearance"
               aria-label="Appearance & Backup"
