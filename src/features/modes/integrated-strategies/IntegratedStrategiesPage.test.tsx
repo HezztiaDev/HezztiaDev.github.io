@@ -25,10 +25,15 @@ describe('IntegratedStrategiesPage', () => {
     expect(screen.queryByText(/GARDEN OF GROTESQUERIES \/\/ SUI REMNANT/i)).not.toBeInTheDocument();
     expect(screen.getByTestId('is-theme-atmosphere')).toBeInTheDocument();
 
-    // Step 1: All squads are shown; pick randomly and advance to Opening Vouchers
+    // Step 1: All squads are shown; step tabs allow jumping directly between menus
     expect(screen.getByRole('heading', { name: 'Tactical Squad' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Opening Recruitment Decision' })).not.toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Voucher Picker' })).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: '3. Mid-Run Tools' }));
+    expect(screen.getByRole('heading', { name: 'Voucher Picker' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '1. Tactical Squad' }));
+    expect(screen.getByRole('heading', { name: 'Tactical Squad' })).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /Randomize Squad/i }));
     expect(screen.getAllByTestId('active-is-squad')).toHaveLength(1);

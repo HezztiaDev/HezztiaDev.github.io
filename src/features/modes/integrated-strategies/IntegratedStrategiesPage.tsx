@@ -602,7 +602,7 @@ export function IntegratedStrategiesPage() {
             })}
           </div>
 
-          {/* 3-Step Run Progress Bar */}
+          {/* 3-Step Run Navigation */}
           <div className="mt-4 grid grid-cols-3 gap-2 border-t border-white/10 pt-3">
             {(
               [
@@ -613,16 +613,19 @@ export function IntegratedStrategiesPage() {
             ).map((step) => {
               const isCurrent = runPhase === step.id;
               return (
-                <div
+                <button
                   key={step.id}
-                  className={`border px-2.5 py-1.5 text-center font-mono text-[11px] font-semibold uppercase tracking-wider transition-colors ${
+                  type="button"
+                  aria-pressed={isCurrent}
+                  onClick={() => setRunPhase(step.id)}
+                  className={`cursor-pointer border px-2.5 py-2 text-center font-mono text-[11px] font-semibold uppercase tracking-wider transition-colors ${
                     isCurrent
                       ? 'border-cyan-400/70 bg-cyan-500/15 text-cyan-200'
-                      : 'border-white/10 bg-black/25 text-slate-500'
+                      : 'border-white/15 bg-black/30 text-slate-300 hover:border-white/35 hover:bg-white/5 hover:text-white'
                   }`}
                 >
                   {step.label}
-                </div>
+                </button>
               );
             })}
           </div>
