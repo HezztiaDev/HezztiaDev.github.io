@@ -133,12 +133,12 @@ export function AppShell({ children }: AppShellProps) {
         className="fixed right-0 bottom-0 left-0 z-30 border-t border-white/15 bg-[#141518]/95 backdrop-blur-md lg:hidden"
         style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       >
-        <div className="grid grid-cols-5">
+        <div className="grid grid-cols-6">
           <NavLink
             to="/"
             end
             className={({ isActive }) =>
-              `flex min-h-[56px] flex-col items-center justify-center gap-1 font-display text-[11px] font-bold uppercase ${
+              `flex min-h-[56px] flex-col items-center justify-center gap-1 font-display text-[10px] font-bold uppercase ${
                 isActive ? 'bg-[#22252B] text-[#0098DC]' : 'text-slate-400'
               }`
             }
@@ -146,12 +146,12 @@ export function AppShell({ children }: AppShellProps) {
             <Compass className="h-4 w-4" />
             <span>Hub</span>
           </NavLink>
-          {activeModes.slice(0, 2).map((mode) => (
+          {activeModes.map((mode) => (
             <NavLink
               key={mode.id}
               to={mode.route}
               className={({ isActive }) =>
-                `flex min-h-[56px] flex-col items-center justify-center gap-1 font-display text-[11px] font-bold uppercase ${
+                `flex min-h-[56px] flex-col items-center justify-center gap-1 font-display text-[10px] font-bold uppercase ${
                   isActive ? 'bg-[#22252B] text-[#0098DC]' : 'text-slate-400'
                 }`
               }
@@ -163,7 +163,7 @@ export function AppShell({ children }: AppShellProps) {
           <NavLink
             to="/roster"
             className={({ isActive }) =>
-              `flex min-h-[56px] flex-col items-center justify-center gap-1 font-display text-[11px] font-bold uppercase ${
+              `flex min-h-[56px] flex-col items-center justify-center gap-1 font-display text-[10px] font-bold uppercase ${
                 isActive ? 'bg-[#22252B] text-[#0098DC]' : 'text-slate-400'
               }`
             }
@@ -175,7 +175,7 @@ export function AppShell({ children }: AppShellProps) {
             to="/appearance"
             aria-label="Appearance & Backup"
             className={({ isActive }) =>
-              `flex min-h-[56px] flex-col items-center justify-center gap-1 text-[11px] ${
+              `flex min-h-[56px] flex-col items-center justify-center gap-1 text-[10px] ${
                 isActive ? 'bg-[#22252B] text-[#0098DC]' : 'text-slate-400'
               }`
             }

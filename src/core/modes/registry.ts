@@ -31,6 +31,20 @@ export const GAME_MODES: GameModeModule[] = [
     ),
   },
   {
+    id: 'recruitment-selector',
+    name: 'Recruitment Selector',
+    shortName: 'Recruit',
+    description: 'Select up to 5 recruitment tags to preview matching operators, guaranteed 4★+ combos, and 1★ Robot combinations.',
+    category: 'HR & Recruitment',
+    status: 'active',
+    route: '/modes/recruitment-selector',
+    Component: lazy(() =>
+      import('../../features/modes/recruitment-selector/RecruitmentSelectorPage').then((m) => ({
+        default: m.RecruitmentSelectorPage,
+      })),
+    ),
+  },
+  {
     id: 'reclamation-algorithm',
     name: 'Reclamation Algorithm',
     shortName: 'Reclamation',

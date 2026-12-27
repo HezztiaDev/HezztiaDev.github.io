@@ -7,6 +7,7 @@ describe('ModeRegistry', () => {
     expect(getActiveModes().map((m) => m.id)).toEqual([
       'random-squad',
       'integrated-strategies',
+      'recruitment-selector',
     ]);
   });
 

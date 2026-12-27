@@ -168,6 +168,39 @@ export function normalizeOperators(characterTable, teamTable, gachaTable) {
   return operators;
 }
 
+function normalizeOperatorName(name) {
+  return String(name).replace(/[\x27\u2019]/g, '').toLowerCase().trim();
+}
+
+export function extractRecruitableIds(gachaTable, operators) {
+  const byName = new Map(operators.map((op) => [normalizeOperatorName(op.name), op.id]));
+  const detail = String(gachaTable.recruitDetail ?? '').replace(/<@[^>]+>|<\/\>/g, '');
+  const recruitableIds = [];
+
+  for (const line of detail.split('\n')) {
+    if (!line.includes(' / ') && !/^[A-Za-z0-9]/.test(line)) continue;
+    if (
+      line.startsWith('Recruit') ||
+      line.startsWith('Rare') ||
+      line.startsWith('When') ||
+      line.startsWith('All ') ||
+      line.startsWith('Operators')
+    ) {
+      continue;
+    }
+    const names = line
+      .split(' / ')
+      .map((part) => part.trim())
+      .filter(Boolean);
+    for (const name of names) {
+      const id = byName.get(normalizeOperatorName(name));
+      if (id) recruitableIds.push(id);
+    }
+  }
+
+  return [...new Set(recruitableIds)];
+}
+
 async function main() {
   console.log('Fetching Arknights EN gamedata...');
   const [characterTable, teamTable, gachaTable] = await Promise.all([
@@ -180,6 +213,11 @@ async function main() {
   const outPath = resolve(process.cwd(), 'src/data/operators.json');
   writeFileSync(outPath, JSON.stringify(operators));
   console.log(`Synced ${operators.length} operators -> ${outPath}`);
+
+  const recruitableIds = extractRecruitableIds(gachaTable, operators);
+  const recruitPath = resolve(process.cwd(), 'src/data/recruitment.json');
+  writeFileSync(recruitPath, JSON.stringify({ recruitableIds }, null, 2) + '\n');
+  console.log(`Synced ${recruitableIds.length} recruitable operators -> ${recruitPath}`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
