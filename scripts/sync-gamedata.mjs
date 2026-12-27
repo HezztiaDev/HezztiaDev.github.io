@@ -132,8 +132,9 @@ async function fetchJson(filename) {
   return res.json();
 }
 
-export function normalizeOperators(characterTable, teamTable, gachaTable) {
+export function normalizeOperators(characterTable, teamTable, gachaTable, uniequipTable = {}) {
   const { kernelIds, limitedIds, recruitIds } = extractGachaPools(gachaTable);
+  const subProfDict = uniequipTable.subProfDict ?? {};
   const operators = [];
 
   for (const [id, op] of Object.entries(characterTable)) {
@@ -146,13 +147,15 @@ export function normalizeOperators(characterTable, teamTable, gachaTable) {
     const factionId = op.teamId || op.groupId || op.nationId || 'rhodes';
     const factionInfo = teamTable[factionId];
     const factionName = factionInfo?.powerName || factionInfo?.powerCode || formatSubProfession(factionId);
+    const branchName =
+      subProfDict[op.subProfessionId]?.subProfessionName || formatSubProfession(op.subProfessionId);
 
     operators.push({
       id,
       name: op.name,
       rarity,
       profession,
-      branch: formatSubProfession(op.subProfessionId),
+      branch: branchName,
       position: op.position === 'RANGED' ? 'RANGED' : 'MELEE',
       tags: Array.isArray(op.tagList) ? op.tagList : [],
       faction: {
@@ -203,13 +206,14 @@ export function extractRecruitableIds(gachaTable, operators) {
 
 async function main() {
   console.log('Fetching Arknights EN gamedata...');
-  const [characterTable, teamTable, gachaTable] = await Promise.all([
+  const [characterTable, teamTable, gachaTable, uniequipTable] = await Promise.all([
     fetchJson('character_table.json'),
     fetchJson('handbook_team_table.json'),
     fetchJson('gacha_table.json'),
+    fetchJson('uniequip_table.json'),
   ]);
 
-  const operators = normalizeOperators(characterTable, teamTable, gachaTable);
+  const operators = normalizeOperators(characterTable, teamTable, gachaTable, uniequipTable);
   const outPath = resolve(process.cwd(), 'src/data/operators.json');
   writeFileSync(outPath, JSON.stringify(operators));
   console.log(`Synced ${operators.length} operators -> ${outPath}`);

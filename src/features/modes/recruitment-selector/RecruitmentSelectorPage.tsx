@@ -228,6 +228,7 @@ export function RecruitmentSelectorPage() {
                         key={combo.tags.join('+')}
                         combo={combo}
                         ownedSet={ownedSet}
+                        hideTimer
                       />
                     ))}
                   </div>
@@ -247,6 +248,7 @@ export function RecruitmentSelectorPage() {
                         key={combo.tags.join('+')}
                         combo={combo}
                         ownedSet={ownedSet}
+                        hideTimer
                       />
                     ))}
                   </div>
@@ -263,7 +265,6 @@ export function RecruitmentSelectorPage() {
           <ChamferCard
             title="1★ Robot Recruitment Guide"
             accent="cyan"
-            rightSlot={<StatusBadge label="TIMER: 3:50" tone="cyan" />}
           >
             <div className="mb-5 border border-[#22D3EE]/30 bg-[#22D3EE]/10 p-3 text-xs text-cyan-100">
               <div className="flex items-start gap-2">
@@ -318,7 +319,7 @@ export function RecruitmentSelectorPage() {
 
                     <div className="space-y-1.5">
                       <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-cyan-300">
-                        Guaranteed 1★ Combos (with Robot tag @ 3:50)
+                        Guaranteed 1★ Combos
                       </p>
                       <div className="flex flex-wrap gap-1.5">
                         {guaranteedCombos.slice(0, 6).map((c) => (
@@ -335,7 +336,7 @@ export function RecruitmentSelectorPage() {
                     {nonRobotCombos.length > 0 && (
                       <div className="space-y-1.5">
                         <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                          Non-Robot Combos (3:50 chance)
+                          Non-Robot Combos
                         </p>
                         <div className="flex flex-wrap gap-1.5">
                           {nonRobotCombos.slice(0, 4).map((c) => (

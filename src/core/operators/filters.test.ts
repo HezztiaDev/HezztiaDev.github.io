@@ -51,12 +51,12 @@ describe('operator catalog & filters', () => {
 
     const byBranch = filterOperators(
       ALL_OPERATORS,
-      { ...DEFAULT_OPERATOR_FILTERS, professions: ['Sniper'], branches: ['Fastshot'] },
+      { ...DEFAULT_OPERATOR_FILTERS, professions: ['Sniper'], branches: ['Marksman'] },
       owned,
       disabled,
     );
     expect(byBranch.length).toBeGreaterThan(0);
-    expect(byBranch.every((op) => op.profession === 'Sniper' && op.branch === 'Fastshot')).toBe(
+    expect(byBranch.every((op) => op.profession === 'Sniper' && op.branch === 'Marksman')).toBe(
       true,
     );
 

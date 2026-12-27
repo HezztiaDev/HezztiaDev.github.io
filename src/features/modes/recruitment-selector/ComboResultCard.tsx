@@ -6,6 +6,7 @@ import { StatusBadge } from '../../../components/StatusBadge';
 interface ComboResultCardProps {
   combo: RecruitmentComboResult;
   ownedSet: ReadonlySet<string>;
+  hideTimer?: boolean;
 }
 
 const RARITY_CARD_BORDER: Record<number, string> = {
@@ -31,13 +32,13 @@ function getGuaranteedLabel(combo: RecruitmentComboResult): {
   tone: 'amber' | 'cyan' | 'crimson' | 'slate';
 } {
   if (combo.guaranteedRarity === 6) return { label: '6★ TOP OP', tone: 'crimson' };
-  if (combo.guaranteedRarity === 5) return { label: '5★ GUARANTEED', tone: 'amber' };
-  if (combo.guaranteedRarity === 4) return { label: '4★+ GUARANTEED', tone: 'cyan' };
+  if (combo.guaranteedRarity === 5) return { label: '5★', tone: 'amber' };
+  if (combo.guaranteedRarity === 4) return { label: '4★+', tone: 'cyan' };
   if (combo.guaranteedRarity === 1) return { label: '1★ ROBOT', tone: 'cyan' };
   return { label: `${combo.guaranteedRarity}★+`, tone: 'slate' };
 }
 
-export function ComboResultCard({ combo, ownedSet }: ComboResultCardProps) {
+export function ComboResultCard({ combo, ownedSet, hideTimer = false }: ComboResultCardProps) {
   const badge = getGuaranteedLabel(combo);
   const borderClass = RARITY_CARD_BORDER[combo.guaranteedRarity] ?? 'border-l-slate-500';
 
@@ -58,10 +59,12 @@ export function ComboResultCard({ combo, ownedSet }: ComboResultCardProps) {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1 border border-white/10 bg-[#22252B] px-2 py-0.5 font-mono text-[10px] font-bold text-slate-300">
-            <Clock className="h-3 w-3 text-[#0098DC]" />
-            {combo.timerAdvice}
-          </span>
+          {!hideTimer && (
+            <span className="inline-flex items-center gap-1 border border-white/10 bg-[#22252B] px-2 py-0.5 font-mono text-[10px] font-bold text-slate-300">
+              <Clock className="h-3 w-3 text-[#0098DC]" />
+              {combo.timerAdvice}
+            </span>
+          )}
           <StatusBadge label={badge.label} tone={badge.tone} />
         </div>
       </div>
