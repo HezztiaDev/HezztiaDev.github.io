@@ -78,9 +78,9 @@ describe('IntegratedStrategiesPage', () => {
     expect(allowNonE2.checked).toBe(true);
     expect(allowNotObtained.checked).toBe(false);
 
-    // Select class via icon button and Hope via 0..12+ buttons
-    await user.click(screen.getByRole('button', { name: 'Sniper' }));
-    expect(screen.getByRole('button', { name: 'Sniper' })).toHaveAttribute('aria-pressed', 'true');
+    // Select class via icon button and Hope via 0..12+ buttons (Medic avoids colliding with Amiya/Exusiai below)
+    await user.click(screen.getByRole('button', { name: 'Medic' }));
+    expect(screen.getByRole('button', { name: 'Medic' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('button', { name: '0' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: '12+' }));
     expect(screen.getByRole('button', { name: '12+' })).toHaveAttribute('aria-pressed', 'true');

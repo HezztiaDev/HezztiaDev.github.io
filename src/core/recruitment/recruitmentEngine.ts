@@ -7,6 +7,7 @@ export type RecruitmentTagCategory = 'Qualification' | 'Position' | 'Class' | 'A
 export interface RecruitableOperator {
   operator: Operator;
   recruitmentTags: string[];
+  recruitmentTagSet: ReadonlySet<string>;
 }
 
 export interface RecruitmentComboResult {
@@ -58,10 +59,14 @@ export function getOperatorRecruitmentTags(op: Operator): string[] {
 export const RECRUITMENT_POOL: RecruitableOperator[] = ALL_OPERATORS.filter((op) =>
   RECRUITABLE_ID_SET.has(op.id),
 )
-  .map((operator) => ({
-    operator,
-    recruitmentTags: getOperatorRecruitmentTags(operator),
-  }))
+  .map((operator) => {
+    const recruitmentTags = getOperatorRecruitmentTags(operator);
+    return {
+      operator,
+      recruitmentTags,
+      recruitmentTagSet: new Set(recruitmentTags),
+    };
+  })
   .sort((a, b) => b.operator.rarity - a.operator.rarity || a.operator.name.localeCompare(b.operator.name));
 
 const NON_AFFIX_TAGS = new Set<string>([
@@ -112,9 +117,9 @@ export function evaluateTagCombination(
   const hasRobotTag = comboTags.includes('Robot');
 
   const matchingOperators = pool
-    .filter(({ operator, recruitmentTags }) => {
+    .filter(({ operator, recruitmentTagSet }) => {
       if (operator.rarity === 6 && !hasTopOperator) return false;
-      return comboTags.every((tag) => recruitmentTags.includes(tag));
+      return comboTags.every((tag) => recruitmentTagSet.has(tag));
     })
     .map((entry) => entry.operator)
     .sort((a, b) => b.rarity - a.rarity || a.name.localeCompare(b.name));
@@ -212,6 +217,8 @@ function isStrictSupersetOfAny(combo: string[], existingCombos: string[][]): boo
   );
 }
 
+let cachedFourStarCombos: RecruitmentComboResult[] | null = null;
+
 /**
  * Returns all minimal 1-, 2-, and 3-tag combinations (excluding Top/Senior Operator)
  * that guarantee 4★ or 5★ at 9:00 recruitment.
@@ -219,6 +226,10 @@ function isStrictSupersetOfAny(combo: string[], existingCombos: string[][]): boo
 export function getGuaranteedFourStarCombos(
   pool: RecruitableOperator[] = RECRUITMENT_POOL,
 ): RecruitmentComboResult[] {
+  if (pool === RECRUITMENT_POOL && cachedFourStarCombos) {
+    return cachedFourStarCombos;
+  }
+
   const standardTags = ALL_RECRUITMENT_TAGS.filter(
     (tag) => tag !== 'Top Operator' && tag !== 'Senior Operator',
   );
@@ -262,8 +273,14 @@ export function getGuaranteedFourStarCombos(
     }
   }
 
-  return [...singleCombos, ...twoCombos, ...threeCombos].sort(compareComboResults);
+  const sorted = [...singleCombos, ...twoCombos, ...threeCombos].sort(compareComboResults);
+  if (pool === RECRUITMENT_POOL) {
+    cachedFourStarCombos = sorted;
+  }
+  return sorted;
 }
+
+let cachedOneStarGuides: OneStarOperatorGuide[] | null = null;
 
 /**
  * Returns every recruitable 1★ Robot operator along with guaranteed Robot combos
@@ -272,9 +289,13 @@ export function getGuaranteedFourStarCombos(
 export function getOneStarRobotGuides(
   pool: RecruitableOperator[] = RECRUITMENT_POOL,
 ): OneStarOperatorGuide[] {
+  if (pool === RECRUITMENT_POOL && cachedOneStarGuides) {
+    return cachedOneStarGuides;
+  }
+
   const robots = pool.filter((entry) => entry.operator.rarity === 1);
 
-  return robots.map(({ operator, recruitmentTags }) => {
+  const guides = robots.map(({ operator, recruitmentTags }) => {
     const subsets = generateSubsets(recruitmentTags, 3);
     const guaranteedCombos: RecruitmentComboResult[] = [];
     const nonRobotCombos: RecruitmentComboResult[] = [];
@@ -311,4 +332,9 @@ export function getOneStarRobotGuides(
       nonRobotCombos,
     };
   });
+
+  if (pool === RECRUITMENT_POOL) {
+    cachedOneStarGuides = guides;
+  }
+  return guides;
 }

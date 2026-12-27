@@ -29,7 +29,10 @@ export function RecruitmentSelectorPage() {
     return comboResults.filter((c) => c.guaranteedRarity >= 4 || c.guaranteedRarity === 1);
   }, [comboResults, rareOnly]);
 
-  const allFourStarCombos = useMemo(() => getGuaranteedFourStarCombos(), []);
+  const allFourStarCombos = useMemo(
+    () => (activeTab === 'four-star' ? getGuaranteedFourStarCombos() : []),
+    [activeTab],
+  );
   const filteredFourStarCombos = useMemo(() => {
     const q = fourStarSearch.trim().toLowerCase();
     if (!q) return allFourStarCombos;
@@ -49,7 +52,10 @@ export function RecruitmentSelectorPage() {
     [filteredFourStarCombos],
   );
 
-  const oneStarGuides = useMemo(() => getOneStarRobotGuides(), []);
+  const oneStarGuides = useMemo(
+    () => (activeTab === 'one-star' ? getOneStarRobotGuides() : []),
+    [activeTab],
+  );
 
   const isMaxReached = selectedTags.length >= MAX_SELECTED_TAGS;
 

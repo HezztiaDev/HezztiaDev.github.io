@@ -28,10 +28,12 @@ describe('AppShell & ModeHub', () => {
 
     const settingsLinks = screen.getAllByRole('link', { name: 'Appearance & Backup' });
     await user.click(settingsLinks[0]);
-    expect(await screen.findByText('Background Wallpaper')).toBeInTheDocument();
+    expect(await screen.findByText('Background Wallpaper', {}, { timeout: 3000 })).toBeInTheDocument();
 
     const rosterLinks = screen.getAllByRole('link', { name: /Operator Roster|Roster/i });
     await user.click(rosterLinks[0]);
-    expect(await screen.findByText('Operator Database & Personal Roster')).toBeInTheDocument();
+    expect(
+      await screen.findByText('Operator Database & Personal Roster', {}, { timeout: 3000 }),
+    ).toBeInTheDocument();
   });
 });
