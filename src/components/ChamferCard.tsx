@@ -44,7 +44,7 @@ export function ChamferCard({
           {rightSlot && <div className="flex items-center gap-2">{rightSlot}</div>}
         </header>
       )}
-      <div className="flex-1 p-4 sm:p-5">{children}</div>
+      {children && <div className="flex-1 p-4 sm:p-5">{children}</div>}
     </section>
   );
 }

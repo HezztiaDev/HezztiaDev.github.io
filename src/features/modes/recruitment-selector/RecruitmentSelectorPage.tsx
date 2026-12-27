@@ -10,7 +10,6 @@ import {
   getGuaranteedFourStarCombos,
   getOneStarRobotGuides,
   MAX_SELECTED_TAGS,
-  RECRUITMENT_POOL,
   TAG_GROUPS,
 } from '../../../core/recruitment/recruitmentEngine';
 import { ComboResultCard } from './ComboResultCard';
@@ -71,7 +70,6 @@ export function RecruitmentSelectorPage() {
       {/* Header & Mode Navigation Tabs */}
       <ChamferCard
         title="Recruitment Selector"
-        subtitle={`Public Recruitment Tag Calculator (${RECRUITMENT_POOL.length} Recruitable Operators)`}
         rightSlot={
           <div className="flex flex-wrap items-center gap-2">
             <TacticalButton
@@ -98,12 +96,7 @@ export function RecruitmentSelectorPage() {
           </div>
         }
       >
-        <p className="text-xs text-slate-300">
-          Select up to <span className="font-bold text-white">{MAX_SELECTED_TAGS}</span> recruitment tags
-          from your in-game HR screen, or browse guaranteed{' '}
-          <span className="font-bold text-purple-300">4★+</span> and{' '}
-          <span className="font-bold text-cyan-300">1★ Robot</span> tag combinations.
-        </p>
+        {null}
       </ChamferCard>
 
       {/* TAB 1: Tag Calculator */}
@@ -111,7 +104,6 @@ export function RecruitmentSelectorPage() {
         <div className="space-y-6">
           <ChamferCard
             title="Select Recruitment Tags"
-            subtitle={`Selected: ${selectedTags.length} / ${MAX_SELECTED_TAGS} tags`}
             rightSlot={
               <div className="flex items-center gap-2">
                 <StatusBadge
@@ -165,11 +157,6 @@ export function RecruitmentSelectorPage() {
 
           <ChamferCard
             title="Matching Combinations & Operators"
-            subtitle={
-              selectedTags.length === 0
-                ? 'Select at least 1 tag above to compute matching operators'
-                : `Showing ${visibleComboResults.length} valid tag combinations`
-            }
             rightSlot={
               <TacticalButton
                 variant={rareOnly ? 'primary' : 'secondary'}
@@ -212,7 +199,6 @@ export function RecruitmentSelectorPage() {
         <div className="space-y-6">
           <ChamferCard
             title="Guaranteed 4★+ Tags & Combinations"
-            subtitle="Set recruitment timer to 9:00 so 1★ and 2★ operators are excluded"
             accent="cyan"
             rightSlot={
               <div className="relative w-full sm:w-64">
@@ -276,7 +262,6 @@ export function RecruitmentSelectorPage() {
         <div className="space-y-6">
           <ChamferCard
             title="1★ Robot Recruitment Guide"
-            subtitle="All 8 recruitable 1★ Robots and their exact tag combinations"
             accent="cyan"
             rightSlot={<StatusBadge label="TIMER: 3:50" tone="cyan" />}
           >
