@@ -43,6 +43,9 @@ describe('IntegratedStrategiesPage', () => {
     expect(screen.getByRole('heading', { name: 'Opening Recruitment Decision' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Tactical Squad' })).not.toBeInTheDocument();
 
+    const poolSelect = screen.getByLabelText('IS Operator Pool') as HTMLSelectElement;
+    expect(Array.from(poolSelect.options).map((o) => o.value)).toContain('only-e2');
+
     const presetSelect = screen.getByLabelText('Voucher Preset') as HTMLSelectElement;
     expect(presetSelect.options).toHaveLength(6);
     await user.selectOptions(presetSelect, 'indestructible');

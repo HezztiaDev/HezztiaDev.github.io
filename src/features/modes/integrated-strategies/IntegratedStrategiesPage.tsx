@@ -42,7 +42,7 @@ interface RecruitedEntry {
 }
 
 type RunPhase = 'squad' | 'opening' | 'mid-run';
-type PoolSource = 'active-roster' | 'full-roster' | 'full-catalog';
+type PoolSource = 'active-roster' | 'full-roster' | 'only-e2' | 'full-catalog';
 
 export function IntegratedStrategiesPage() {
   const {
@@ -134,11 +134,17 @@ export function IntegratedStrategiesPage() {
 
   const startingHope = getStartingHope(activeTheme.baseStartingHope, activeSquad);
 
+  const onlyE2Operators = useMemo(
+    () => ownedOperators.filter((op) => op.rarity >= 4 && e2Set.has(op.id)),
+    [ownedOperators, e2Set],
+  );
+
   const pool = useMemo(() => {
     if (poolSource === 'active-roster') return activeRosterOperators;
     if (poolSource === 'full-roster') return ownedOperators;
+    if (poolSource === 'only-e2') return onlyE2Operators;
     return ALL_OPERATORS;
-  }, [poolSource, activeRosterOperators, ownedOperators]);
+  }, [poolSource, activeRosterOperators, ownedOperators, onlyE2Operators]);
 
   const midRunRarityPercentages = useMemo(() => {
     const basePool = allowNotObtained ? ALL_OPERATORS : pool;
@@ -778,6 +784,7 @@ export function IntegratedStrategiesPage() {
                 className="min-h-[44px] w-full border border-white/15 bg-black/40 px-3 text-sm text-slate-100"
               >
                 <option value="full-catalog">Full Catalog ({ALL_OPERATORS.length})</option>
+                <option value="only-e2">Only E2 ({onlyE2Operators.length})</option>
                 <option value="active-roster">
                   My Active Roster ({activeRosterOperators.length})
                 </option>
