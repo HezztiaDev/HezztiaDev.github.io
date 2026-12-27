@@ -20,7 +20,6 @@ import { BranchIcon } from '../../../components/BranchIcon';
 import { ChamferCard } from '../../../components/ChamferCard';
 import { OperatorPortrait } from '../../../components/OperatorPortrait';
 import { ProfessionIcon } from '../../../components/ProfessionIcon';
-import { StatusBadge } from '../../../components/StatusBadge';
 import { TacticalButton } from '../../../components/TacticalButton';
 import { OperatorDetailModal } from '../../roster/OperatorDetailModal';
 
@@ -223,10 +222,7 @@ export function RandomSquadPage() {
 
   return (
     <div className="space-y-5">
-      <ChamferCard
-        title="Random Squad Builder"
-        rightSlot={<StatusBadge label={`${filteredPool.length} ELIGIBLE OPS`} tone="cyan" />}
-      >
+      <ChamferCard title="Random Squad Builder">
         <div className="space-y-3">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             <label className="space-y-1 text-xs">
@@ -545,7 +541,7 @@ export function RandomSquadPage() {
             )}
           </div>
 
-          <div className="flex flex-wrap gap-2 border-t border-white/10 pt-3">
+          <div className="flex flex-wrap items-center gap-2 border-t border-white/10 pt-3">
             <TacticalButton
               variant="primary"
               disabled={filteredPool.length === 0}
@@ -554,6 +550,10 @@ export function RandomSquadPage() {
               <Dices className="h-4 w-4" />
               Generate Squad
             </TacticalButton>
+            <span className="inline-flex items-baseline gap-1.5 px-2 font-mono text-xs tracking-wide text-slate-400">
+              <span className="text-sm font-bold text-[#7CC4E4]">{filteredPool.length}</span>
+              <span className="text-[11px] uppercase">Eligible Ops</span>
+            </span>
             {slots.length > 0 && (
               <>
                 <TacticalButton

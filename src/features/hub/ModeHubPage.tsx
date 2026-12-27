@@ -53,19 +53,14 @@ export function ModeHubPage() {
         </div>
 
         <div className="grid gap-4 md:grid-cols-2">
-          {GAME_MODES.map((mode) => {
+          {GAME_MODES.filter((mode) => mode.id !== 'reclamation-algorithm').map((mode) => {
             const isActive = mode.status === 'active';
             return (
               <ChamferCard
                 key={mode.id}
                 title={mode.name}
                 accent={isActive ? 'cyan' : 'amber'}
-                rightSlot={
-                  <StatusBadge
-                    label={isActive ? 'ACTIVE' : 'PLANNED'}
-                    tone={isActive ? 'cyan' : 'amber'}
-                  />
-                }
+                rightSlot={!isActive ? <StatusBadge label="PLANNED" tone="amber" /> : undefined}
               >
                 <div className="flex h-full flex-col justify-between gap-4">
                   <p className="text-sm text-slate-300">{mode.description}</p>

@@ -26,8 +26,10 @@ describe('AppShell & ModeHub', () => {
       screen.getByText(/Unofficial fan-made site not affiliated with Hypergryph or Yostar/i),
     ).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Open Operator Roster/i })).toBeInTheDocument();
-    expect(screen.getByText('Reclamation Algorithm')).toBeInTheDocument();
+    expect(screen.queryByText('Reclamation Algorithm')).not.toBeInTheDocument();
     expect(screen.getByText('Stronghold Protocol')).toBeInTheDocument();
+    expect(screen.queryByText('ACTIVE')).not.toBeInTheDocument();
+    expect(screen.getByText('PLANNED')).toBeInTheDocument();
 
     const settingsLinks = screen.getAllByRole('link', { name: 'Appearance & Backup' });
     await user.click(settingsLinks[0]);
