@@ -22,6 +22,9 @@ describe('AppShell & ModeHub', () => {
 
     expect(screen.getByText('PRTS Tactical Hub')).toBeInTheDocument();
     expect(screen.queryByText('ONLINE')).not.toBeInTheDocument();
+    expect(
+      screen.getByText(/Unofficial fan-made site not affiliated with Hypergryph or Yostar/i),
+    ).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Open Operator Roster/i })).toBeInTheDocument();
     expect(screen.getByText('Reclamation Algorithm')).toBeInTheDocument();
     expect(screen.getByText('Stronghold Protocol')).toBeInTheDocument();

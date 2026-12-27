@@ -123,9 +123,19 @@ export function AppShell({ children }: AppShellProps) {
       </header>
 
       {/* Main Content (Full-width centered container) */}
-      <main className="flex-1 px-4 py-5 pb-24 sm:px-6 lg:px-8 lg:py-7 lg:pb-12">
+      <main className="flex-1 px-4 py-5 pb-8 sm:px-6 lg:px-8 lg:py-7 lg:pb-10">
         <div className="mx-auto max-w-7xl">{children}</div>
       </main>
+
+      {/* Disclaimer Footer */}
+      <footer className="border-t border-white/10 bg-[#141518]/85 px-4 py-4 pb-[calc(4.75rem+env(safe-area-inset-bottom))] text-center backdrop-blur-sm sm:px-6 lg:px-8 lg:py-4">
+        <p className="mx-auto max-w-7xl text-xs text-slate-400">
+          Unofficial fan-made site not affiliated with Hypergryph or Yostar.{' '}
+          <span className="text-slate-500">
+            Arknights and all related characters and assets belong to their respective owners.
+          </span>
+        </p>
+      </footer>
 
       {/* Mobile Bottom Navigation */}
       <nav
