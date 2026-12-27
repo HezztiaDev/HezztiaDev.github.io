@@ -101,9 +101,7 @@ export function RecruitmentSelectorPage() {
             </TacticalButton>
           </div>
         }
-      >
-        {null}
-      </ChamferCard>
+      />
 
       {/* TAB 1: Tag Calculator */}
       {activeTab === 'calculator' && (

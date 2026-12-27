@@ -246,28 +246,30 @@ export function getGuaranteedFourStarCombos(
   }
 
   const singleTagLists = singleCombos.map((c) => c.tags);
+  const viablePairs: Array<[number, number]> = [];
   for (let i = 0; i < standardTags.length; i++) {
     for (let j = i + 1; j < standardTags.length; j++) {
       const combo = [standardTags[i], standardTags[j]];
       const res = evaluateTagCombination(combo, pool);
-      if (res && res.guaranteedRarity >= 4) {
-        if (!isStrictSupersetOfAny(combo, singleTagLists) || res.guaranteedRarity === 5) {
-          twoCombos.push(res);
+      if (res) {
+        viablePairs.push([i, j]);
+        if (res.guaranteedRarity >= 4) {
+          if (!isStrictSupersetOfAny(combo, singleTagLists) || res.guaranteedRarity === 5) {
+            twoCombos.push(res);
+          }
         }
       }
     }
   }
 
   const lowerTagLists = [...singleTagLists, ...twoCombos.map((c) => c.tags)];
-  for (let i = 0; i < standardTags.length; i++) {
-    for (let j = i + 1; j < standardTags.length; j++) {
-      for (let k = j + 1; k < standardTags.length; k++) {
-        const combo = [standardTags[i], standardTags[j], standardTags[k]];
-        const res = evaluateTagCombination(combo, pool);
-        if (res && res.guaranteedRarity >= 4) {
-          if (!isStrictSupersetOfAny(combo, lowerTagLists)) {
-            threeCombos.push(res);
-          }
+  for (const [i, j] of viablePairs) {
+    for (let k = j + 1; k < standardTags.length; k++) {
+      const combo = [standardTags[i], standardTags[j], standardTags[k]];
+      const res = evaluateTagCombination(combo, pool);
+      if (res && res.guaranteedRarity >= 4) {
+        if (!isStrictSupersetOfAny(combo, lowerTagLists)) {
+          threeCombos.push(res);
         }
       }
     }

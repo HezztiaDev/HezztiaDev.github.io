@@ -76,11 +76,11 @@ describe('companionStorage', () => {
     expect(loadCompanionState()).toEqual(DEFAULT_STATE);
   });
 
-  it('deduplicates and filters invalid entries from roster ID lists', () => {
+  it('deduplicates and filters invalid or unknown entries from roster ID lists', () => {
     const sanitized = sanitizeState({
       roster: {
-        ownedIds: ['char_002_amiya', 'char_002_amiya', '', 123],
-        disabledIds: ['char_103_angel', 'char_103_angel'],
+        ownedIds: ['char_002_amiya', 'char_002_amiya', 'unknown_op_id', '', 123],
+        disabledIds: ['char_103_angel', 'char_103_angel', 'stale_id'],
         e2Ids: ['char_002_amiya', 'char_002_amiya'],
         favorites: [],
       },

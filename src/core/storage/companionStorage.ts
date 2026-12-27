@@ -23,6 +23,8 @@ export interface CompanionState {
 export const STORAGE_KEY = 'ak_companion_state_v1';
 export const CURRENT_SCHEMA_VERSION = 1;
 
+const VALID_OPERATOR_IDS = new Set<string>(ALL_OPERATORS.map((op) => op.id));
+
 export const DEFAULT_STATE: CompanionState = {
   version: CURRENT_SCHEMA_VERSION,
   appearance: {
@@ -43,11 +45,11 @@ function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
 }
 
-function sanitizeStringIdList(raw: unknown): string[] {
+function sanitizeStringIdList(raw: unknown, validIds?: ReadonlySet<string>): string[] {
   if (!Array.isArray(raw)) return [];
   const seen = new Set<string>();
   for (const item of raw) {
-    if (typeof item === 'string' && item.length > 0) {
+    if (typeof item === 'string' && item.length > 0 && (!validIds || validIds.has(item))) {
       seen.add(item);
     }
   }
@@ -83,10 +85,10 @@ export function sanitizeState(raw: unknown): CompanionState {
           : DEFAULT_STATE.appearance.blurPx,
     },
     roster: {
-      ownedIds: sanitizeStringIdList(rosterRaw.ownedIds),
-      disabledIds: sanitizeStringIdList(rosterRaw.disabledIds),
-      e2Ids: sanitizeStringIdList(rosterRaw.e2Ids),
-      favorites: sanitizeStringIdList(rosterRaw.favorites),
+      ownedIds: sanitizeStringIdList(rosterRaw.ownedIds, VALID_OPERATOR_IDS),
+      disabledIds: sanitizeStringIdList(rosterRaw.disabledIds, VALID_OPERATOR_IDS),
+      e2Ids: sanitizeStringIdList(rosterRaw.e2Ids, VALID_OPERATOR_IDS),
+      favorites: sanitizeStringIdList(rosterRaw.favorites, VALID_OPERATOR_IDS),
     },
     modeSettings: modeSettingsRaw,
   };

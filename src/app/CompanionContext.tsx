@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   exportCompanionStateJson,
   importCompanionStateJson,
@@ -41,6 +41,8 @@ function toggleIdInList(list: string[], id: string): string[] {
 
 export function CompanionProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<CompanionState>(() => loadCompanionState());
+  const stateRef = useRef(state);
+  stateRef.current = state;
 
   useEffect(() => {
     saveCompanionState(state, true);
@@ -223,7 +225,7 @@ export function CompanionProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const exportBackup = useCallback(() => exportCompanionStateJson(state), [state]);
+  const exportBackup = useCallback(() => exportCompanionStateJson(stateRef.current), []);
 
   const importBackup = useCallback((jsonText: string) => {
     const next = importCompanionStateJson(jsonText);

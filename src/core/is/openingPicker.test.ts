@@ -75,6 +75,29 @@ describe('openingPicker', () => {
     expect(result.slots.every((s) => s.operator !== null)).toBe(true);
   });
 
+  it('accounts for candidate selection when reserving Hope for subsequent same-class vouchers', () => {
+    const is5 = THEMES.find((t) => t.id === 'is5')!;
+    const guards = ALL_OPERATORS.filter((op) => op.profession === 'Guard');
+    const threeStarGuard = guards.find((op) => op.rarity === 3)!;
+    const fourStarGuard = guards.find((op) => op.rarity === 4)!;
+    const fiveStarGuard = guards.find((op) => op.rarity === 5)!;
+    const budget = is5.hopeCosts[3] + is5.hopeCosts[4] + is5.hopeCosts[5];
+
+    const result = generateOpeningTrio(
+      [threeStarGuard, fourStarGuard, fiveStarGuard],
+      ['Guard', 'Guard', 'Guard'],
+      budget,
+      null,
+      is5.hopeCosts,
+      undefined,
+      () => 0.99,
+    );
+
+    expect(result.warnings).toEqual([]);
+    expect(result.totalHopeSpent).toBe(budget);
+    expect(result.slots.every((s) => s.operator !== null)).toBe(true);
+  });
+
   it('scales rarity weights with Hope (30% 6-star at 6 Hope to 70% at 12+ Hope) and keeps <=3-star at 20-80 with 4-star', () => {
     const w1 = getRarityWeightsForHope(1);
     const w6 = getRarityWeightsForHope(6);

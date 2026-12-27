@@ -143,7 +143,10 @@ export function AppShell({ children }: AppShellProps) {
         className="fixed right-0 bottom-0 left-0 z-30 border-t border-white/15 bg-[#141518]/95 backdrop-blur-md lg:hidden"
         style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       >
-        <div className="grid grid-cols-6">
+        <div
+          className="grid"
+          style={{ gridTemplateColumns: `repeat(${activeModes.length + 3}, minmax(0, 1fr))` }}
+        >
           <NavLink
             to="/"
             end

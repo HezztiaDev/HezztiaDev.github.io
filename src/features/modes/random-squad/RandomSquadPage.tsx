@@ -168,8 +168,15 @@ export function RandomSquadPage() {
     setOwned(operatorId, false);
     const poolWithoutOp = filteredPool.filter((op) => op.id !== operatorId);
     const result = rerollSingleSlot(slots, index, poolWithoutOp, Math.random, preset);
-    setSlots(result.slots);
-    setWarnings(result.warning ? [result.warning] : []);
+    if (result.warning && poolSource !== 'full-catalog' && poolSource !== 'unowned-only') {
+      const cleared = [...slots];
+      cleared[index] = null;
+      setSlots(cleared);
+      setWarnings([result.warning]);
+    } else {
+      setSlots(result.slots);
+      setWarnings(result.warning ? [result.warning] : []);
+    }
   };
 
   const handleToggleSlotE2 = (index: number, operatorId: string) => {
@@ -250,6 +257,7 @@ export function RandomSquadPage() {
                 onChange={(e) => {
                   const nextSize = Number(e.target.value);
                   setSquadSize(nextSize);
+                  setSlots((prev) => (prev.length > nextSize ? prev.slice(0, nextSize) : prev));
                   setLockedIndices((prev) => {
                     const next = new Set<number>();
                     for (const idx of prev) {

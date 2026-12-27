@@ -5,7 +5,7 @@ interface ChamferCardProps {
   subtitle?: string;
   code?: string;
   rightSlot?: ReactNode;
-  children: ReactNode;
+  children?: ReactNode;
   className?: string;
   accent?: 'cyan' | 'amber' | 'slate';
 }

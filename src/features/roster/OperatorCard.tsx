@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Ban, Check } from 'lucide-react';
 import type { Operator } from '../../core/operators/types';
 import { getBranchDisplayName, RARITY_COLORS } from '../../core/assets/operatorAssets';
@@ -24,7 +25,7 @@ const RARITY_BAR: Record<Operator['rarity'], string> = {
   1: 'bg-slate-400',
 };
 
-export function OperatorCard({
+export const OperatorCard = memo(function OperatorCard({
   operator,
   isOwned,
   isE2,
@@ -114,4 +115,4 @@ export function OperatorCard({
       </div>
     </div>
   );
-}
+});

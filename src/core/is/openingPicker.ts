@@ -37,8 +37,9 @@ export function generateOpeningTrio(
     warnings.push('Locked operators exceed the available starting Hope budget.');
   }
 
-  const reserveMinimumForRemaining = (startIdx: number): number => {
+  const reserveMinimumForRemaining = (startIdx: number, extraUsedId?: string): number => {
     const tempUsed = new Set(usedIds);
+    if (extraUsedId) tempUsed.add(extraUsedId);
     let totalMin = 0;
 
     for (let j = startIdx; j < resultSlots.length; j++) {
@@ -69,15 +70,17 @@ export function generateOpeningTrio(
     if (resultSlots[idx].operator !== null) continue;
 
     const targetProfession = resultSlots[idx].profession;
-    const reservedForLater = reserveMinimumForRemaining(idx + 1);
-
-    const maxAffordable = Math.max(0, budgetLeft - reservedForLater);
     const candidates = pool.filter((op) => {
       if (op.profession !== targetProfession || usedIds.has(op.id)) return false;
-      return calculateOperatorHopeCost(op, squad, hopeCosts) <= maxAffordable;
+      const cost = calculateOperatorHopeCost(op, squad, hopeCosts);
+      if (cost > budgetLeft) return false;
+      const reservedForLater = reserveMinimumForRemaining(idx + 1, op.id);
+      return cost <= budgetLeft - reservedForLater;
     });
 
     if (candidates.length === 0) {
+      const fallbackReserved = reserveMinimumForRemaining(idx + 1);
+      const maxAffordable = Math.max(0, budgetLeft - fallbackReserved);
       warnings.push(`No affordable ${targetProfession} operator within ${maxAffordable} Hope.`);
       continue;
     }
