@@ -80,10 +80,10 @@ export const RecruitOperatorModal = memo(function RecruitOperatorModal({
       }}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
     >
-      <div className="flex max-h-[85vh] w-full max-w-3xl flex-col border border-cyan-400/40 bg-[#12161E] shadow-2xl">
+      <div className="flex max-h-[85vh] w-full max-w-3xl flex-col border border-[#49A4CC]/45 bg-[#1A1C21] shadow-2xl">
         <header className="flex items-center justify-between border-b border-white/10 bg-[#1B1D22] px-4 py-3">
           <div className="flex items-center gap-2">
-            <Search className="h-4 w-4 text-cyan-300" />
+            <Search className="h-4 w-4 text-[#7CC4E4]" />
             <h3 className="font-mono text-sm font-bold uppercase tracking-wider text-slate-100">
               Add Operators to Run
             </h3>
@@ -92,7 +92,7 @@ export const RecruitOperatorModal = memo(function RecruitOperatorModal({
             type="button"
             aria-label="Close operator search"
             onClick={onClose}
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center border border-white/15 text-slate-300 hover:border-cyan-400 hover:text-white"
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center border border-white/15 text-slate-300 hover:border-[#49A4CC] hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>
@@ -107,7 +107,7 @@ export const RecruitOperatorModal = memo(function RecruitOperatorModal({
               placeholder="Search operator by name..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="min-h-[42px] w-full border border-white/15 bg-black/40 pr-3 pl-9 text-sm text-slate-100 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+              className="min-h-[42px] w-full border border-white/15 bg-black/40 pr-3 pl-9 text-sm text-slate-100 placeholder:text-slate-500 focus:border-[#49A4CC] focus:outline-none"
             />
           </label>
         </div>
@@ -133,7 +133,7 @@ export const RecruitOperatorModal = memo(function RecruitOperatorModal({
                       aria-pressed={isSelected}
                       className={`chamfer-sm flex cursor-pointer items-center gap-2.5 border p-2 text-left transition-all disabled:cursor-not-allowed disabled:opacity-45 ${
                         isSelected
-                          ? 'border-cyan-400 bg-cyan-500/15 ring-1 ring-cyan-400/50'
+                          ? 'border-[#49A4CC] bg-[#2B7A9E]/25 '
                           : `${rarityStyle.border} bg-black/40 hover:bg-white/5`
                       }`}
                     >
@@ -150,9 +150,9 @@ export const RecruitOperatorModal = memo(function RecruitOperatorModal({
                           <span>{op.profession}</span>
                         </p>
                         {alreadyRecruited ? (
-                          <span className="font-mono text-[10px] text-cyan-300">Recruited</span>
+                          <span className="font-mono text-[10px] text-[#7CC4E4]">Recruited</span>
                         ) : isSelected ? (
-                          <span className="font-mono text-[10px] font-bold text-cyan-300">
+                          <span className="font-mono text-[10px] font-bold text-[#7CC4E4]">
                             Selected
                           </span>
                         ) : null}

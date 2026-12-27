@@ -114,7 +114,7 @@ export function SquadSelectionStep({
                 <div className="mt-2 flex items-center justify-between border-t border-white/10 pt-2">
                   <span
                     className={`font-mono text-[10px] ${
-                      isDisabled ? 'text-slate-500' : 'text-cyan-300'
+                      isDisabled ? 'text-slate-500' : 'text-[#7CC4E4]'
                     }`}
                   >
                     {squad.hopeBonus > 0

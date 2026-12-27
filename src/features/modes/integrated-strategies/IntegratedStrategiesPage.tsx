@@ -540,7 +540,7 @@ export function IntegratedStrategiesPage() {
 
       {/* Theme Tabs */}
       <section
-        className="chamfer-card relative border bg-[#12161E]/85 backdrop-blur-md shadow-xl transition-colors duration-300"
+        className="chamfer-card relative border bg-[#1A1C21]/85 backdrop-blur-md shadow-xl transition-colors duration-300"
         style={{ borderColor: `${activeTheme.accentColor}55` }}
       >
         <div
@@ -607,7 +607,7 @@ export function IntegratedStrategiesPage() {
                   onClick={() => setRunPhase(step.id)}
                   className={`cursor-pointer border px-2.5 py-2 text-center font-mono text-[11px] font-semibold uppercase tracking-wider transition-colors ${
                     isCurrent
-                      ? 'border-cyan-400/70 bg-cyan-500/15 text-cyan-200'
+                      ? 'border-[#49A4CC]/70 bg-[#2B7A9E]/25 text-[#BEE3F5]'
                       : 'border-white/15 bg-black/30 text-slate-300 hover:border-white/35 hover:bg-white/5 hover:text-white'
                   }`}
                 >

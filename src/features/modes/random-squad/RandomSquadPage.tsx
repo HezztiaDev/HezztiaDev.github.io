@@ -266,7 +266,7 @@ export function RandomSquadPage() {
                     return next;
                   });
                 }}
-                className="mt-3 w-full accent-cyan-400"
+                className="mt-3 w-full accent-[#3B9AD0]"
               />
             </label>
 
@@ -329,7 +329,7 @@ export function RandomSquadPage() {
                   onClick={() => toggleProfession(prof)}
                   className={`flex min-h-[38px] min-w-[38px] cursor-pointer items-center justify-center border p-1.5 transition-colors ${
                     active
-                      ? 'border-cyan-400 bg-cyan-400/20 text-cyan-200'
+                      ? 'border-[#49A4CC] bg-[#2B7A9E]/30 text-[#BEE3F5]'
                       : 'border-white/10 bg-black/30 text-slate-300 hover:border-white/25'
                   }`}
                 >
@@ -347,7 +347,7 @@ export function RandomSquadPage() {
                   type="button"
                   aria-expanded={showBranches}
                   onClick={() => setShowBranches((prev) => !prev)}
-                  className="flex min-h-[32px] cursor-pointer items-center gap-1.5 border border-white/15 bg-black/30 px-2.5 font-mono text-[11px] uppercase tracking-wider text-slate-300 hover:border-cyan-400/60 hover:text-white"
+                  className="flex min-h-[32px] cursor-pointer items-center gap-1.5 border border-white/15 bg-black/30 px-2.5 font-mono text-[11px] uppercase tracking-wider text-slate-300 hover:border-[#49A4CC]/60 hover:text-white"
                 >
                   {showBranches ? (
                     <ChevronUp className="h-3.5 w-3.5" />
@@ -383,7 +383,7 @@ export function RandomSquadPage() {
                             }
                             className={`flex min-h-[34px] cursor-pointer items-center gap-1.5 border px-2.5 font-mono text-xs transition-colors ${
                               active
-                                ? 'border-cyan-400 bg-cyan-400/20 text-cyan-200'
+                                ? 'border-[#49A4CC] bg-[#2B7A9E]/30 text-[#BEE3F5]'
                                 : 'border-white/10 bg-black/30 text-slate-300 hover:border-white/25'
                             }`}
                           >
@@ -447,7 +447,7 @@ export function RandomSquadPage() {
                   }
                   className={`min-h-[34px] cursor-pointer border px-2.5 font-mono text-[11px] uppercase ${
                     active
-                      ? 'border-cyan-400 bg-cyan-400/20 text-cyan-200'
+                      ? 'border-[#49A4CC] bg-[#2B7A9E]/30 text-[#BEE3F5]'
                       : 'border-white/10 bg-black/30 text-slate-400 hover:border-white/25'
                   }`}
                 >
@@ -464,7 +464,7 @@ export function RandomSquadPage() {
                 type="button"
                 aria-expanded={showTags}
                 onClick={() => setShowTags((prev) => !prev)}
-                className="flex min-h-[32px] cursor-pointer items-center gap-1.5 border border-white/15 bg-black/30 px-2.5 font-mono text-[11px] uppercase tracking-wider text-slate-300 hover:border-cyan-400/60 hover:text-white"
+                className="flex min-h-[32px] cursor-pointer items-center gap-1.5 border border-white/15 bg-black/30 px-2.5 font-mono text-[11px] uppercase tracking-wider text-slate-300 hover:border-[#49A4CC]/60 hover:text-white"
               >
                 {showTags ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
                 <span>Tags{selectedTags.length > 0 ? ` (${selectedTags.length})` : ''}</span>
@@ -486,7 +486,7 @@ export function RandomSquadPage() {
                       }
                       className={`min-h-[32px] cursor-pointer border px-2.5 font-mono text-xs transition-colors ${
                         active
-                          ? 'border-cyan-400 bg-cyan-400/20 text-cyan-200'
+                          ? 'border-[#49A4CC] bg-[#2B7A9E]/30 text-[#BEE3F5]'
                           : 'border-white/10 bg-black/30 text-slate-300 hover:border-white/25'
                       }`}
                     >
@@ -505,7 +505,7 @@ export function RandomSquadPage() {
                 type="button"
                 aria-expanded={showFactions}
                 onClick={() => setShowFactions((prev) => !prev)}
-                className="flex min-h-[32px] cursor-pointer items-center gap-1.5 border border-white/15 bg-black/30 px-2.5 font-mono text-[11px] uppercase tracking-wider text-slate-300 hover:border-cyan-400/60 hover:text-white"
+                className="flex min-h-[32px] cursor-pointer items-center gap-1.5 border border-white/15 bg-black/30 px-2.5 font-mono text-[11px] uppercase tracking-wider text-slate-300 hover:border-[#49A4CC]/60 hover:text-white"
               >
                 {showFactions ? (
                   <ChevronUp className="h-3.5 w-3.5" />
@@ -533,7 +533,7 @@ export function RandomSquadPage() {
                       }
                       className={`min-h-[32px] cursor-pointer border px-2.5 font-mono text-xs transition-colors ${
                         active
-                          ? 'border-cyan-400 bg-cyan-400/20 text-cyan-200'
+                          ? 'border-[#49A4CC] bg-[#2B7A9E]/30 text-[#BEE3F5]'
                           : 'border-white/10 bg-black/30 text-slate-300 hover:border-white/25'
                       }`}
                     >
@@ -581,7 +581,7 @@ export function RandomSquadPage() {
           )}
 
           {copyFeedback && (
-            <p role="status" className="font-mono text-xs text-cyan-300">
+            <p role="status" className="font-mono text-xs text-[#7CC4E4]">
               {copyFeedback}
             </p>
           )}
@@ -590,14 +590,14 @@ export function RandomSquadPage() {
 
       {slots.length > 0 && (
         <>
-          <div className="flex flex-wrap gap-3 border border-white/10 bg-[#12161E]/85 px-4 py-2.5 font-mono text-xs">
+          <div className="flex flex-wrap gap-3 border border-white/10 bg-[#1A1C21]/85 px-4 py-2.5 font-mono text-xs">
             {PROFESSIONS.map((prof) => {
               const count = classCounts.get(prof) ?? 0;
               if (count === 0) return null;
               return (
                 <span key={prof} className="inline-flex items-center gap-1.5 text-slate-300">
                   <ProfessionIcon profession={prof} className="h-3.5 w-3.5" />
-                  <span className="text-cyan-300">{count}</span> {prof}
+                  <span className="text-[#7CC4E4]">{count}</span> {prof}
                 </span>
               );
             })}
@@ -621,8 +621,8 @@ export function RandomSquadPage() {
               return (
                 <div
                   key={`${op.id}-${idx}`}
-                  className={`chamfer-sm flex flex-col overflow-hidden border bg-[#12161E]/90 ${
-                    isLocked ? 'border-cyan-400 ring-1 ring-cyan-400/50' : rarityStyle.border
+                  className={`chamfer-sm flex flex-col overflow-hidden border bg-[#1A1C21]/90 ${
+                    isLocked ? 'border-[#49A4CC]' : rarityStyle.border
                   }`}
                 >
                   <div className="relative aspect-square bg-black/40">
@@ -696,7 +696,7 @@ export function RandomSquadPage() {
                         onClick={() => handleToggleLock(idx)}
                         className={`flex min-h-[34px] flex-1 cursor-pointer items-center justify-center border text-xs ${
                           isLocked
-                            ? 'border-cyan-400 bg-cyan-400/20 text-cyan-200'
+                            ? 'border-[#49A4CC] bg-[#2B7A9E]/30 text-[#BEE3F5]'
                             : 'border-white/10 text-slate-300 hover:border-white/30'
                         }`}
                       >
@@ -707,7 +707,7 @@ export function RandomSquadPage() {
                         aria-label={`Re-roll ${op.name}`}
                         disabled={isLocked}
                         onClick={() => handleRerollSlot(idx)}
-                        className="flex min-h-[34px] flex-1 cursor-pointer items-center justify-center border border-white/10 text-slate-300 hover:border-cyan-400/40 hover:text-cyan-200 disabled:cursor-not-allowed disabled:opacity-40"
+                        className="flex min-h-[34px] flex-1 cursor-pointer items-center justify-center border border-white/10 text-slate-300 hover:border-[#49A4CC]/45 hover:text-[#BEE3F5] disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         <RefreshCw className="h-3.5 w-3.5" />
                       </button>

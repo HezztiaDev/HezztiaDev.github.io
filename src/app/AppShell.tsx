@@ -16,7 +16,7 @@ export function AppShell({ children }: AppShellProps) {
       <BackgroundLayer />
 
       {/* Desktop Horizontal Topbar */}
-      <header className="sticky top-0 z-30 hidden border-b border-white/15 bg-[#141518]/95 backdrop-blur-md lg:block">
+      <header className="sticky top-0 z-30 hidden border-b border-white/12 bg-[#151619]/92 backdrop-blur-md lg:block">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-6">
           <div className="flex items-center gap-6">
             <NavLink to="/" className="flex items-center gap-3">
@@ -41,9 +41,9 @@ export function AppShell({ children }: AppShellProps) {
                   key={mode.id}
                   to={mode.route}
                   className={({ isActive }) =>
-                    `flex h-10 items-center gap-2 border-b-2 px-4 font-display text-sm font-bold uppercase tracking-wider transition-colors ${
+                    `flex h-10 items-center gap-2 border-b-2 px-4 font-display text-sm font-bold uppercase tracking-[0.07em] transition-colors ${
                       isActive
-                        ? 'border-[#0098DC] bg-[#262A32] text-white'
+                        ? 'border-[#49A4CC] bg-[#252830] text-[#ECEEF2]'
                         : 'border-transparent text-slate-300 hover:bg-white/5 hover:text-white'
                     }`
                   }
@@ -64,8 +64,8 @@ export function AppShell({ children }: AppShellProps) {
               className={({ isActive }) =>
                 `flex h-9 w-9 items-center justify-center border transition-colors ${
                   isActive
-                    ? 'border-[#0098DC] bg-[#0098DC] text-white'
-                    : 'border-white/15 bg-[#1E2025] text-slate-300 hover:border-white/40 hover:text-white'
+                    ? 'border-[#49A4CC]/60 bg-[#2B7A9E] text-white'
+                    : 'border-white/12 bg-[#1D1F24] text-slate-300 hover:border-white/35 hover:text-white'
                 }`
               }
             >
@@ -78,8 +78,8 @@ export function AppShell({ children }: AppShellProps) {
               className={({ isActive }) =>
                 `flex h-9 w-9 items-center justify-center border transition-colors ${
                   isActive
-                    ? 'border-[#0098DC] bg-[#0098DC] text-white'
-                    : 'border-white/15 bg-[#1E2025] text-slate-300 hover:border-white/40 hover:text-white'
+                    ? 'border-[#49A4CC]/60 bg-[#2B7A9E] text-white'
+                    : 'border-white/12 bg-[#1D1F24] text-slate-300 hover:border-white/35 hover:text-white'
                 }`
               }
             >
@@ -92,8 +92,8 @@ export function AppShell({ children }: AppShellProps) {
               className={({ isActive }) =>
                 `flex h-9 w-9 items-center justify-center border transition-colors ${
                   isActive
-                    ? 'border-[#0098DC] bg-[#0098DC] text-white'
-                    : 'border-white/15 bg-[#1E2025] text-slate-300 hover:border-white/40 hover:text-white'
+                    ? 'border-[#49A4CC]/60 bg-[#2B7A9E] text-white'
+                    : 'border-white/12 bg-[#1D1F24] text-slate-300 hover:border-white/35 hover:text-white'
                 }`
               }
             >
@@ -140,7 +140,7 @@ export function AppShell({ children }: AppShellProps) {
       {/* Mobile Bottom Navigation */}
       <nav
         aria-label="Mobile navigation"
-        className="fixed right-0 bottom-0 left-0 z-30 border-t border-white/15 bg-[#141518]/95 backdrop-blur-md lg:hidden"
+        className="fixed right-0 bottom-0 left-0 z-30 border-t border-white/12 bg-[#151619]/95 backdrop-blur-md lg:hidden"
         style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       >
         <div
@@ -151,8 +151,8 @@ export function AppShell({ children }: AppShellProps) {
             to="/"
             end
             className={({ isActive }) =>
-              `flex min-h-[56px] flex-col items-center justify-center gap-1 font-display text-[10px] font-bold uppercase ${
-                isActive ? 'bg-[#22252B] text-[#0098DC]' : 'text-slate-400'
+              `flex min-h-[56px] flex-col items-center justify-center gap-1 border-t-2 font-display text-[10px] font-bold uppercase ${
+                isActive ? 'border-[#49A4CC] bg-[#23262E] text-[#7CC4E4]' : 'border-transparent text-slate-400'
               }`
             }
           >
@@ -164,8 +164,8 @@ export function AppShell({ children }: AppShellProps) {
               key={mode.id}
               to={mode.route}
               className={({ isActive }) =>
-                `flex min-h-[56px] flex-col items-center justify-center gap-1 font-display text-[10px] font-bold uppercase ${
-                  isActive ? 'bg-[#22252B] text-[#0098DC]' : 'text-slate-400'
+                `flex min-h-[56px] flex-col items-center justify-center gap-1 border-t-2 font-display text-[10px] font-bold uppercase ${
+                  isActive ? 'border-[#49A4CC] bg-[#23262E] text-[#7CC4E4]' : 'border-transparent text-slate-400'
                 }`
               }
             >
@@ -176,8 +176,8 @@ export function AppShell({ children }: AppShellProps) {
           <NavLink
             to="/roster"
             className={({ isActive }) =>
-              `flex min-h-[56px] flex-col items-center justify-center gap-1 font-display text-[10px] font-bold uppercase ${
-                isActive ? 'bg-[#22252B] text-[#0098DC]' : 'text-slate-400'
+              `flex min-h-[56px] flex-col items-center justify-center gap-1 border-t-2 font-display text-[10px] font-bold uppercase ${
+                isActive ? 'border-[#49A4CC] bg-[#23262E] text-[#7CC4E4]' : 'border-transparent text-slate-400'
               }`
             }
           >
@@ -188,8 +188,8 @@ export function AppShell({ children }: AppShellProps) {
             to="/appearance"
             aria-label="Appearance & Backup"
             className={({ isActive }) =>
-              `flex min-h-[56px] flex-col items-center justify-center gap-1 text-[10px] ${
-                isActive ? 'bg-[#22252B] text-[#0098DC]' : 'text-slate-400'
+              `flex min-h-[56px] flex-col items-center justify-center gap-1 border-t-2 text-[10px] ${
+                isActive ? 'border-[#49A4CC] bg-[#23262E] text-[#7CC4E4]' : 'border-transparent text-slate-400'
               }`
             }
           >

@@ -53,7 +53,7 @@ export function AppearanceSettingsPage() {
                 onClick={() => updateAppearance({ backgroundId: bg.id })}
                 className={`chamfer-sm group relative flex cursor-pointer flex-col overflow-hidden border text-left transition-all ${
                   selected
-                    ? 'border-cyan-400 ring-1 ring-cyan-400/50'
+                    ? 'border-[#49A4CC]'
                     : 'border-white/10 hover:border-white/30'
                 }`}
               >
@@ -69,12 +69,12 @@ export function AppearanceSettingsPage() {
                     {bg.category}
                   </span>
                   {selected && (
-                    <span className="absolute top-2 right-2 flex h-6 w-6 items-center justify-center bg-cyan-400 text-slate-950">
+                    <span className="absolute top-2 right-2 flex h-6 w-6 items-center justify-center bg-[#49A4CC] text-slate-950">
                       <Check className="h-4 w-4" />
                     </span>
                   )}
                 </div>
-                <div className="bg-[#12161E] p-3">
+                <div className="bg-[#1A1C21] p-3">
                   <p className="font-mono text-xs font-semibold text-slate-100">{bg.title}</p>
                 </div>
               </button>
@@ -86,7 +86,7 @@ export function AppearanceSettingsPage() {
           <label className="block space-y-2">
             <div className="flex justify-between font-mono text-xs text-slate-300">
               <span>Overlay Dimming</span>
-              <span className="text-cyan-300">
+              <span className="text-[#7CC4E4]">
                 {Math.round(state.appearance.overlayOpacity * 100)}%
               </span>
             </div>
@@ -98,14 +98,14 @@ export function AppearanceSettingsPage() {
               step={0.05}
               value={state.appearance.overlayOpacity}
               onChange={(e) => updateAppearance({ overlayOpacity: Number(e.target.value) })}
-              className="w-full accent-cyan-400"
+              className="w-full accent-[#3B9AD0]"
             />
           </label>
 
           <label className="block space-y-2">
             <div className="flex justify-between font-mono text-xs text-slate-300">
               <span>Backdrop Blur</span>
-              <span className="text-cyan-300">{state.appearance.blurPx}px</span>
+              <span className="text-[#7CC4E4]">{state.appearance.blurPx}px</span>
             </div>
             <input
               aria-label="Backdrop Blur"
@@ -115,7 +115,7 @@ export function AppearanceSettingsPage() {
               step={1}
               value={state.appearance.blurPx}
               onChange={(e) => updateAppearance({ blurPx: Number(e.target.value) })}
-              className="w-full accent-cyan-400"
+              className="w-full accent-[#3B9AD0]"
             />
           </label>
         </div>
@@ -152,7 +152,7 @@ export function AppearanceSettingsPage() {
             value={importText}
             onChange={(e) => setImportText(e.target.value)}
             placeholder='{"version": 1, "appearance": ...}'
-            className="w-full border border-white/15 bg-black/40 p-2.5 font-mono text-xs text-slate-200 focus:border-cyan-400 focus:outline-none"
+            className="w-full border border-white/15 bg-black/40 p-2.5 font-mono text-xs text-slate-200 focus:border-[#49A4CC] focus:outline-none"
           />
           <TacticalButton
             variant="secondary"
@@ -165,7 +165,7 @@ export function AppearanceSettingsPage() {
         </div>
 
         {feedback && (
-          <p role="status" className="mt-3 font-mono text-xs text-cyan-300">
+          <p role="status" className="mt-3 font-mono text-xs text-[#7CC4E4]">
             {feedback}
           </p>
         )}

@@ -13,8 +13,8 @@ const RARITY_CARD_BORDER: Record<number, string> = {
   6: 'border-l-[#FF7A00]',
   5: 'border-l-[#F59E0B]',
   4: 'border-l-[#A855F7]',
-  1: 'border-l-[#22D3EE]',
-  3: 'border-l-[#0098DC]',
+  1: 'border-l-[#49A4CC]',
+  3: 'border-l-[#2B7A9E]',
   2: 'border-l-slate-500',
 };
 
@@ -22,9 +22,9 @@ const RARITY_CHIP_STYLE: Record<number, string> = {
   6: 'border-[#FF7A00]/60 bg-[#FF7A00]/15 text-[#FFB36B]',
   5: 'border-[#F59E0B]/60 bg-[#F59E0B]/15 text-[#FCD34D]',
   4: 'border-[#A855F7]/60 bg-[#A855F7]/15 text-[#D8B4FE]',
-  3: 'border-[#0098DC]/50 bg-[#0098DC]/10 text-[#7DD3FC]',
+  3: 'border-[#2B7A9E]/50 bg-[#2B7A9E]/10 text-[#BEE3F5]',
   2: 'border-slate-500/50 bg-slate-700/25 text-slate-300',
-  1: 'border-[#22D3EE]/60 bg-[#22D3EE]/15 text-[#67E8F9]',
+  1: 'border-[#49A4CC]/60 bg-[#49A4CC]/15 text-[#BEE3F5]',
 };
 
 function getGuaranteedLabel(combo: RecruitmentComboResult): {
@@ -44,7 +44,7 @@ export function ComboResultCard({ combo, ownedSet, hideTimer = false }: ComboRes
 
   return (
     <div
-      className={`border border-white/10 border-l-4 ${borderClass} bg-[#181B22]/95 p-3 sm:p-4`}
+      className={`border border-white/10 border-l-4 ${borderClass} bg-[#1D1F24]/95 p-3 sm:p-4`}
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
@@ -61,7 +61,7 @@ export function ComboResultCard({ combo, ownedSet, hideTimer = false }: ComboRes
         <div className="flex items-center gap-2">
           {!hideTimer && (
             <span className="inline-flex items-center gap-1 border border-white/10 bg-[#22252B] px-2 py-0.5 font-mono text-[10px] font-bold text-slate-300">
-              <Clock className="h-3 w-3 text-[#0098DC]" />
+              <Clock className="h-3 w-3 text-[#2B7A9E]" />
               {combo.timerAdvice}
             </span>
           )}

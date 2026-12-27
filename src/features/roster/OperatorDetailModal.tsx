@@ -50,7 +50,7 @@ export function OperatorDetailModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="chamfer-card w-full max-w-xl overflow-hidden border border-white/15 bg-[#12161E] shadow-2xl"
+        className="chamfer-card w-full max-w-xl overflow-hidden border border-white/15 bg-[#1A1C21] shadow-2xl"
       >
         <div className={`h-1.5 w-full ${RARITY_ACCENT_BAR[operator.rarity]}`} />
 
@@ -72,7 +72,7 @@ export function OperatorDetailModal({
             type="button"
             aria-label="Close operator details"
             onClick={onClose}
-            className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center border border-white/15 bg-black/30 text-slate-400 transition-colors hover:border-cyan-400/60 hover:text-white"
+            className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center border border-white/15 bg-black/30 text-slate-400 transition-colors hover:border-[#49A4CC]/60 hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>
@@ -143,7 +143,7 @@ export function OperatorDetailModal({
           <div className="grid grid-cols-4 gap-2">
             {[
               { label: 'MAX HP', value: operator.stats.maxHp, color: 'text-slate-100' },
-              { label: 'ATK', value: operator.stats.atk, color: 'text-cyan-300' },
+              { label: 'ATK', value: operator.stats.atk, color: 'text-[#7CC4E4]' },
               { label: 'DEF', value: operator.stats.def, color: 'text-slate-100' },
               { label: 'RES', value: operator.stats.res, color: 'text-slate-100' },
               { label: 'DP COST', value: operator.stats.cost, color: 'text-amber-300' },
@@ -177,7 +177,7 @@ export function OperatorDetailModal({
             onClick={() => onToggleOwned(operator.id)}
             className={`flex min-h-[40px] cursor-pointer items-center justify-center gap-2 border px-3 py-2 font-mono text-xs font-bold uppercase tracking-wider transition-all ${
               isOwned
-                ? 'border-[#0098DC] bg-[#0098DC]/20 text-cyan-200 hover:bg-[#0098DC]/30'
+                ? 'border-[#2B7A9E] bg-[#2B7A9E]/20 text-[#BEE3F5] hover:bg-[#2B7A9E]/30'
                 : 'border-white/15 bg-[#1A1E27] text-slate-300 hover:border-white/35 hover:text-white'
             }`}
           >

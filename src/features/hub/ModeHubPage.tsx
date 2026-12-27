@@ -25,7 +25,7 @@ export function ModeHubPage() {
         }
       >
         <div className="grid gap-3 sm:grid-cols-2">
-          <div className="border border-white/10 border-l-4 border-l-[#0098DC] bg-[#22252B] p-4 text-white">
+          <div className="border border-white/10 border-l-[3px] border-l-[#3B9AD0] bg-[#23262E] p-4 text-[#ECEEF2]">
             <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-400">
               Owned Operators
             </p>
@@ -33,7 +33,7 @@ export function ModeHubPage() {
               {ownedOperators.length}
             </p>
           </div>
-          <div className="border border-white/10 border-l-4 border-l-[#C2410C] bg-[#22252B] p-4 text-white">
+          <div className="border border-white/10 border-l-[3px] border-l-[#CF9634] bg-[#23262E] p-4 text-[#ECEEF2]">
             <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-400">
               E2 Promoted (4★+)
             </p>

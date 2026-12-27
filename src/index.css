@@ -1,19 +1,28 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Barlow Condensed", "Inter", ui-sans-serif, sans-serif;
+  --font-sans: "Titillium Web", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Titillium Web", ui-sans-serif, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   :root {
     color-scheme: dark;
+    --ak-bg: #151619;
+    --ak-surface: #1d1f24;
+    --ak-surface-elevated: #252830;
+    --ak-border: rgba(255, 255, 255, 0.13);
+    --ak-blue: #2f88b0;
+    --ak-blue-bright: #49a4cc;
+    --ak-amber: #cf9634;
+    --ak-crimson: #b5473e;
+    --ak-sage: #3c8c67;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #141518;
+    background-color: var(--ak-bg);
     min-height: 100dvh;
     overflow-x: hidden;
   }
@@ -21,6 +30,52 @@
 
 .font-display {
   font-family: var(--font-display);
+}
+
+/* Subtle Arknights PRTS tactical surface details */
+.ak-header-grid {
+  background-image: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.ak-tactical-btn {
+  position: relative;
+  transition:
+    transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.ak-tactical-btn::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 5px;
+  height: 5px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  opacity: 0.45;
+  pointer-events: none;
+  transition: opacity 140ms ease;
+}
+
+.ak-tactical-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.ak-tactical-btn:hover:not(:disabled)::after {
+  opacity: 0.9;
+}
+
+.ak-tactical-btn:active:not(:disabled) {
+  transform: translateY(0);
 }
 
 @keyframes diceTumbleIn {

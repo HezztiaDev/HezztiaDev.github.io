@@ -173,7 +173,7 @@ export function RosterPage() {
                 placeholder="Search by operator name or branch..."
                 value={filters.search}
                 onChange={(e) => setFilters((prev) => ({ ...prev, search: e.target.value }))}
-                className="min-h-[44px] w-full border border-white/15 bg-black/40 pr-3 pl-9 text-sm text-slate-100 focus:border-cyan-400 focus:outline-none"
+                className="min-h-[44px] w-full border border-white/15 bg-black/40 pr-3 pl-9 text-sm text-slate-100 focus:border-[#49A4CC] focus:outline-none"
               />
             </div>
 
@@ -183,7 +183,7 @@ export function RosterPage() {
               onChange={(e) =>
                 setFilters((prev) => ({ ...prev, e2Status: e.target.value as E2Filter }))
               }
-              className="min-h-[44px] border border-white/15 bg-black/40 px-3 text-sm text-slate-100 focus:border-cyan-400 focus:outline-none"
+              className="min-h-[44px] border border-white/15 bg-black/40 px-3 text-sm text-slate-100 focus:border-[#49A4CC] focus:outline-none"
             >
               <option value="all">All Promotion Levels</option>
               <option value="e2">E2 Only (4★+)</option>
@@ -196,7 +196,7 @@ export function RosterPage() {
               onChange={(e) =>
                 setFilters((prev) => ({ ...prev, ownership: e.target.value as OwnershipFilter }))
               }
-              className="min-h-[44px] border border-white/15 bg-black/40 px-3 text-sm text-slate-100 focus:border-cyan-400 focus:outline-none"
+              className="min-h-[44px] border border-white/15 bg-black/40 px-3 text-sm text-slate-100 focus:border-[#49A4CC] focus:outline-none"
             >
               <option value="all">All Operators</option>
               <option value="owned">Owned Only</option>
@@ -223,7 +223,7 @@ export function RosterPage() {
                   onClick={() => toggleProfession(prof)}
                   className={`flex min-h-[38px] min-w-[38px] cursor-pointer items-center justify-center border p-1.5 transition-colors ${
                     active
-                      ? 'border-cyan-400 bg-cyan-400/20 text-cyan-200'
+                      ? 'border-[#49A4CC] bg-[#2B7A9E]/30 text-[#BEE3F5]'
                       : 'border-white/10 bg-black/30 text-slate-300 hover:border-white/25'
                   }`}
                 >
@@ -241,7 +241,7 @@ export function RosterPage() {
                   type="button"
                   aria-expanded={showBranches}
                   onClick={() => setShowBranches((prev) => !prev)}
-                  className="flex min-h-[32px] cursor-pointer items-center gap-1.5 border border-white/15 bg-black/30 px-2.5 font-mono text-[11px] uppercase tracking-wider text-slate-300 hover:border-cyan-400/60 hover:text-white"
+                  className="flex min-h-[32px] cursor-pointer items-center gap-1.5 border border-white/15 bg-black/30 px-2.5 font-mono text-[11px] uppercase tracking-wider text-slate-300 hover:border-[#49A4CC]/60 hover:text-white"
                 >
                   {showBranches ? (
                     <ChevronUp className="h-3.5 w-3.5" />
@@ -271,7 +271,7 @@ export function RosterPage() {
                             onClick={() => toggleBranch(branch)}
                             className={`flex min-h-[34px] cursor-pointer items-center gap-1.5 border px-2.5 font-mono text-xs transition-colors ${
                               active
-                                ? 'border-cyan-400 bg-cyan-400/20 text-cyan-200'
+                                ? 'border-[#49A4CC] bg-[#2B7A9E]/30 text-[#BEE3F5]'
                                 : 'border-white/10 bg-black/30 text-slate-300 hover:border-white/25'
                             }`}
                           >
@@ -327,7 +327,7 @@ export function RosterPage() {
                   onClick={() => toggleBanner(pool)}
                   className={`min-h-[34px] cursor-pointer border px-2.5 font-mono text-[11px] uppercase ${
                     active
-                      ? 'border-cyan-400 bg-cyan-400/20 text-cyan-200'
+                      ? 'border-[#49A4CC] bg-[#2B7A9E]/30 text-[#BEE3F5]'
                       : 'border-white/10 bg-black/30 text-slate-400 hover:border-white/25'
                   }`}
                 >
@@ -344,7 +344,7 @@ export function RosterPage() {
                 type="button"
                 aria-expanded={showTags}
                 onClick={() => setShowTags((prev) => !prev)}
-                className="flex min-h-[32px] cursor-pointer items-center gap-1.5 border border-white/15 bg-black/30 px-2.5 font-mono text-[11px] uppercase tracking-wider text-slate-300 hover:border-cyan-400/60 hover:text-white"
+                className="flex min-h-[32px] cursor-pointer items-center gap-1.5 border border-white/15 bg-black/30 px-2.5 font-mono text-[11px] uppercase tracking-wider text-slate-300 hover:border-[#49A4CC]/60 hover:text-white"
               >
                 {showTags ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
                 <span>Tags{filters.tags.length > 0 ? ` (${filters.tags.length})` : ''}</span>
@@ -362,7 +362,7 @@ export function RosterPage() {
                       onClick={() => toggleTag(t)}
                       className={`min-h-[32px] cursor-pointer border px-2.5 font-mono text-xs transition-colors ${
                         active
-                          ? 'border-cyan-400 bg-cyan-400/20 text-cyan-200'
+                          ? 'border-[#49A4CC] bg-[#2B7A9E]/30 text-[#BEE3F5]'
                           : 'border-white/10 bg-black/30 text-slate-300 hover:border-white/25'
                       }`}
                     >
@@ -381,7 +381,7 @@ export function RosterPage() {
                 type="button"
                 aria-expanded={showFactions}
                 onClick={() => setShowFactions((prev) => !prev)}
-                className="flex min-h-[32px] cursor-pointer items-center gap-1.5 border border-white/15 bg-black/30 px-2.5 font-mono text-[11px] uppercase tracking-wider text-slate-300 hover:border-cyan-400/60 hover:text-white"
+                className="flex min-h-[32px] cursor-pointer items-center gap-1.5 border border-white/15 bg-black/30 px-2.5 font-mono text-[11px] uppercase tracking-wider text-slate-300 hover:border-[#49A4CC]/60 hover:text-white"
               >
                 {showFactions ? (
                   <ChevronUp className="h-3.5 w-3.5" />
@@ -405,7 +405,7 @@ export function RosterPage() {
                       onClick={() => toggleFaction(f)}
                       className={`min-h-[32px] cursor-pointer border px-2.5 font-mono text-xs transition-colors ${
                         active
-                          ? 'border-cyan-400 bg-cyan-400/20 text-cyan-200'
+                          ? 'border-[#49A4CC] bg-[#2B7A9E]/30 text-[#BEE3F5]'
                           : 'border-white/10 bg-black/30 text-slate-300 hover:border-white/25'
                       }`}
                     >
@@ -435,7 +435,7 @@ export function RosterPage() {
                       value: true,
                     })
                   }
-                  className="min-h-[36px] cursor-pointer border-r border-white/15 px-3 font-mono text-xs font-bold uppercase text-cyan-300 transition-colors hover:bg-cyan-400/15 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="min-h-[36px] cursor-pointer border-r border-white/15 px-3 font-mono text-xs font-bold uppercase text-[#7CC4E4] transition-colors hover:bg-[#2B7A9E]/25 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   OWNED
                 </button>
@@ -532,7 +532,7 @@ export function RosterPage() {
       )}
 
       {filteredOperators.length === 0 && (
-        <div className="border border-white/10 bg-[#12161E]/80 p-8 text-center font-mono text-sm text-slate-400">
+        <div className="border border-white/10 bg-[#1A1C21]/80 p-8 text-center font-mono text-sm text-slate-400">
           No operators match the current filter criteria.
         </div>
       )}
@@ -555,7 +555,7 @@ export function RosterPage() {
           aria-labelledby="bulk-confirm-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
         >
-          <div className="chamfer-card w-full max-w-md border border-amber-400/40 bg-[#12161E] p-5 shadow-2xl">
+          <div className="chamfer-card w-full max-w-md border border-amber-400/40 bg-[#1A1C21] p-5 shadow-2xl">
             <h3 id="bulk-confirm-title" className="font-mono text-sm font-bold uppercase text-amber-300">
               Confirm Bulk Roster Update
             </h3>

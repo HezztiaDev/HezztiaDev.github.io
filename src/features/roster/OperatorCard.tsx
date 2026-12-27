@@ -67,7 +67,7 @@ export const OperatorCard = memo(function OperatorCard({
         {isDisabled && (
           <span
             title="Excluded from RNG"
-            className="absolute bottom-1.5 left-1.5 flex h-6 w-6 items-center justify-center bg-[#C2410C] text-white shadow"
+            className="absolute bottom-1.5 left-1.5 flex h-6 w-6 items-center justify-center bg-[#CF9634] text-white shadow"
           >
             <Ban className="h-3.5 w-3.5" />
           </span>
@@ -104,7 +104,7 @@ export const OperatorCard = memo(function OperatorCard({
             onClick={() => onToggleOwned(operator.id)}
             className={`inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 border px-1.5 font-mono text-[10px] font-bold transition-colors ${
               isOwned
-                ? 'border-[#38BDF8] bg-[#0098DC] text-white'
+                ? 'border-[#6EC1E4] bg-[#2B7A9E] text-white'
                 : 'border-white/15 bg-black/30 text-slate-300 hover:border-white/35'
             }`}
           >

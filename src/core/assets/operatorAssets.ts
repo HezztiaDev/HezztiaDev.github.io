@@ -114,7 +114,7 @@ export const RARITY_COLORS: Record<Rarity, { border: string; text: string; bg: s
   6: { border: 'border-orange-400/70', text: 'text-orange-300', bg: 'bg-orange-500/15' },
   5: { border: 'border-amber-400/70', text: 'text-amber-300', bg: 'bg-amber-500/15' },
   4: { border: 'border-purple-400/70', text: 'text-purple-300', bg: 'bg-purple-500/15' },
-  3: { border: 'border-cyan-400/70', text: 'text-cyan-300', bg: 'bg-cyan-500/15' },
+  3: { border: 'border-[#49A4CC]/70', text: 'text-[#7CC4E4]', bg: 'bg-[#2B7A9E]/25' },
   2: { border: 'border-emerald-400/60', text: 'text-emerald-300', bg: 'bg-emerald-500/10' },
   1: { border: 'border-slate-400/50', text: 'text-slate-300', bg: 'bg-slate-500/10' },
 };

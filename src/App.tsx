@@ -19,7 +19,7 @@ export function AppRoutes() {
     <AppShell>
       <Suspense
         fallback={
-          <div className="border border-white/10 bg-[#12161E]/80 p-6 font-mono text-xs text-cyan-300">
+          <div className="border border-white/10 bg-[#1A1C21]/80 p-6 font-mono text-xs text-[#7CC4E4]">
             LOADING PRTS MODULE...
           </div>
         }

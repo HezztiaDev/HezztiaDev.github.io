@@ -145,7 +145,7 @@ export function RecruitmentSelectorPage() {
                           onClick={() => toggleTag(tag)}
                           className={`min-h-[38px] cursor-pointer border px-3 py-1.5 font-display text-xs font-bold uppercase tracking-wider transition-colors disabled:cursor-not-allowed disabled:opacity-35 ${
                             isSelected
-                              ? 'border-[#38BDF8] bg-[#0098DC] text-white shadow-sm'
+                              ? 'border-[#6EC1E4] bg-[#2B7A9E] text-white shadow-sm'
                               : 'border-white/15 bg-[#22252B] text-slate-200 hover:border-white/35 hover:bg-[#2C3038]'
                           }`}
                         >
@@ -213,14 +213,14 @@ export function RecruitmentSelectorPage() {
                   onChange={(e) => setFourStarSearch(e.target.value)}
                   placeholder="Filter tag or operator..."
                   aria-label="Filter 4-star combinations"
-                  className="w-full border border-white/15 bg-[#14161B] py-2 pr-3 pl-8 text-xs text-white placeholder:text-slate-500 focus:border-[#0098DC] focus:outline-none"
+                  className="w-full border border-white/15 bg-[#151619] py-2 pr-3 pl-8 text-xs text-white placeholder:text-slate-500 focus:border-[#2B7A9E] focus:outline-none"
                 />
               </div>
             }
           >
             <div className="space-y-6">
               <div>
-                <h3 className="mb-3 font-display text-sm font-extrabold uppercase tracking-wider text-cyan-300">
+                <h3 className="mb-3 font-display text-sm font-extrabold uppercase tracking-wider text-[#7CC4E4]">
                   Single Tags (Guaranteed 4★+ at 9:00) — {singleFourStarCombos.length}
                 </h3>
                 {singleFourStarCombos.length === 0 ? (
@@ -270,9 +270,9 @@ export function RecruitmentSelectorPage() {
             title="1★ Robot Recruitment Guide"
             accent="cyan"
           >
-            <div className="mb-5 border border-[#22D3EE]/30 bg-[#22D3EE]/10 p-3 text-xs text-cyan-100">
+            <div className="mb-5 border border-[#49A4CC]/30 bg-[#49A4CC]/10 p-3 text-xs text-[#D9EDF7]">
               <div className="flex items-start gap-2">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#22D3EE]" />
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#49A4CC]" />
                 <p>
                   <strong className="uppercase">Important Timer Rule:</strong> Always set the
                   recruitment timer to <strong>3:50</strong> (3 hours 50 minutes) when aiming for
@@ -288,7 +288,7 @@ export function RecruitmentSelectorPage() {
                 return (
                   <div
                     key={operator.id}
-                    className="flex flex-col gap-3 border border-white/15 border-l-4 border-l-[#22D3EE] bg-[#181B22]/95 p-4"
+                    className="flex flex-col gap-3 border border-white/15 border-l-4 border-l-[#49A4CC] bg-[#1D1F24]/95 p-4"
                   >
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
@@ -299,7 +299,7 @@ export function RecruitmentSelectorPage() {
                           <h3 className="font-display text-base font-extrabold text-white">
                             {operator.name}
                           </h3>
-                          <p className="font-mono text-[11px] text-cyan-300">
+                          <p className="font-mono text-[11px] text-[#7CC4E4]">
                             1★ {operator.profession} · {operator.branch}
                           </p>
                         </div>
@@ -322,14 +322,14 @@ export function RecruitmentSelectorPage() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-cyan-300">
+                      <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#7CC4E4]">
                         Guaranteed 1★ Combos
                       </p>
                       <div className="flex flex-wrap gap-1.5">
                         {guaranteedCombos.slice(0, 6).map((c) => (
                           <span
                             key={c.tags.join('+')}
-                            className="border border-[#22D3EE]/35 bg-[#22D3EE]/10 px-2 py-1 font-mono text-[10px] text-cyan-100"
+                            className="border border-[#49A4CC]/35 bg-[#49A4CC]/10 px-2 py-1 font-mono text-[10px] text-[#D9EDF7]"
                           >
                             {c.tags.join(' + ')} ({c.matchingOperators.length})
                           </span>

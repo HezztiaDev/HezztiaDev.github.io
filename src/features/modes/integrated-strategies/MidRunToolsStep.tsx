@@ -77,7 +77,7 @@ export function MidRunToolsStep({
   return (
     <>
       {activeSquad && (
-        <div className="flex flex-wrap items-center justify-between gap-2 border border-white/10 bg-[#12161E]/85 px-4 py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border border-white/10 bg-[#1A1C21]/85 px-4 py-2.5">
           <div className="flex items-center gap-2.5">
             <img
               src={`${import.meta.env.BASE_URL}${activeSquad.iconPath}`}
@@ -114,7 +114,7 @@ export function MidRunToolsStep({
                     onClick={() => onChangeProfession(p)}
                     className={`chamfer-sm flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center border px-2.5 py-1.5 transition-all ${
                       selected
-                        ? 'border-cyan-400 bg-cyan-500/20 ring-1 ring-cyan-400/50'
+                        ? 'border-[#49A4CC] bg-[#2B7A9E]/30 '
                         : 'border-white/15 bg-black/40 hover:border-white/35 hover:bg-white/5'
                     }`}
                   >
@@ -162,7 +162,7 @@ export function MidRunToolsStep({
                   type="checkbox"
                   checked={allowNonE2}
                   onChange={(e) => onToggleAllowNonE2(e.target.checked)}
-                  className="h-4 w-4 accent-[#0098DC]"
+                  className="h-4 w-4 accent-[#3B9AD0]"
                 />
                 Allow Non-E2
               </label>
@@ -171,7 +171,7 @@ export function MidRunToolsStep({
                   type="checkbox"
                   checked={allowNotObtained}
                   onChange={(e) => onToggleAllowNotObtained(e.target.checked)}
-                  className="h-4 w-4 accent-[#0098DC]"
+                  className="h-4 w-4 accent-[#3B9AD0]"
                 />
                 Allow Not Obtained
               </label>
@@ -186,7 +186,7 @@ export function MidRunToolsStep({
             >
               <div
                 style={{ width: `${midRunRarityPercentages.low}%` }}
-                className="h-full bg-cyan-400 transition-all duration-300"
+                className="h-full bg-[#49A4CC] transition-all duration-300"
                 title={`≤3★: ${midRunRarityPercentages.low}%`}
               />
               <div
@@ -207,7 +207,7 @@ export function MidRunToolsStep({
             </div>
             <div className="flex flex-wrap gap-3 font-mono text-[10px] text-slate-300">
               <span className="inline-flex items-center gap-1">
-                <span className="inline-block h-2 w-2 bg-cyan-400" />
+                <span className="inline-block h-2 w-2 bg-[#49A4CC]" />
                 ≤3★: {midRunRarityPercentages.low}%
               </span>
               <span className="inline-flex items-center gap-1">
@@ -231,7 +231,7 @@ export function MidRunToolsStep({
         )}
 
         {midRunPick && (
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border border-cyan-400/40 bg-black/40 p-3">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border border-[#49A4CC]/45 bg-black/40 p-3">
             <div className="flex items-center gap-3">
               <div className="h-14 w-14 shrink-0 overflow-hidden">
                 <OperatorPortrait
@@ -249,7 +249,7 @@ export function MidRunToolsStep({
                 <p className="font-mono text-sm font-bold text-slate-100">
                   {midRunPick.operator.name}
                 </p>
-                <p className="font-mono text-xs text-cyan-300">
+                <p className="font-mono text-xs text-[#7CC4E4]">
                   {midRunPick.operator.rarity}★ {midRunPick.operator.profession}
                   {midRunPick.action === 'recruit' ? ` · Cost: ${midRunPick.hopeCost} Hope` : ' · Promotion'}
                 </p>
@@ -262,7 +262,7 @@ export function MidRunToolsStep({
                   type="button"
                   onClick={() => onRecruitOperator(midRunPick.operator.id)}
                   disabled={recruitedIdSet.has(midRunPick.operator.id)}
-                  className="inline-flex min-h-[36px] cursor-pointer items-center gap-1 border border-cyan-400/60 bg-cyan-500/15 px-2.5 py-1 font-mono text-[11px] font-bold text-cyan-200 hover:bg-cyan-500/25 disabled:cursor-default disabled:opacity-50"
+                  className="inline-flex min-h-[36px] cursor-pointer items-center gap-1 border border-[#49A4CC]/60 bg-[#2B7A9E]/25 px-2.5 py-1 font-mono text-[11px] font-bold text-[#BEE3F5] hover:bg-[#2B7A9E]/35 disabled:cursor-default disabled:opacity-50"
                 >
                   <Check className="h-3.5 w-3.5" />
                   {recruitedIdSet.has(midRunPick.operator.id) ? 'Confirmed' : 'Confirm Choice'}
@@ -338,7 +338,7 @@ export function MidRunToolsStep({
                   style={{ borderColor: activeTheme.accentColor }}
                 />
                 <div
-                  className="animate-dice-tumble flex h-16 w-16 items-center justify-center border-2 bg-[#12161E] shadow-lg"
+                  className="animate-dice-tumble flex h-16 w-16 items-center justify-center border-2 bg-[#1A1C21] shadow-lg"
                   style={{
                     borderColor: activeTheme.accentColor,
                     boxShadow: `0 0 18px ${activeTheme.accentColor}44`,

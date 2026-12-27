@@ -140,7 +140,7 @@ export function OpeningVouchersStep({
                       onClick={() => onSelectVoucherProfession(idx, p)}
                       className={`chamfer-sm flex min-h-[38px] min-w-[38px] cursor-pointer items-center justify-center border px-2 py-1 transition-all ${
                         selected
-                          ? 'border-cyan-400 bg-cyan-500/20 ring-1 ring-cyan-400/50'
+                          ? 'border-[#49A4CC] bg-[#2B7A9E]/30 '
                           : 'border-white/15 bg-black/40 hover:border-white/35 hover:bg-white/5'
                       }`}
                     >
@@ -217,7 +217,7 @@ export function OpeningVouchersStep({
                   <div
                     key={`${op.id}-${idx}`}
                     className={`chamfer-sm flex items-center gap-3 border bg-black/40 p-2.5 ${
-                      isLocked ? 'border-cyan-400 ring-1 ring-cyan-400/40' : rarityStyle.border
+                      isLocked ? 'border-[#49A4CC]' : rarityStyle.border
                     }`}
                   >
                     <div className="h-16 w-16 shrink-0 overflow-hidden bg-black/50">
@@ -236,11 +236,11 @@ export function OpeningVouchersStep({
                         <button
                           type="button"
                           onClick={() => onToggleLock(idx)}
-                          className="inline-flex cursor-pointer items-center gap-1 border border-white/15 px-2 py-1 font-mono text-[10px] text-slate-300 hover:border-cyan-400"
+                          className="inline-flex cursor-pointer items-center gap-1 border border-white/15 px-2 py-1 font-mono text-[10px] text-slate-300 hover:border-[#49A4CC]"
                         >
                           {isLocked ? (
                             <>
-                              <Lock className="h-3 w-3 text-cyan-300" /> Locked
+                              <Lock className="h-3 w-3 text-[#7CC4E4]" /> Locked
                             </>
                           ) : (
                             <>
