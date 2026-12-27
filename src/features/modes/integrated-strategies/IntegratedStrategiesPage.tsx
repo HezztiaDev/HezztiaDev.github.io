@@ -808,30 +808,48 @@ export function IntegratedStrategiesPage() {
             </label>
           </div>
 
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid gap-3 md:grid-cols-3">
             {vouchers.map((prof, idx) => (
-              <select
-                key={idx}
-                aria-label={`Voucher ${idx + 1} class`}
-                value={prof}
-                onChange={(e) => {
-                  const next = [...vouchers] as [Profession, Profession, Profession];
-                  next[idx] = e.target.value as Profession;
-                  setVouchers(next);
-                  setLockedIndices((prev) => {
-                    const updated = new Set(prev);
-                    updated.delete(idx);
-                    return updated;
-                  });
-                }}
-                className="min-h-[40px] border border-white/15 bg-black/40 px-2 text-xs text-slate-100"
-              >
-                {PROFESSIONS.map((p) => (
-                  <option key={p} value={p}>
-                    {p}
-                  </option>
-                ))}
-              </select>
+              <div key={idx} className="space-y-1.5 border border-white/10 bg-black/25 p-2.5">
+                <span className="block font-mono text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  Voucher {idx + 1}
+                </span>
+                <div
+                  className="flex flex-wrap gap-1.5"
+                  role="group"
+                  aria-label={`Voucher ${idx + 1} class`}
+                >
+                  {PROFESSIONS.map((p) => {
+                    const selected = prof === p;
+                    return (
+                      <button
+                        key={p}
+                        type="button"
+                        aria-label={p}
+                        aria-pressed={selected}
+                        title={p}
+                        onClick={() => {
+                          const next = [...vouchers] as [Profession, Profession, Profession];
+                          next[idx] = p;
+                          setVouchers(next);
+                          setLockedIndices((prev) => {
+                            const updated = new Set(prev);
+                            updated.delete(idx);
+                            return updated;
+                          });
+                        }}
+                        className={`chamfer-sm flex min-h-[38px] min-w-[38px] cursor-pointer items-center justify-center border px-2 py-1 transition-all ${
+                          selected
+                            ? 'border-cyan-400 bg-cyan-500/20 ring-1 ring-cyan-400/50'
+                            : 'border-white/15 bg-black/40 hover:border-white/35 hover:bg-white/5'
+                        }`}
+                      >
+                        <ProfessionIcon profession={p} className="h-5 w-5" />
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             ))}
           </div>
 

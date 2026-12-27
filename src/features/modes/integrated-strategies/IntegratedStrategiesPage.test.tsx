@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { CompanionProvider } from '../../../app/CompanionContext';
 import { IntegratedStrategiesPage } from './IntegratedStrategiesPage';
@@ -41,7 +41,11 @@ describe('IntegratedStrategiesPage', () => {
     const presetSelect = screen.getByLabelText('Voucher Preset') as HTMLSelectElement;
     expect(presetSelect.options).toHaveLength(6);
     await user.selectOptions(presetSelect, 'indestructible');
-    expect((screen.getByLabelText('Voucher 1 class') as HTMLSelectElement).value).toBe('Defender');
+    const voucher1Group = screen.getByRole('group', { name: 'Voucher 1 class' });
+    expect(within(voucher1Group).getByRole('button', { name: 'Defender' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
 
     await user.click(screen.getByRole('button', { name: /^Roll$/i }));
 
