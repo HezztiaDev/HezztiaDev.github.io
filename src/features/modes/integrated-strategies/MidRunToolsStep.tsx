@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowUpCircle, Check, Dices, RotateCcw, Search, X } from 'lucide-react';
 import { PROFESSIONS } from '../../../core/operators/catalog';
 import { RARITY_COLORS } from '../../../core/assets/operatorAssets';
-import type { Operator, Profession } from '../../../core/operators/types';
+import type { Operator, Profession, Rarity } from '../../../core/operators/types';
 import type { MidRunPickResult } from '../../../core/is/openingPicker';
 import type { ISSquad, ISTheme } from '../../../core/is/types';
 import { ChamferCard } from '../../../components/ChamferCard';
@@ -20,6 +20,7 @@ interface MidRunToolsStepProps {
   activeSquad: ISSquad | null;
   operatorsById: ReadonlyMap<string, Operator>;
   midRunProfession: Profession;
+  midRunRarity: Rarity | null;
   midRunHope: number;
   allowNonE2: boolean;
   allowNotObtained: boolean;
@@ -31,6 +32,7 @@ interface MidRunToolsStepProps {
   recruitedIdSet: ReadonlySet<string>;
   onBackToOpening: () => void;
   onChangeProfession: (prof: Profession) => void;
+  onChangeRarity: (rarity: Rarity | null) => void;
   onChangeHope: (hope: number) => void;
   onToggleAllowNonE2: (allow: boolean) => void;
   onToggleAllowNotObtained: (allow: boolean) => void;
@@ -50,6 +52,7 @@ export function MidRunToolsStep({
   activeSquad,
   operatorsById,
   midRunProfession,
+  midRunRarity,
   midRunHope,
   allowNonE2,
   allowNotObtained,
@@ -61,6 +64,7 @@ export function MidRunToolsStep({
   recruitedIdSet,
   onBackToOpening,
   onChangeProfession,
+  onChangeRarity,
   onChangeHope,
   onToggleAllowNonE2,
   onToggleAllowNotObtained,
@@ -99,56 +103,86 @@ export function MidRunToolsStep({
       {/* Voucher Picker */}
       <ChamferCard title="Voucher Picker">
         <div className="space-y-4">
-          <div className="space-y-1.5">
-            <span className="block font-mono text-xs text-slate-400">Voucher Class</span>
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Mid-run voucher class">
-              {PROFESSIONS.map((p) => {
-                const selected = midRunProfession === p;
-                return (
-                  <button
-                    key={p}
-                    type="button"
-                    aria-label={p}
-                    aria-pressed={selected}
-                    title={p}
-                    onClick={() => onChangeProfession(p)}
-                    className={`chamfer-sm flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center border px-2.5 py-1.5 transition-all ${
-                      selected
-                        ? 'border-[#49A4CC] bg-[#2B7A9E]/30 '
-                        : 'border-white/15 bg-black/40 hover:border-white/35 hover:bg-white/5'
-                    }`}
-                  >
-                    <ProfessionIcon profession={p} className="h-6 w-6" />
-                  </button>
-                );
-              })}
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div className="space-y-1.5">
+              <span className="block font-mono text-xs text-slate-400">Voucher Class</span>
+              <div className="flex flex-wrap gap-2" role="group" aria-label="Mid-run voucher class">
+                {PROFESSIONS.map((p) => {
+                  const selected = midRunProfession === p;
+                  return (
+                    <button
+                      key={p}
+                      type="button"
+                      aria-label={p}
+                      aria-pressed={selected}
+                      title={p}
+                      onClick={() => onChangeProfession(p)}
+                      className={`chamfer-sm flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center border px-2.5 py-1.5 transition-all ${
+                        selected
+                          ? 'border-[#49A4CC] bg-[#2B7A9E]/30 '
+                          : 'border-white/15 bg-black/40 hover:border-white/35 hover:bg-white/5'
+                      }`}
+                    >
+                      <ProfessionIcon profession={p} className="h-6 w-6" />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <span className="block font-mono text-xs text-slate-400">Rarity Lock (Optional)</span>
+              <div className="flex flex-wrap gap-1.5" role="group" aria-label="Mid-run voucher rarity">
+                {([1, 2, 3, 4, 5, 6] as Rarity[]).map((r) => {
+                  const selected = midRunRarity === r;
+                  const rarityStyle = RARITY_COLORS[r];
+                  return (
+                    <button
+                      key={r}
+                      type="button"
+                      aria-label={`${r}★`}
+                      aria-pressed={selected}
+                      onClick={() => onChangeRarity(selected ? null : r)}
+                      className={`min-h-[44px] min-w-[44px] cursor-pointer border px-2.5 py-1.5 font-mono text-xs font-bold transition-all ${
+                        selected
+                          ? `${rarityStyle.border} ${rarityStyle.bg} ${rarityStyle.text}`
+                          : 'border-white/15 bg-black/40 text-slate-300 hover:border-white/35 hover:bg-white/5'
+                      }`}
+                    >
+                      {r}★
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
-          <div className="space-y-1.5">
-            <span className="block font-mono text-xs text-slate-400">Available Hope</span>
-            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Available Hope">
-              {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((h) => {
-                const selected = midRunHope === h;
-                const label = h === 12 ? '12+' : String(h);
-                return (
-                  <button
-                    key={h}
-                    type="button"
-                    aria-pressed={selected}
-                    onClick={() => onChangeHope(h)}
-                    className={`min-h-[40px] min-w-[40px] cursor-pointer border px-2.5 py-1 font-mono text-xs font-bold transition-all ${
-                      selected
-                        ? 'border-amber-400 bg-amber-500/20 text-amber-200 ring-1 ring-amber-400/50'
-                        : 'border-white/15 bg-black/40 text-slate-300 hover:border-white/35 hover:bg-white/5'
-                    }`}
-                  >
-                    {label}
-                  </button>
-                );
-              })}
+          {midRunRarity === null && (
+            <div className="space-y-1.5">
+              <span className="block font-mono text-xs text-slate-400">Available Hope</span>
+              <div className="flex flex-wrap gap-1.5" role="group" aria-label="Available Hope">
+                {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((h) => {
+                  const selected = midRunHope === h;
+                  const label = h === 12 ? '12+' : String(h);
+                  return (
+                    <button
+                      key={h}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => onChangeHope(h)}
+                      className={`min-h-[40px] min-w-[40px] cursor-pointer border px-2.5 py-1 font-mono text-xs font-bold transition-all ${
+                        selected
+                          ? 'border-amber-400 bg-amber-500/20 text-amber-200 ring-1 ring-amber-400/50'
+                          : 'border-white/15 bg-black/40 text-slate-300 hover:border-white/35 hover:bg-white/5'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          )}
 
           <div className="flex flex-wrap items-center gap-4">
             <TacticalButton variant="secondary" onClick={onMidRunPick}>
@@ -179,51 +213,53 @@ export function MidRunToolsStep({
           </div>
 
           {/* Fixed-size Rarity Probability Bar (for new recruit rolls) */}
-          <div className="space-y-1.5 border-t border-white/10 pt-3">
-            <div
-              data-testid="rarity-probability-bar"
-              className="flex h-3 w-full overflow-hidden border border-white/15 bg-black/50"
-            >
+          {midRunRarity === null && (
+            <div className="space-y-1.5 border-t border-white/10 pt-3">
               <div
-                style={{ width: `${midRunRarityPercentages.low}%` }}
-                className="h-full bg-[#49A4CC] transition-all duration-300"
-                title={`≤3★: ${midRunRarityPercentages.low}%`}
-              />
-              <div
-                style={{ width: `${midRunRarityPercentages['4']}%` }}
-                className="h-full bg-purple-400 transition-all duration-300"
-                title={`4★: ${midRunRarityPercentages['4']}%`}
-              />
-              <div
-                style={{ width: `${midRunRarityPercentages['5']}%` }}
-                className="h-full bg-amber-400 transition-all duration-300"
-                title={`5★: ${midRunRarityPercentages['5']}%`}
-              />
-              <div
-                style={{ width: `${midRunRarityPercentages['6']}%` }}
-                className="h-full bg-orange-500 transition-all duration-300"
-                title={`6★: ${midRunRarityPercentages['6']}%`}
-              />
+                data-testid="rarity-probability-bar"
+                className="flex h-3 w-full overflow-hidden border border-white/15 bg-black/50"
+              >
+                <div
+                  style={{ width: `${midRunRarityPercentages.low}%` }}
+                  className="h-full bg-[#49A4CC] transition-all duration-300"
+                  title={`≤3★: ${midRunRarityPercentages.low}%`}
+                />
+                <div
+                  style={{ width: `${midRunRarityPercentages['4']}%` }}
+                  className="h-full bg-purple-400 transition-all duration-300"
+                  title={`4★: ${midRunRarityPercentages['4']}%`}
+                />
+                <div
+                  style={{ width: `${midRunRarityPercentages['5']}%` }}
+                  className="h-full bg-amber-400 transition-all duration-300"
+                  title={`5★: ${midRunRarityPercentages['5']}%`}
+                />
+                <div
+                  style={{ width: `${midRunRarityPercentages['6']}%` }}
+                  className="h-full bg-orange-500 transition-all duration-300"
+                  title={`6★: ${midRunRarityPercentages['6']}%`}
+                />
+              </div>
+              <div className="flex flex-wrap gap-3 font-mono text-[10px] text-slate-300">
+                <span className="inline-flex items-center gap-1">
+                  <span className="inline-block h-2 w-2 bg-[#49A4CC]" />
+                  ≤3★: {midRunRarityPercentages.low}%
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <span className="inline-block h-2 w-2 bg-purple-400" />
+                  4★: {midRunRarityPercentages['4']}%
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <span className="inline-block h-2 w-2 bg-amber-400" />
+                  5★: {midRunRarityPercentages['5']}%
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <span className="inline-block h-2 w-2 bg-orange-500" />
+                  6★: {midRunRarityPercentages['6']}%
+                </span>
+              </div>
             </div>
-            <div className="flex flex-wrap gap-3 font-mono text-[10px] text-slate-300">
-              <span className="inline-flex items-center gap-1">
-                <span className="inline-block h-2 w-2 bg-[#49A4CC]" />
-                ≤3★: {midRunRarityPercentages.low}%
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <span className="inline-block h-2 w-2 bg-purple-400" />
-                4★: {midRunRarityPercentages['4']}%
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <span className="inline-block h-2 w-2 bg-amber-400" />
-                5★: {midRunRarityPercentages['5']}%
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <span className="inline-block h-2 w-2 bg-orange-500" />
-                6★: {midRunRarityPercentages['6']}%
-              </span>
-            </div>
-          </div>
+          )}
         </div>
 
         {midRunWarning && (

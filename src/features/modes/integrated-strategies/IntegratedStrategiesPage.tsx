@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import isThemesData from '../../../data/is-themes.json';
 import { useCompanion } from '../../../app/CompanionContext';
 import { ALL_OPERATORS } from '../../../core/operators/catalog';
-import type { Operator, Profession } from '../../../core/operators/types';
+import type { Operator, Profession, Rarity } from '../../../core/operators/types';
 import { calculateOperatorHopeCost, getStartingHope } from '../../../core/is/hopeCalculator';
 import {
   generateOpeningTrio,
@@ -67,6 +67,7 @@ export function IntegratedStrategiesPage() {
 
   // Mid-run quick picker
   const [midRunProfession, setMidRunProfession] = useState<Profession>('Guard');
+  const [midRunRarity, setMidRunRarity] = useState<Rarity | null>(null);
   const [midRunHope, setMidRunHope] = useState<number>(6);
   const [allowNonE2, setAllowNonE2] = useState<boolean>(true);
   const [allowNotObtained, setAllowNotObtained] = useState<boolean>(false);
@@ -418,21 +419,35 @@ export function IntegratedStrategiesPage() {
         return true;
       });
 
+    const effectivePool =
+      midRunRarity !== null
+        ? filteredPool.filter((op) => op.rarity === midRunRarity)
+        : filteredPool;
+    const effectiveUpgradable =
+      midRunRarity !== null
+        ? upgradableOperators.filter((op) => op.rarity === midRunRarity)
+        : upgradableOperators;
+    const effectiveHope = midRunRarity !== null ? 99 : midRunHope;
+
     const res = pickMidRunOperator(
-      filteredPool,
+      effectivePool,
       midRunProfession,
-      midRunHope,
+      effectiveHope,
       activeSquad,
       activeTheme.hopeCosts,
       Math.random,
       {
         excludeIds,
-        upgradableOperators,
+        upgradableOperators: effectiveUpgradable,
       },
     );
     if (!res) {
       setMidRunPick(null);
-      setMidRunWarning(`No ${midRunProfession} operator available within ${midRunHope} Hope.`);
+      setMidRunWarning(
+        midRunRarity !== null
+          ? `No ${midRunRarity}★ ${midRunProfession} operator available in the selected pool.`
+          : `No ${midRunProfession} operator available within ${midRunHope} Hope.`,
+      );
       return;
     }
     setMidRunWarning(null);
@@ -691,6 +706,7 @@ export function IntegratedStrategiesPage() {
           activeSquad={activeSquad}
           operatorsById={OPERATORS_BY_ID}
           midRunProfession={midRunProfession}
+          midRunRarity={midRunRarity}
           midRunHope={midRunHope}
           allowNonE2={allowNonE2}
           allowNotObtained={allowNotObtained}
@@ -702,6 +718,7 @@ export function IntegratedStrategiesPage() {
           recruitedIdSet={recruitedIdSet}
           onBackToOpening={() => setRunPhase('opening')}
           onChangeProfession={setMidRunProfession}
+          onChangeRarity={setMidRunRarity}
           onChangeHope={setMidRunHope}
           onToggleAllowNonE2={setAllowNonE2}
           onToggleAllowNotObtained={setAllowNotObtained}

@@ -87,6 +87,16 @@ describe('IntegratedStrategiesPage', () => {
     expect(allowNotObtained.checked).toBe(false);
 
     // Select class via icon button and Hope via 0..12+ buttons (Medic avoids colliding with Amiya/Exusiai below)
+    // Toggle star rarity lock: hides Available Hope and picks that rarity; deselecting restores Available Hope
+    expect(screen.getByText('Available Hope')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '6★' }));
+    expect(screen.getByRole('button', { name: '6★' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.queryByText('Available Hope')).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: '6★' }));
+    expect(screen.getByRole('button', { name: '6★' })).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByText('Available Hope')).toBeInTheDocument();
+
     await user.click(screen.getByRole('button', { name: 'Medic' }));
     expect(screen.getByRole('button', { name: 'Medic' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('button', { name: '0' })).toBeInTheDocument();
