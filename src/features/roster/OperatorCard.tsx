@@ -1,4 +1,4 @@
-import { Ban, Check, Info } from 'lucide-react';
+import { Ban, Check } from 'lucide-react';
 import type { Operator } from '../../core/operators/types';
 import { getBranchDisplayName, RARITY_COLORS } from '../../core/assets/operatorAssets';
 import { BranchIcon } from '../../components/BranchIcon';
@@ -44,9 +44,8 @@ export function OperatorCard({
     >
       <button
         type="button"
-        onClick={() => onToggleOwned(operator.id)}
-        aria-pressed={isOwned}
-        aria-label={`Toggle ${operator.name} owned`}
+        onClick={() => onInspect(operator)}
+        aria-label={`Inspect ${operator.name}`}
         className="relative aspect-square w-full cursor-pointer overflow-hidden bg-[#141518] text-left"
       >
         <OperatorPortrait
@@ -63,23 +62,6 @@ export function OperatorCard({
           <ProfessionIcon profession={operator.profession} className="h-4 w-4" />
           <BranchIcon branch={operator.branch} profession={operator.profession} className="h-4 w-4" />
         </span>
-
-        {isOwned ? (
-          <span
-            title="Owned in your roster (click to mark Not Owned)"
-            className="absolute right-1.5 bottom-1.5 inline-flex items-center gap-1 bg-[#0098DC] px-1.5 py-0.5 font-mono text-[9px] font-bold text-white shadow"
-          >
-            <Check className="h-3 w-3" />
-            OWNED
-          </span>
-        ) : (
-          <span
-            title="Not Owned (click to mark Owned)"
-            className="absolute right-1.5 bottom-1.5 bg-black/80 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-slate-300"
-          >
-            UNOWNED
-          </span>
-        )}
 
         {isDisabled && (
           <span
@@ -116,11 +98,17 @@ export function OperatorCard({
           )}
           <button
             type="button"
-            aria-label={`Inspect ${operator.name}`}
-            onClick={() => onInspect(operator)}
-            className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center border border-white/15 bg-black/30 text-slate-300 hover:border-[#0098DC] hover:text-[#0098DC]"
+            aria-pressed={isOwned}
+            aria-label={`Toggle ${operator.name} owned`}
+            onClick={() => onToggleOwned(operator.id)}
+            className={`inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 border px-1.5 font-mono text-[10px] font-bold transition-colors ${
+              isOwned
+                ? 'border-[#38BDF8] bg-[#0098DC] text-white'
+                : 'border-white/15 bg-black/30 text-slate-300 hover:border-white/35'
+            }`}
           >
-            <Info className="h-3.5 w-3.5" />
+            {isOwned && <Check className="h-3 w-3" />}
+            <span>{isOwned ? 'OWNED' : 'UNOWNED'}</span>
           </button>
         </div>
       </div>
