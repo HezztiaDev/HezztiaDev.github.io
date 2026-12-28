@@ -65,5 +65,15 @@ describe('baseOptimizer', () => {
     expect(rooms.filter((r) => r.roomType === 'POWER')).toHaveLength(2);
     expect(rooms.filter((r) => r.roomType === 'DORMITORY')).toHaveLength(0);
     expect(rooms.filter((r) => r.roomType === 'HIRE')).toHaveLength(0);
+
+    const resWithRightSide = optimizeDualShiftBase(
+      { ...config252, includeRightSideRooms: true },
+      ALL_OPERATORS,
+      allIds,
+      allE2,
+    );
+    expect(resWithRightSide.shiftA.rooms.filter((r) => r.roomType === 'DORMITORY')).toHaveLength(0);
+    expect(resWithRightSide.shiftA.rooms.filter((r) => r.roomType === 'HIRE')).toHaveLength(1);
+    expect(resWithRightSide.shiftA.rooms.filter((r) => r.roomType === 'MEETING')).toHaveLength(1);
   });
 });

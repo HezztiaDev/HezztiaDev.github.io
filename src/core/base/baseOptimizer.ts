@@ -230,9 +230,6 @@ function optimizeSingleShift(
   if (config.includeRightSideRooms) {
     assignRoom('office-hr', 'Office (HR)', 'HIRE', 1, undefined);
     assignRoom('reception-room', 'Reception Room', 'MEETING', 2, undefined);
-    for (let i = 0; i < 4; i++) {
-      assignRoom(`dormitory-${i + 1}`, `Dormitory ${i + 1}`, 'DORMITORY', 5, undefined);
-    }
   }
 
   const tradingRooms = rooms.filter((r) => r.roomType === 'TRADING');

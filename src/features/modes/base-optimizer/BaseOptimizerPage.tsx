@@ -80,11 +80,17 @@ function sanitizeBaseConfig(raw: unknown): BaseLayoutConfig {
 function ShiftColumn({
   shift,
   operatorMap,
+  ownedSet,
   e2Set,
+  onSetOwned,
+  onToggleE2,
 }: {
   shift: ShiftPlan;
   operatorMap: ReadonlyMap<string, (typeof ALL_OPERATORS)[number]>;
+  ownedSet: ReadonlySet<string>;
   e2Set: ReadonlySet<string>;
+  onSetOwned: (operatorId: string, owned: boolean) => void;
+  onToggleE2: (operatorId: string) => void;
 }) {
   return (
     <ChamferCard
@@ -104,7 +110,10 @@ function ShiftColumn({
             key={`${shift.shiftName}-${room.roomId}`}
             room={room}
             operatorMap={operatorMap}
+            ownedSet={ownedSet}
             e2Set={e2Set}
+            onSetOwned={onSetOwned}
+            onToggleE2={onToggleE2}
           />
         ))}
       </div>
@@ -113,7 +122,7 @@ function ShiftColumn({
 }
 
 export function BaseOptimizerPage() {
-  const { state, ownedSet, e2Set, updateModeSettings } = useCompanion();
+  const { state, ownedSet, e2Set, setOwned, toggleE2, updateModeSettings } = useCompanion();
   const [mobileShiftTab, setMobileShiftTab] = useState<'A' | 'B'>('A');
 
   const config = useMemo(
@@ -156,7 +165,6 @@ export function BaseOptimizerPage() {
       {/* Configuration Header */}
       <ChamferCard
         title="Rhodes Island Base Optimizer"
-        subtitle="Dual-shift (Shift A + Shift B) 24-hour planner with non-overlapping assignments"
         rightSlot={
           <div className="flex flex-wrap items-center gap-2">
             <StatusBadge label={`${result.eligibleOperatorCount} Eligible Ops`} tone="cyan" />
@@ -189,7 +197,7 @@ export function BaseOptimizerPage() {
                 onChange={(e) => updateConfig({ includeRightSideRooms: e.target.checked })}
                 className="h-4 w-4 accent-[#2B7A9E]"
               />
-              <span>Include Dormitories (1–4), Office (HR) & Reception</span>
+              <span>Include Office (HR) &amp; Reception Room</span>
             </label>
           </div>
 
@@ -327,10 +335,24 @@ export function BaseOptimizerPage() {
       {/* Shift A + Shift B Side-by-Side (Desktop) / Tabbed (Mobile) */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <div className={mobileShiftTab === 'A' ? 'block' : 'hidden lg:block'}>
-          <ShiftColumn shift={result.shiftA} operatorMap={operatorMap} e2Set={e2Set} />
+          <ShiftColumn
+            shift={result.shiftA}
+            operatorMap={operatorMap}
+            ownedSet={ownedSet}
+            e2Set={e2Set}
+            onSetOwned={setOwned}
+            onToggleE2={toggleE2}
+          />
         </div>
         <div className={mobileShiftTab === 'B' ? 'block' : 'hidden lg:block'}>
-          <ShiftColumn shift={result.shiftB} operatorMap={operatorMap} e2Set={e2Set} />
+          <ShiftColumn
+            shift={result.shiftB}
+            operatorMap={operatorMap}
+            ownedSet={ownedSet}
+            e2Set={e2Set}
+            onSetOwned={setOwned}
+            onToggleE2={toggleE2}
+          />
         </div>
       </div>
     </div>
