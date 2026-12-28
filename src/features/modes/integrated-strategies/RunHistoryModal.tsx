@@ -87,6 +87,7 @@ export const RunHistoryModal = memo(function RunHistoryModal({
             runs.map((run) => {
               const theme = themes.find((t) => t.id === run.themeId);
               const squad = theme?.squads.find((s) => s.id === run.squadId) ?? null;
+              const openingSet = new Set(run.openingOperatorIds ?? []);
               const isConfirming = confirmingDeleteId === run.id;
 
               return (
@@ -101,11 +102,19 @@ export const RunHistoryModal = memo(function RunHistoryModal({
                         label={run.outcome === 'win' ? 'WIN' : 'LOSS'}
                         tone={run.outcome === 'win' ? 'cyan' : 'crimson'}
                       />
+                      {run.ending && <StatusBadge label={run.ending} tone="amber" />}
                       <span className="font-mono text-xs font-bold text-slate-100">
                         {theme?.shortName ?? run.themeId.toUpperCase()}
                       </span>
                       {squad && (
-                        <span className="font-mono text-xs text-slate-300">· {squad.name}</span>
+                        <span className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-300">
+                          <img
+                            src={`${import.meta.env.BASE_URL}${squad.iconPath}`}
+                            alt={squad.name}
+                            className="h-4 w-4 object-contain"
+                          />
+                          {squad.name}
+                        </span>
                       )}
                     </div>
 
@@ -169,6 +178,7 @@ export const RunHistoryModal = memo(function RunHistoryModal({
                           const op = operatorsById.get(entry.operatorId);
                           if (!op) return null;
                           const rarityStyle = RARITY_COLORS[op.rarity];
+                          const isStarter = openingSet.has(entry.operatorId);
                           return (
                             <div
                               key={entry.operatorId}
@@ -183,6 +193,11 @@ export const RunHistoryModal = memo(function RunHistoryModal({
                                 </p>
                                 <p className="flex items-center gap-1 font-mono text-[10px] text-slate-400">
                                   <span>{op.rarity}★</span>
+                                  {isStarter && (
+                                    <span className="border border-[#49A4CC]/40 bg-[#2B7A9E]/25 px-1 text-[9px] font-bold text-[#BEE3F5]">
+                                      STARTER
+                                    </span>
+                                  )}
                                   {entry.upgraded && (
                                     <span className="inline-flex items-center gap-0.5 text-amber-300">
                                       <ArrowUpCircle className="h-2.5 w-2.5" />

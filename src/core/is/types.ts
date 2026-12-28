@@ -48,8 +48,10 @@ export interface ISRunRecord {
   id: string;
   themeId: ISThemeId;
   squadId: string | null;
+  openingOperatorIds?: string[];
   recruited: RecruitedEntry[];
   startedAt: string | null;
   endedAt: string | null;
   outcome: ISRunOutcome;
+  ending?: string | null;
 }

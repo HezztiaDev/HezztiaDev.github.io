@@ -44,6 +44,7 @@ export function IntegratedStrategiesPage() {
     recruited?: RecruitedEntry[];
     runPhase?: RunPhase;
     currentRunStartedAt?: string | null;
+    currentRunOpeningIds?: string[];
     runHistory?: ISRunRecord[];
   };
 
@@ -115,6 +116,13 @@ export function IntegratedStrategiesPage() {
     [savedIsSettings.runHistory],
   );
   const currentRunStartedAt = savedIsSettings.currentRunStartedAt ?? null;
+  const currentRunOpeningIds = useMemo(
+    () =>
+      Array.isArray(savedIsSettings.currentRunOpeningIds)
+        ? savedIsSettings.currentRunOpeningIds
+        : [],
+    [savedIsSettings.currentRunOpeningIds],
+  );
 
   const activeSquad = useMemo(
     () =>
@@ -393,15 +401,20 @@ export function IntegratedStrategiesPage() {
   const handleConfirmOpeningTrio = () => {
     if (!trioResult) return;
     const additions: RecruitedEntry[] = [];
+    const openingIds: string[] = [];
     for (const slot of trioResult.slots) {
-      if (slot.operator && !recruitedIdSet.has(slot.operator.id)) {
-        additions.push({ operatorId: slot.operator.id, upgraded: false });
+      if (slot.operator) {
+        openingIds.push(slot.operator.id);
+        if (!recruitedIdSet.has(slot.operator.id)) {
+          additions.push({ operatorId: slot.operator.id, upgraded: false });
+        }
       }
     }
     updateModeSettings('integrated-strategies', {
       recruited: additions.length > 0 ? [...recruitedEntries, ...additions] : recruitedEntries,
       runPhase: 'mid-run',
       currentRunStartedAt: currentRunStartedAt ?? new Date().toISOString(),
+      currentRunOpeningIds: openingIds,
     });
   };
 
@@ -522,6 +535,7 @@ export function IntegratedStrategiesPage() {
       selectedSquadId: null,
       runPhase: 'squad',
       currentRunStartedAt: null,
+      currentRunOpeningIds: [],
       ...(nextRunHistory ? { runHistory: nextRunHistory } : {}),
     });
     setTrioResult(null);
@@ -535,7 +549,7 @@ export function IntegratedStrategiesPage() {
     setIsNewRunConfirmOpen(true);
   };
 
-  const handleResolveNewRun = (action: ISRunOutcome | 'delete') => {
+  const handleResolveNewRun = (action: ISRunOutcome | 'delete', ending: string | null) => {
     setIsNewRunConfirmOpen(false);
     if (action === 'delete') {
       resetCurrentRunState();
@@ -549,10 +563,12 @@ export function IntegratedStrategiesPage() {
           : `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
       themeId,
       squadId: selectedSquadId,
+      openingOperatorIds: currentRunOpeningIds,
       recruited: recruitedEntries,
       startedAt: currentRunStartedAt,
       endedAt: new Date().toISOString(),
       outcome: action,
+      ending,
     };
     resetCurrentRunState([record, ...runHistory]);
   };

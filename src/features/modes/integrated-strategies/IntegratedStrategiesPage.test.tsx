@@ -206,21 +206,18 @@ describe('IntegratedStrategiesPage', () => {
       </CompanionProvider>,
     );
 
-    // Run 1: Select squad, recruit Amiya, end with YES (WIN)
+    // Run 1: Select squad, roll & confirm opening trio (3 starters), upgrade one, end with Ending 2 + YES (WIN)
     await user.click(screen.getByRole('button', { name: /Randomize Squad/i }));
     await user.click(screen.getByRole('button', { name: /Next: Opening Vouchers/i }));
-    await user.click(screen.getByRole('button', { name: /Skip to Mid-Run/i }));
-
-    await user.click(screen.getByRole('button', { name: /Search operators to add/i }));
-    await user.type(screen.getByLabelText('Search operator by name'), 'Amiya');
-    await user.click(screen.getByRole('button', { name: /Amiya 5★ Caster/i }));
-    await user.click(screen.getByRole('button', { name: /Add Selected/i }));
+    await user.click(screen.getByRole('button', { name: /^Roll$/i }));
+    await user.click(screen.getByRole('button', { name: /Confirm Choice/i }));
 
     await user.click(screen.getByRole('button', { name: /New Run/i }));
     expect(screen.getByText('Did you win?')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^YES$/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^NO$/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^DELETE$/i })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Ending 2' }));
     await user.click(screen.getByRole('button', { name: /^YES$/i }));
 
     expect(screen.getByRole('heading', { name: 'Tactical Squad' })).toBeInTheDocument();
@@ -239,12 +236,13 @@ describe('IntegratedStrategiesPage', () => {
     await user.click(screen.getByRole('button', { name: /^NO$/i }));
     expect(screen.getByRole('button', { name: /Run History \(2\)/i })).toBeInTheDocument();
 
-    // Open Run History and verify both runs are listed
+    // Open Run History and verify both runs, ending badge, and STARTER badges are listed
     await user.click(screen.getByRole('button', { name: /Run History \(2\)/i }));
     const historyDialog = screen.getByRole('dialog', { name: 'IS Run History' });
     expect(within(historyDialog).getByText('WIN')).toBeInTheDocument();
     expect(within(historyDialog).getByText('LOSS')).toBeInTheDocument();
-    expect(within(historyDialog).getByText('Amiya')).toBeInTheDocument();
+    expect(within(historyDialog).getByText('Ending 2')).toBeInTheDocument();
+    expect(within(historyDialog).getAllByText('STARTER')).toHaveLength(3);
     expect(within(historyDialog).getByText('Exusiai')).toBeInTheDocument();
 
     // Delete requires confirmation: Cancel keeps both, Confirm Delete removes one

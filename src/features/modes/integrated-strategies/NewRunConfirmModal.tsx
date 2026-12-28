@@ -1,19 +1,22 @@
+import { useEffect, useState } from 'react';
 import { Trash2, Trophy, X, XCircle } from 'lucide-react';
 import type { ISRunOutcome } from '../../../core/is/types';
 import { TacticalButton } from '../../../components/TacticalButton';
+
+const ENDING_OPTIONS = ['Ending 1', 'Ending 2', 'Ending 3', 'Ending 4', 'Ending 5'] as const;
 
 interface NewRunConfirmModalProps {
   isOpen: boolean;
   recruitedCount: number;
   squadName: string | null;
-  onResolve: (action: ISRunOutcome | 'delete') => void;
+  onResolve: (action: ISRunOutcome | 'delete', ending: string | null) => void;
   onCancel: () => void;
 }
 
 /**
  * Confirmation modal shown when starting a New Run in Integrated Strategies.
- * Prompts the player with "Did you win? [YES] [NO] [DELETE]" so completed runs
- * are logged to run history or discarded.
+ * Prompts the player with "Did you win? [YES] [NO] [DELETE]" and an optional
+ * Ending selector so completed runs are logged to run history or discarded.
  */
 export function NewRunConfirmModal({
   isOpen,
@@ -22,6 +25,14 @@ export function NewRunConfirmModal({
   onResolve,
   onCancel,
 }: NewRunConfirmModalProps) {
+  const [selectedEnding, setSelectedEnding] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!isOpen) {
+      setSelectedEnding(null);
+    }
+  }, [isOpen]);
+
   if (!isOpen) return null;
 
   return (
@@ -58,10 +69,36 @@ export function NewRunConfirmModal({
             </p>
           </div>
 
+          <div className="space-y-1.5">
+            <span className="block font-mono text-[11px] uppercase tracking-wider text-slate-400">
+              Ending (Optional)
+            </span>
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Ending achieved">
+              {ENDING_OPTIONS.map((ending) => {
+                const selected = selectedEnding === ending;
+                return (
+                  <button
+                    key={ending}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => setSelectedEnding(selected ? null : ending)}
+                    className={`min-h-[34px] cursor-pointer border px-2.5 py-1 font-mono text-xs font-semibold transition-colors ${
+                      selected
+                        ? 'border-amber-400 bg-amber-500/20 text-amber-200'
+                        : 'border-white/15 bg-black/40 text-slate-300 hover:border-white/35 hover:bg-white/5'
+                    }`}
+                  >
+                    {ending}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           <div className="grid grid-cols-3 gap-2.5 pt-1">
             <TacticalButton
               variant="primary"
-              onClick={() => onResolve('win')}
+              onClick={() => onResolve('win', selectedEnding)}
               className="w-full justify-center"
             >
               <Trophy className="h-4 w-4" />
@@ -69,7 +106,7 @@ export function NewRunConfirmModal({
             </TacticalButton>
             <TacticalButton
               variant="secondary"
-              onClick={() => onResolve('loss')}
+              onClick={() => onResolve('loss', selectedEnding)}
               className="w-full justify-center"
             >
               <XCircle className="h-4 w-4" />
@@ -77,7 +114,7 @@ export function NewRunConfirmModal({
             </TacticalButton>
             <TacticalButton
               variant="danger"
-              onClick={() => onResolve('delete')}
+              onClick={() => onResolve('delete', null)}
               className="w-full justify-center"
             >
               <Trash2 className="h-4 w-4" />
