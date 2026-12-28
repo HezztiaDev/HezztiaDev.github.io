@@ -44,5 +44,10 @@ describe('AppShell & ModeHub', () => {
     const recommendedLinks = screen.getAllByRole('link', { name: 'Recommended Sites' });
     await user.click(recommendedLinks[0]);
     expect(await screen.findByText('amiya.io', {}, { timeout: 3000 })).toBeInTheDocument();
+
+    const menuToggle = screen.getByRole('button', { name: 'Toggle navigation menu' });
+    await user.click(menuToggle);
+    expect(screen.getByText('Tactical Modes')).toBeInTheDocument();
+    expect(screen.getByText('Management & Tools')).toBeInTheDocument();
   });
 });
