@@ -40,5 +40,9 @@ describe('AppShell & ModeHub', () => {
     expect(
       await screen.findByText('Operator Database & Personal Roster', {}, { timeout: 3000 }),
     ).toBeInTheDocument();
+
+    const recommendedLinks = screen.getAllByRole('link', { name: 'Recommended Sites' });
+    await user.click(recommendedLinks[0]);
+    expect(await screen.findByText('amiya.io', {}, { timeout: 3000 })).toBeInTheDocument();
   });
 });

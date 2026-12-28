@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Users } from 'lucide-react';
+import { ArrowRight, ExternalLink, Users } from 'lucide-react';
 import { GAME_MODES } from '../../core/modes/registry';
+import { RECOMMENDED_SITES } from '../../core/links/recommendedSites';
 import { ChamferCard } from '../../components/ChamferCard';
 import { StatusBadge } from '../../components/StatusBadge';
 import { TacticalButton } from '../../components/TacticalButton';
@@ -82,6 +83,49 @@ export function ModeHubPage() {
               </ChamferCard>
             );
           })}
+        </div>
+      </div>
+
+      {/* Recommended Sites */}
+      <div>
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="font-display text-lg font-extrabold uppercase tracking-wider text-white">
+            RECOMMENDED SITES
+          </h2>
+          <Link
+            to="/recommended-sites"
+            className="font-mono text-xs font-bold uppercase tracking-wider text-[#7CC4E4] hover:underline"
+          >
+            View All →
+          </Link>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-2">
+          {RECOMMENDED_SITES.map((site) => (
+            <ChamferCard
+              key={site.id}
+              title={site.name}
+              accent="cyan"
+              rightSlot={<StatusBadge label={site.category} tone="amber" />}
+            >
+              <div className="flex h-full flex-col justify-between gap-4">
+                <p className="text-sm text-slate-300">{site.description}</p>
+                <div>
+                  <a
+                    href={site.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block"
+                  >
+                    <TacticalButton variant="secondary">
+                      Visit {site.name}
+                      <ExternalLink className="h-4 w-4" />
+                    </TacticalButton>
+                  </a>
+                </div>
+              </div>
+            </ChamferCard>
+          ))}
         </div>
       </div>
     </div>

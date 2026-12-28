@@ -13,6 +13,11 @@ const AppearanceSettingsPage = lazy(() =>
     default: m.AppearanceSettingsPage,
   })),
 );
+const RecommendedSitesPage = lazy(() =>
+  import('./features/links/RecommendedSitesPage').then((m) => ({
+    default: m.RecommendedSitesPage,
+  })),
+);
 
 export function AppRoutes() {
   return (
@@ -27,6 +32,7 @@ export function AppRoutes() {
         <Routes>
           <Route path="/" element={<ModeHubPage />} />
           <Route path="/roster" element={<RosterPage />} />
+          <Route path="/recommended-sites" element={<RecommendedSitesPage />} />
           <Route path="/appearance" element={<AppearanceSettingsPage />} />
           {GAME_MODES.filter((m) => m.Component).map((mode) => {
             const ModeComponent = mode.Component!;

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { NavLink } from 'react-router-dom';
-import { Compass, Layers, Settings, Users } from 'lucide-react';
+import { Compass, Globe, Layers, Settings, Users } from 'lucide-react';
 import { GAME_MODES } from '../core/modes/registry';
 import { BackgroundLayer } from '../components/BackgroundLayer';
 
@@ -84,6 +84,20 @@ export function AppShell({ children }: AppShellProps) {
               }
             >
               <Users className="h-4 w-4" />
+            </NavLink>
+            <NavLink
+              to="/recommended-sites"
+              aria-label="Recommended Sites"
+              title="Recommended Sites"
+              className={({ isActive }) =>
+                `flex h-9 w-9 items-center justify-center border transition-colors ${
+                  isActive
+                    ? 'border-[#49A4CC]/60 bg-[#2B7A9E] text-white'
+                    : 'border-white/12 bg-[#1D1F24] text-slate-300 hover:border-white/35 hover:text-white'
+                }`
+              }
+            >
+              <Globe className="h-4 w-4" />
             </NavLink>
             <NavLink
               to="/appearance"
