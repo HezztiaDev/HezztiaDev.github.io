@@ -130,9 +130,12 @@ describe('IntegratedStrategiesPage', () => {
     await user.click(upgradeButtons[0]);
     expect(screen.getByRole('button', { name: /^Upgraded$/i })).toBeInTheDocument();
 
-    // New Run clears the recruited list and returns to Step 1 (Tactical Squad)
+    // New Run prompts "Did you win? [YES] [NO] [DELETE]"; choosing DELETE discards and returns to Step 1
     await user.click(screen.getByRole('button', { name: /New Run/i }));
+    expect(screen.getByText('Did you win?')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /^DELETE$/i }));
     expect(screen.getByRole('heading', { name: 'Tactical Squad' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Run History$/i })).toBeInTheDocument();
   });
 
   it('rolls 1-X decision dice in Mid-Run Tools', async () => {
@@ -193,5 +196,103 @@ describe('IntegratedStrategiesPage', () => {
     expect(screen.getByText('1 RECRUITED')).toBeInTheDocument();
     expect(screen.getByText('Amiya')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^Upgraded$/i })).toBeInTheDocument();
+  });
+
+  it('records previous runs on YES/NO, discards on DELETE, supports null dates, and deletes history with confirmation', async () => {
+    const user = userEvent.setup();
+    render(
+      <CompanionProvider>
+        <IntegratedStrategiesPage />
+      </CompanionProvider>,
+    );
+
+    // Run 1: Select squad, recruit Amiya, end with YES (WIN)
+    await user.click(screen.getByRole('button', { name: /Randomize Squad/i }));
+    await user.click(screen.getByRole('button', { name: /Next: Opening Vouchers/i }));
+    await user.click(screen.getByRole('button', { name: /Skip to Mid-Run/i }));
+
+    await user.click(screen.getByRole('button', { name: /Search operators to add/i }));
+    await user.type(screen.getByLabelText('Search operator by name'), 'Amiya');
+    await user.click(screen.getByRole('button', { name: /Amiya 5★ Caster/i }));
+    await user.click(screen.getByRole('button', { name: /Add Selected/i }));
+
+    await user.click(screen.getByRole('button', { name: /New Run/i }));
+    expect(screen.getByText('Did you win?')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^YES$/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^NO$/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^DELETE$/i })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /^YES$/i }));
+
+    expect(screen.getByRole('heading', { name: 'Tactical Squad' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Run History \(1\)/i })).toBeInTheDocument();
+
+    // Run 2: End with NO (LOSS)
+    await user.click(screen.getByRole('button', { name: /Randomize Squad/i }));
+    await user.click(screen.getByRole('button', { name: /Next: Opening Vouchers/i }));
+    await user.click(screen.getByRole('button', { name: /Skip to Mid-Run/i }));
+    await user.click(screen.getByRole('button', { name: /Search operators to add/i }));
+    await user.type(screen.getByLabelText('Search operator by name'), 'Exusiai');
+    await user.click(screen.getByRole('button', { name: /Exusiai 6★ Sniper/i }));
+    await user.click(screen.getByRole('button', { name: /Add Selected/i }));
+
+    await user.click(screen.getByRole('button', { name: /New Run/i }));
+    await user.click(screen.getByRole('button', { name: /^NO$/i }));
+    expect(screen.getByRole('button', { name: /Run History \(2\)/i })).toBeInTheDocument();
+
+    // Open Run History and verify both runs are listed
+    await user.click(screen.getByRole('button', { name: /Run History \(2\)/i }));
+    const historyDialog = screen.getByRole('dialog', { name: 'IS Run History' });
+    expect(within(historyDialog).getByText('WIN')).toBeInTheDocument();
+    expect(within(historyDialog).getByText('LOSS')).toBeInTheDocument();
+    expect(within(historyDialog).getByText('Amiya')).toBeInTheDocument();
+    expect(within(historyDialog).getByText('Exusiai')).toBeInTheDocument();
+
+    // Delete requires confirmation: Cancel keeps both, Confirm Delete removes one
+    const deleteButtons = within(historyDialog).getAllByRole('button', { name: /Delete run/i });
+    await user.click(deleteButtons[0]);
+    expect(within(historyDialog).getByText('Delete record?')).toBeInTheDocument();
+    await user.click(within(historyDialog).getByRole('button', { name: /^Cancel$/i }));
+    expect(within(historyDialog).queryByText('Delete record?')).not.toBeInTheDocument();
+
+    await user.click(within(historyDialog).getAllByRole('button', { name: /Delete run/i })[0]);
+    await user.click(within(historyDialog).getByRole('button', { name: /^Confirm Delete$/i }));
+    expect(within(historyDialog).getByText('Run History (1)')).toBeInTheDocument();
+  });
+
+  it('supports null startedAt and endedAt in Run History', async () => {
+    window.localStorage.setItem(
+      'ak_companion_state_v1',
+      JSON.stringify({
+        version: 1,
+        modeSettings: {
+          'integrated-strategies': {
+            themeId: 'is5',
+            runHistory: [
+              {
+                id: 'legacy-null-run',
+                themeId: 'is5',
+                squadId: null,
+                recruited: [{ operatorId: 'char_002_amiya', upgraded: true }],
+                startedAt: null,
+                endedAt: null,
+                outcome: 'win',
+              },
+            ],
+          },
+        },
+      }),
+    );
+
+    const user = userEvent.setup();
+    render(
+      <CompanionProvider>
+        <IntegratedStrategiesPage />
+      </CompanionProvider>,
+    );
+
+    await user.click(screen.getByRole('button', { name: /Run History \(1\)/i }));
+    const historyDialog = screen.getByRole('dialog', { name: 'IS Run History' });
+    expect(within(historyDialog).getByText('Amiya')).toBeInTheDocument();
+    expect(within(historyDialog).getAllByText('Unknown')).toHaveLength(2);
   });
 });

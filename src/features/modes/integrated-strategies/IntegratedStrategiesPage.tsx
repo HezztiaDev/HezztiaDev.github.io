@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { History } from 'lucide-react';
 import isThemesData from '../../../data/is-themes.json';
 import { useCompanion } from '../../../app/CompanionContext';
 import { ALL_OPERATORS } from '../../../core/operators/catalog';
@@ -11,8 +12,10 @@ import {
   type MidRunPickResult,
   type OpeningTrioResult,
 } from '../../../core/is/openingPicker';
-import type { ISTheme, ISThemeId } from '../../../core/is/types';
+import type { ISRunOutcome, ISRunRecord, ISTheme, ISThemeId } from '../../../core/is/types';
 import { RecruitOperatorModal } from './RecruitOperatorModal';
+import { NewRunConfirmModal } from './NewRunConfirmModal';
+import { RunHistoryModal } from './RunHistoryModal';
 import { SquadSelectionStep } from './SquadSelectionStep';
 import { OpeningVouchersStep, type ISPoolSource } from './OpeningVouchersStep';
 import { MidRunToolsStep, type RecruitedEntry } from './MidRunToolsStep';
@@ -40,6 +43,8 @@ export function IntegratedStrategiesPage() {
     selectedSquadId?: string | null;
     recruited?: RecruitedEntry[];
     runPhase?: RunPhase;
+    currentRunStartedAt?: string | null;
+    runHistory?: ISRunRecord[];
   };
 
   const themeId: ISThemeId =
@@ -102,6 +107,14 @@ export function IntegratedStrategiesPage() {
 
   // Floating operator search modal for Recruited Operators
   const [isRecruitModalOpen, setIsRecruitModalOpen] = useState(false);
+  const [isNewRunConfirmOpen, setIsNewRunConfirmOpen] = useState(false);
+  const [isRunHistoryOpen, setIsRunHistoryOpen] = useState(false);
+
+  const runHistory = useMemo(
+    () => (Array.isArray(savedIsSettings.runHistory) ? savedIsSettings.runHistory : []),
+    [savedIsSettings.runHistory],
+  );
+  const currentRunStartedAt = savedIsSettings.currentRunStartedAt ?? null;
 
   const activeSquad = useMemo(
     () =>
@@ -237,7 +250,10 @@ export function IntegratedStrategiesPage() {
     clearRollTimers();
     setRollingSquadId(null);
     setFlashingSquadId(null);
-    updateModeSettings('integrated-strategies', { selectedSquadId: squadId });
+    updateModeSettings('integrated-strategies', {
+      selectedSquadId: squadId,
+      currentRunStartedAt: currentRunStartedAt ?? new Date().toISOString(),
+    });
   };
 
   const toggleSquadEnabled = (squadId: string) => {
@@ -273,7 +289,10 @@ export function IntegratedStrategiesPage() {
 
     clearRollTimers();
     setFlashingSquadId(null);
-    updateModeSettings('integrated-strategies', { selectedSquadId: picked.id });
+    updateModeSettings('integrated-strategies', {
+      selectedSquadId: picked.id,
+      currentRunStartedAt: currentRunStartedAt ?? new Date().toISOString(),
+    });
 
     if (enabled.length <= 1) {
       setFlashingSquadId(picked.id);
@@ -382,6 +401,7 @@ export function IntegratedStrategiesPage() {
     updateModeSettings('integrated-strategies', {
       recruited: additions.length > 0 ? [...recruitedEntries, ...additions] : recruitedEntries,
       runPhase: 'mid-run',
+      currentRunStartedAt: currentRunStartedAt ?? new Date().toISOString(),
     });
   };
 
@@ -478,6 +498,7 @@ export function IntegratedStrategiesPage() {
     if (recruitedIdSet.has(operatorId)) return;
     updateModeSettings('integrated-strategies', {
       recruited: [...recruitedEntries, { operatorId, upgraded: false }],
+      currentRunStartedAt: currentRunStartedAt ?? new Date().toISOString(),
     });
   };
 
@@ -495,17 +516,51 @@ export function IntegratedStrategiesPage() {
     });
   };
 
-  const handleClearRun = () => {
+  const resetCurrentRunState = (nextRunHistory?: ISRunRecord[]) => {
     updateModeSettings('integrated-strategies', {
       recruited: [],
       selectedSquadId: null,
       runPhase: 'squad',
+      currentRunStartedAt: null,
+      ...(nextRunHistory ? { runHistory: nextRunHistory } : {}),
     });
     setTrioResult(null);
     setLockedIndices(new Set());
     setMidRunPick(null);
     setMidRunWarning(null);
     setDecisionRoll(null);
+  };
+
+  const handleRequestNewRun = () => {
+    setIsNewRunConfirmOpen(true);
+  };
+
+  const handleResolveNewRun = (action: ISRunOutcome | 'delete') => {
+    setIsNewRunConfirmOpen(false);
+    if (action === 'delete') {
+      resetCurrentRunState();
+      return;
+    }
+
+    const record: ISRunRecord = {
+      id:
+        typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+          ? crypto.randomUUID()
+          : `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      themeId,
+      squadId: selectedSquadId,
+      recruited: recruitedEntries,
+      startedAt: currentRunStartedAt,
+      endedAt: new Date().toISOString(),
+      outcome: action,
+    };
+    resetCurrentRunState([record, ...runHistory]);
+  };
+
+  const handleDeleteRunRecord = (runId: string) => {
+    updateModeSettings('integrated-strategies', {
+      runHistory: runHistory.filter((r) => r.id !== runId),
+    });
   };
 
   const handleRollDecision = (max: number) => {
@@ -532,10 +587,11 @@ export function IntegratedStrategiesPage() {
       if (additions.length > 0) {
         updateModeSettings('integrated-strategies', {
           recruited: [...recruitedEntries, ...additions],
+          currentRunStartedAt: currentRunStartedAt ?? new Date().toISOString(),
         });
       }
     },
-    [recruitedEntries, recruitedIdSet, updateModeSettings],
+    [currentRunStartedAt, recruitedEntries, recruitedIdSet, updateModeSettings],
   );
 
   return (
@@ -569,9 +625,19 @@ export function IntegratedStrategiesPage() {
           >
             {activeTheme.name}
           </h2>
-          <span className="inline-flex items-center border border-amber-400/60 bg-amber-400/15 px-2.5 py-0.5 font-mono text-xs font-bold uppercase tracking-widest text-amber-300 shadow-[0_0_10px_rgba(251,191,36,0.15)]">
-            START HOPE: {startingHope}
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setIsRunHistoryOpen(true)}
+              className="inline-flex min-h-[30px] cursor-pointer items-center gap-1.5 border border-[#49A4CC]/45 bg-[#2B7A9E]/20 px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-[#BEE3F5] transition-colors hover:border-[#49A4CC] hover:bg-[#2B7A9E]/35"
+            >
+              <History className="h-3.5 w-3.5" />
+              Run History{runHistory.length > 0 ? ` (${runHistory.length})` : ''}
+            </button>
+            <span className="inline-flex items-center border border-amber-400/60 bg-amber-400/15 px-2.5 py-0.5 font-mono text-xs font-bold uppercase tracking-widest text-amber-300 shadow-[0_0_10px_rgba(251,191,36,0.15)]">
+              START HOPE: {startingHope}
+            </span>
+          </div>
         </header>
         <div className="p-4 sm:p-5">
           <div className="flex flex-wrap gap-2">
@@ -730,7 +796,7 @@ export function IntegratedStrategiesPage() {
           onMarkNotObtainedAndReroll={handleMarkNotObtainedAndReroll}
           onRollDecision={handleRollDecision}
           onOpenRecruitModal={() => setIsRecruitModalOpen(true)}
-          onClearRun={handleClearRun}
+          onClearRun={handleRequestNewRun}
         />
       )}
 
@@ -740,6 +806,25 @@ export function IntegratedStrategiesPage() {
         recruitedIdSet={recruitedIdSet}
         onAddOperators={handleAddSelectedToRecruited}
         onClose={closeRecruitModal}
+      />
+
+      {/* New Run Outcome Confirmation Modal */}
+      <NewRunConfirmModal
+        isOpen={isNewRunConfirmOpen}
+        recruitedCount={recruitedEntries.length}
+        squadName={activeSquad?.name ?? null}
+        onResolve={handleResolveNewRun}
+        onCancel={() => setIsNewRunConfirmOpen(false)}
+      />
+
+      {/* Recorded Runs History Modal */}
+      <RunHistoryModal
+        isOpen={isRunHistoryOpen}
+        runs={runHistory}
+        themes={IS_THEMES}
+        operatorsById={OPERATORS_BY_ID}
+        onDeleteRun={handleDeleteRunRecord}
+        onClose={() => setIsRunHistoryOpen(false)}
       />
     </div>
   );

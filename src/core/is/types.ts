@@ -36,3 +36,20 @@ export interface OpeningPickSlot {
   operator: Operator | null;
   hopeCost: number;
 }
+
+export interface RecruitedEntry {
+  operatorId: string;
+  upgraded: boolean;
+}
+
+export type ISRunOutcome = 'win' | 'loss';
+
+export interface ISRunRecord {
+  id: string;
+  themeId: ISThemeId;
+  squadId: string | null;
+  recruited: RecruitedEntry[];
+  startedAt: string | null;
+  endedAt: string | null;
+  outcome: ISRunOutcome;
+}
