@@ -35,8 +35,8 @@
     "id": "halyul-dev",
     "name": "arknights.halyul.dev",
     "url": "https://arknights.halyul.dev/",
-    "category": "Tools",
-    "description": "Arknights tools and operator reference utilities.",
-    "tags": ["Tools", "Reference"]
+    "category": "Skins & L2D",
+    "description": "Browse and preview Arknights operator skins online with Live2D animations.",
+    "tags": ["Skins", "Live2D"]
   }
 ]
