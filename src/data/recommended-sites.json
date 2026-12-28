@@ -1,10 +1,42 @@
 [
   {
+    "id": "oldwell-info",
+    "name": "oldwell.info",
+    "url": "https://oldwell.info/",
+    "category": "Planner & Reference",
+    "description": "Arknights global banner schedule, operator planner, and resource reference.",
+    "tags": ["Planner", "Database"]
+  },
+  {
     "id": "amiya-io",
     "name": "amiya.io",
     "url": "https://amiya.io",
     "category": "Minigames",
     "description": "Arknights minigames — guess the operator, skill icons, and daily challenges.",
     "tags": ["Minigames", "Daily Quiz"]
+  },
+  {
+    "id": "penguin-stats-planner",
+    "name": "Penguin Statistics Planner",
+    "url": "https://penguin-stats.io/planner",
+    "category": "Farming & Drops",
+    "description": "Material farming planner powered by community drop-rate statistics.",
+    "tags": ["Farming", "Drop Rates"]
+  },
+  {
+    "id": "akgcc-story-reader",
+    "name": "Arknights Story Reader",
+    "url": "https://akgcc.github.io/story/#main&main_0&0",
+    "category": "Story & Lore",
+    "description": "Read all Arknights main story, side story, and event dialogues online.",
+    "tags": ["Story", "Archive"]
+  },
+  {
+    "id": "halyul-dev",
+    "name": "arknights.halyul.dev",
+    "url": "https://arknights.halyul.dev/",
+    "category": "Tools",
+    "description": "Arknights tools and operator reference utilities.",
+    "tags": ["Tools", "Reference"]
   }
 ]
