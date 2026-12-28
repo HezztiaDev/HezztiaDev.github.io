@@ -116,11 +116,18 @@ describe('IntegratedStrategiesPage', () => {
 
     // Open floating operator search modal, search, select multiple operators, and add them
     await user.click(screen.getByRole('button', { name: /Search operators to add/i }));
+    const recruitDialog = screen.getByRole('dialog', { name: 'Add operators to recruited list' });
     const searchInput = screen.getByLabelText('Search operator by name');
     await user.type(searchInput, 'Amiya');
     await user.click(screen.getByRole('button', { name: /Amiya 5★ Caster/i }));
     await user.clear(searchInput);
     await user.type(searchInput, 'Exusiai');
+    // Selected operator (Amiya) remains visible and appears first even while searching for Exusiai
+    const operatorButtons = within(recruitDialog).getAllByRole('button', {
+      name: /★/i,
+    });
+    expect(operatorButtons[0]).toHaveAccessibleName(/Amiya 5★ Caster/i);
+    expect(within(recruitDialog).getByRole('button', { name: /Exusiai 6★ Sniper/i })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /Exusiai 6★ Sniper/i }));
     await user.click(screen.getByRole('button', { name: /Add Selected/i }));
     expect(screen.getByText('3 RECRUITED')).toBeInTheDocument();

@@ -44,9 +44,19 @@ export const RecruitOperatorModal = memo(function RecruitOperatorModal({
   const filteredOperators = useMemo(() => {
     if (!isOpen) return [];
     const q = searchQuery.trim().toLowerCase();
-    if (!q) return ALL_OPERATORS;
-    return ALL_OPERATORS.filter((op) => op.name.toLowerCase().includes(q));
-  }, [isOpen, searchQuery]);
+    const selectedOps: typeof ALL_OPERATORS = [];
+    const otherOps: typeof ALL_OPERATORS = [];
+
+    for (const op of ALL_OPERATORS) {
+      if (selectedToAdd.has(op.id)) {
+        selectedOps.push(op);
+      } else if (!q || op.name.toLowerCase().includes(q)) {
+        otherOps.push(op);
+      }
+    }
+
+    return [...selectedOps, ...otherOps];
+  }, [isOpen, searchQuery, selectedToAdd]);
 
   const visibleOperators = useMemo(
     () => filteredOperators.slice(0, visibleCount),
