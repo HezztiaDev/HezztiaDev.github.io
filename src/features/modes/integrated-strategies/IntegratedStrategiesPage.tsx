@@ -645,12 +645,12 @@ export function IntegratedStrategiesPage() {
             <button
               type="button"
               onClick={() => setIsRunHistoryOpen(true)}
-              className="inline-flex min-h-[30px] cursor-pointer items-center gap-1.5 border border-[#49A4CC]/45 bg-[#2B7A9E]/20 px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-[#BEE3F5] transition-colors hover:border-[#49A4CC] hover:bg-[#2B7A9E]/35"
+              className="inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 border border-[#49A4CC]/45 bg-[#2B7A9E]/20 px-3 font-mono text-xs font-bold uppercase tracking-wider text-[#BEE3F5] transition-colors hover:border-[#49A4CC] hover:bg-[#2B7A9E]/35"
             >
               <History className="h-3.5 w-3.5" />
               Run History{runHistory.length > 0 ? ` (${runHistory.length})` : ''}
             </button>
-            <span className="inline-flex items-center border border-amber-400/60 bg-amber-400/15 px-2.5 py-0.5 font-mono text-xs font-bold uppercase tracking-widest text-amber-300 shadow-[0_0_10px_rgba(251,191,36,0.15)]">
+            <span className="inline-flex h-8 items-center justify-center border border-amber-400/60 bg-amber-400/15 px-3 font-mono text-xs font-bold uppercase tracking-wider text-amber-300 shadow-[0_0_10px_rgba(251,191,36,0.15)]">
               START HOPE: {startingHope}
             </span>
           </div>
