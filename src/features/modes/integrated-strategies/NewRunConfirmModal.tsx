@@ -1,12 +1,50 @@
 import { useEffect, useState } from 'react';
 import { Trash2, Trophy, X, XCircle } from 'lucide-react';
-import type { ISRunOutcome } from '../../../core/is/types';
+import type { ISRunOutcome, ISThemeId } from '../../../core/is/types';
 import { TacticalButton } from '../../../components/TacticalButton';
 
-const ENDING_OPTIONS = ['Ending 1', 'Ending 2', 'Ending 3', 'Ending 4', 'Ending 5'] as const;
+const IS_ENDINGS_BY_THEME: Record<ISThemeId, readonly string[]> = {
+  is2: [
+    'Ending 1 (The Point of No Return)',
+    'Ending 2 (All I Ask You)',
+    'Ending 3 (Grand Opening)',
+    'Ending 4 (New Chapter)',
+  ],
+  is3: [
+    'Ending 1 (Curse of Cognition)',
+    "Ending 2 (Fate's Favored Child)",
+    'Ending 3 (Destiny of We Many)',
+    'Ending 4 (Stella Caerula)',
+  ],
+  is4: [
+    'Ending 1 (Lofty Silverfrost)',
+    "Ending 2 (Sami's Entropy)",
+    'Ending 3 (Gardener)',
+    'Ending 4 (Sands of Time)',
+  ],
+  is5: [
+    'Ending 1 (The End?)',
+    'Ending 2 (Twin Crowns)',
+    'Ending 3 (City of Angels)',
+    'Ending 4 (Wisdom of Kaśjñāna)',
+    'Ending 5 (Impeccable Day)',
+  ],
+  is6: [
+    'Ending 1 (Orderly Placation)',
+    'Ending 2 (Scroll of Scars)',
+    'Ending 3 (The Sui Strategist)',
+    'Ending 4 (The Last Hunt)',
+  ],
+  is7: [
+    'Ending 1 (REBOOT)',
+    'Ending 2 (RESHAPE)',
+    'Ending 3 (RECONCILE)',
+  ],
+};
 
 interface NewRunConfirmModalProps {
   isOpen: boolean;
+  themeId: ISThemeId;
   recruitedCount: number;
   squadName: string | null;
   onResolve: (action: ISRunOutcome | 'delete', ending: string | null) => void;
@@ -20,12 +58,14 @@ interface NewRunConfirmModalProps {
  */
 export function NewRunConfirmModal({
   isOpen,
+  themeId,
   recruitedCount,
   squadName,
   onResolve,
   onCancel,
 }: NewRunConfirmModalProps) {
   const [selectedEnding, setSelectedEnding] = useState<string | null>(null);
+  const endingOptions = IS_ENDINGS_BY_THEME[themeId];
 
   useEffect(() => {
     if (!isOpen) {
@@ -74,7 +114,7 @@ export function NewRunConfirmModal({
               Ending (Optional)
             </span>
             <div className="flex flex-wrap gap-1.5" role="group" aria-label="Ending achieved">
-              {ENDING_OPTIONS.map((ending) => {
+              {endingOptions.map((ending) => {
                 const selected = selectedEnding === ending;
                 return (
                   <button

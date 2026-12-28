@@ -827,6 +827,7 @@ export function IntegratedStrategiesPage() {
       {/* New Run Outcome Confirmation Modal */}
       <NewRunConfirmModal
         isOpen={isNewRunConfirmOpen}
+        themeId={themeId}
         recruitedCount={recruitedEntries.length}
         squadName={activeSquad?.name ?? null}
         onResolve={handleResolveNewRun}

@@ -224,7 +224,7 @@ describe('IntegratedStrategiesPage', () => {
     expect(screen.getByRole('button', { name: /^YES$/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^NO$/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^DELETE$/i })).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Ending 2' }));
+    await user.click(screen.getByRole('button', { name: 'Ending 2 (Twin Crowns)' }));
     await user.click(screen.getByRole('button', { name: /^YES$/i }));
 
     expect(screen.getByRole('heading', { name: 'Tactical Squad' })).toBeInTheDocument();
@@ -248,7 +248,7 @@ describe('IntegratedStrategiesPage', () => {
     const historyDialog = screen.getByRole('dialog', { name: 'IS Run History' });
     expect(within(historyDialog).getByText('WIN')).toBeInTheDocument();
     expect(within(historyDialog).getByText('LOSS')).toBeInTheDocument();
-    expect(within(historyDialog).getByText('Ending 2')).toBeInTheDocument();
+    expect(within(historyDialog).getByText('Ending 2 (Twin Crowns)')).toBeInTheDocument();
     expect(within(historyDialog).getAllByText('STARTER')).toHaveLength(3);
     expect(within(historyDialog).getByText('Exusiai')).toBeInTheDocument();
 
