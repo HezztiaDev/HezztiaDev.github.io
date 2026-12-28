@@ -45,6 +45,20 @@ export const GAME_MODES: GameModeModule[] = [
     ),
   },
   {
+    id: 'base-optimizer',
+    name: 'Base Optimizer',
+    shortName: 'RIIC Base',
+    description: 'Dual-shift (24h) Rhodes Island base planner with roster E2 awareness and meta room synergies.',
+    category: 'Base & Economy',
+    status: 'active',
+    route: '/modes/base-optimizer',
+    Component: lazy(() =>
+      import('../../features/modes/base-optimizer/BaseOptimizerPage').then((m) => ({
+        default: m.BaseOptimizerPage,
+      })),
+    ),
+  },
+  {
     id: 'reclamation-algorithm',
     name: 'Reclamation Algorithm',
     shortName: 'Reclamation',

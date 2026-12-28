@@ -8,6 +8,7 @@ describe('ModeRegistry', () => {
       'random-squad',
       'integrated-strategies',
       'recruitment-selector',
+      'base-optimizer',
     ]);
   });
 
