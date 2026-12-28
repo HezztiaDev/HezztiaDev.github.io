@@ -163,15 +163,7 @@ export function BaseOptimizerPage() {
   return (
     <div className="space-y-6">
       {/* Configuration Header */}
-      <ChamferCard
-        title="Rhodes Island Base Optimizer"
-        rightSlot={
-          <div className="flex flex-wrap items-center gap-2">
-            <StatusBadge label={`${result.eligibleOperatorCount} Eligible Ops`} tone="cyan" />
-            <StatusBadge label={`${result.computeTimeMs} ms`} tone="slate" />
-          </div>
-        }
-      >
+      <ChamferCard title="Rhodes Island Base Optimizer">
         <div className="grid gap-5 lg:grid-cols-3">
           {/* Layout Presets & Right-Side Toggle */}
           <div className="space-y-3">
