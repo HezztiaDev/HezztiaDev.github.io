@@ -8,12 +8,15 @@ import {
   RECOMMENDED_SITES,
 } from '../../core/links/recommendedSites';
 
+// Re-enable category filter buttons once multiple sites share categories
+const SHOW_CATEGORY_FILTERS = false;
+
 export function RecommendedSitesPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
   const categories = useMemo(() => getUniqueSiteCategories(), []);
 
   const filteredSites = useMemo(() => {
-    if (selectedCategory === 'ALL') return RECOMMENDED_SITES;
+    if (!SHOW_CATEGORY_FILTERS || selectedCategory === 'ALL') return RECOMMENDED_SITES;
     return RECOMMENDED_SITES.filter((site) => site.category === selectedCategory);
   }, [selectedCategory]);
 
@@ -24,7 +27,7 @@ export function RecommendedSitesPage() {
           RECOMMENDED SITES
         </h2>
 
-        {categories.length > 1 && (
+        {SHOW_CATEGORY_FILTERS && categories.length > 1 && (
           <div className="flex flex-wrap gap-2">
             <TacticalButton
               variant={selectedCategory === 'ALL' ? 'primary' : 'secondary'}
