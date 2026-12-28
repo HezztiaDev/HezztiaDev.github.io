@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ExternalLink, Globe } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { ChamferCard } from '../../components/ChamferCard';
 import { StatusBadge } from '../../components/StatusBadge';
 import { TacticalButton } from '../../components/TacticalButton';
@@ -18,42 +18,32 @@ export function RecommendedSitesPage() {
   }, [selectedCategory]);
 
   return (
-    <div className="space-y-6">
-      <ChamferCard
-        title="Recommended Sites"
-        rightSlot={
-          <div className="flex items-center gap-2">
-            <Globe className="h-4 w-4 text-[#7CC4E4]" />
-            <StatusBadge label={`${RECOMMENDED_SITES.length} Sites`} tone="cyan" />
-          </div>
-        }
-      >
-        <div className="space-y-4">
-          <p className="text-sm text-slate-300">
-            Curated external Arknights tools, minigames, and community resources.
-          </p>
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="font-display text-lg font-extrabold uppercase tracking-wider text-white">
+          RECOMMENDED SITES
+        </h2>
 
-          {categories.length > 1 && (
-            <div className="flex flex-wrap gap-2">
+        {categories.length > 1 && (
+          <div className="flex flex-wrap gap-2">
+            <TacticalButton
+              variant={selectedCategory === 'ALL' ? 'primary' : 'secondary'}
+              onClick={() => setSelectedCategory('ALL')}
+            >
+              All
+            </TacticalButton>
+            {categories.map((cat) => (
               <TacticalButton
-                variant={selectedCategory === 'ALL' ? 'primary' : 'secondary'}
-                onClick={() => setSelectedCategory('ALL')}
+                key={cat}
+                variant={selectedCategory === cat ? 'primary' : 'secondary'}
+                onClick={() => setSelectedCategory(cat)}
               >
-                All
+                {cat}
               </TacticalButton>
-              {categories.map((cat) => (
-                <TacticalButton
-                  key={cat}
-                  variant={selectedCategory === cat ? 'primary' : 'secondary'}
-                  onClick={() => setSelectedCategory(cat)}
-                >
-                  {cat}
-                </TacticalButton>
-              ))}
-            </div>
-          )}
-        </div>
-      </ChamferCard>
+            ))}
+          </div>
+        )}
+      </div>
 
       <div className="grid gap-4 md:grid-cols-2">
         {filteredSites.map((site) => (
@@ -61,19 +51,18 @@ export function RecommendedSitesPage() {
             key={site.id}
             title={site.name}
             accent="cyan"
-            rightSlot={<StatusBadge label={site.category} tone="amber" />}
+            rightSlot={
+              site.tags.length > 0 ? (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {site.tags.map((tag) => (
+                    <StatusBadge key={tag} label={tag} tone="amber" />
+                  ))}
+                </div>
+              ) : undefined
+            }
           >
             <div className="flex h-full flex-col justify-between gap-4">
-              <div className="space-y-2.5">
-                <p className="text-sm text-slate-300">{site.description}</p>
-                {site.tags.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5">
-                    {site.tags.map((tag) => (
-                      <StatusBadge key={tag} label={tag} tone="slate" />
-                    ))}
-                  </div>
-                )}
-              </div>
+              <p className="text-sm text-slate-300">{site.description}</p>
 
               <div>
                 <a
